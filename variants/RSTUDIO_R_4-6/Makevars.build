@@ -1,0 +1,2 @@
+CPPFLAGS += -I/opt/conda/include/freetype2 -I/opt/conda/include/harfbuzz -I/opt/conda/include/fribidi
+LDFLAGS += -L/opt/conda/lib -Wl,-rpath,/opt/conda/lib
