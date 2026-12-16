@@ -4,6 +4,19 @@ All notable changes to the datascience Jupyter Notebook image will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-15
+
+### Changed
+- Updated base image to use tag `ac62373f9f60` to use the latest Ubuntu 24.04 LTS & Python 3.13 build.
+- Reduced image size:
+  - Removed `apt-get upgrade`; OS updates now come from bumping the base image.
+  - apt packages installed with `--no-install-recommends`; dropped packages already in the base image (gcc, build-essential, openssh-client, texlive-*).
+  - Moved geopandas, fiona, folium, ipyleaflet and flake8 from pip to conda, so they share one copy of GDAL/PROJ instead of each wheel bundling its own.
+
+### Removed
+- Node.js and the `jupyter lab build` step (JupyterLab 4 extensions are prebuilt).
+- [requests-html](https://github.com/kennethreitz/requests-html) has not been updated for years and requires a very old version of `urllib3` that conflicts with other packages.
+
 ## [2.9.0] - 2026-06-01
 
 ### Added

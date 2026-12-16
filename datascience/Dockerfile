@@ -1,10 +1,10 @@
-ARG BASE_CONTAINER=quay.io/jupyter/datascience-notebook:hub-5.4.6
+ARG BASE_CONTAINER=quay.io/jupyter/datascience-notebook:ac62373f9f60
 # Based on docker-stacks images at https://github.com/jupyter/docker-stacks/blob/main/images/datascience-notebook/Dockerfile
 # Ubuntu 24.04 (noble)
 
 FROM $BASE_CONTAINER
 
-LABEL maintainer="UWIT Teaching & Learning Systems <aca-it@uw.edu>"
+LABEL maintainer="UWIT Student & Educational Technology Services <aca-it@uw.edu>"
 
 USER root
 
@@ -14,10 +14,11 @@ RUN echo "deb http://security.ubuntu.com/ubuntu focal-security main universe" > 
 # Copy apt packages list
 COPY --chown=$NB_UID:$NB_GID apt.txt /home/jovyan/
 
+# No `apt-get upgrade`: upgraded files would be stored twice (base layer + this layer).
+# Pick up OS security fixes by bumping BASE_CONTAINER instead.
 RUN apt-get update --fix-missing > /dev/null && apt-get remove --yes ffmpeg \
-        && apt-get upgrade --yes \
         && if test -f "/home/jovyan/apt.txt" ; then \
-            xargs -a /home/jovyan/apt.txt apt-get install --yes; \
+            xargs -a /home/jovyan/apt.txt apt-get install --yes --no-install-recommends; \
         fi \
         && apt-get clean > /dev/null \
         && rm -rf /var/lib/apt/lists/*
@@ -29,11 +30,6 @@ RUN curl -fsSL https://micro.mamba.pm/api/micromamba/linux-64/latest \
 
 ENV MAMBA_ROOT_PREFIX=/opt/conda
 
-# Install Node
-RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
-    && apt-get install -y nodejs \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
-
 # Add wrapper for gitpuller
 COPY --chmod=755 safe_gitpuller.sh /usr/local/bin/safe_gitpuller
 
@@ -44,16 +40,10 @@ COPY --chown=$NB_UID:$NB_GID conda-packages.txt /home/jovyan/
 
 RUN set -ex \
     && micromamba install --quiet --yes --freeze-installed --file /home/jovyan/conda-packages.txt \
-    && micromamba clean --all -f -y
-
-RUN jupyter lab build -y \
-  && jupyter lab clean -y \
-  && jupyter labextension disable "@jupyterlab/apputils-extension:announcements" \
-  && rm -rf "/home/${NB_USER}/.cache/yarn" \
-  && rm -rf "/home/${NB_USER}/.node-gyp" \
-  && npm cache clean --force 2>/dev/null || true \
-  && fix-permissions "${CONDA_DIR}" \
-  && fix-permissions "/home/${NB_USER}"
+    && micromamba clean --all -f -y \
+    && jupyter labextension disable "@jupyterlab/apputils-extension:announcements" \
+    && fix-permissions "${CONDA_DIR}" \
+    && fix-permissions "/home/${NB_USER}"
 
 # Install Pip packages
 COPY --chown=$NB_UID:$NB_GID pip-packages.txt /home/jovyan/

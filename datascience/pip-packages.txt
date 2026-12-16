@@ -1,12 +1,5 @@
-folium
-geopandas
-fiona
-ipyleaflet
 jupyterlab-a11y-checker
 nbclassic
 nbgitpuller
-numpy
 pipdeptree
-requests-html
 urllib3 >= 2.5.0
-flake8
