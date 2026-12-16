@@ -1,12 +1,9 @@
-astroalign
 biogeme
 blis
-flake8
-fuzzywuzzy
+jupyterlab_h5web[full]
 jupyterlab-a11y-checker
 nbgitpuller
-numpy
-opencv-python
+opencv-python-headless
 pipdeptree
 pyldavis
 pqdm

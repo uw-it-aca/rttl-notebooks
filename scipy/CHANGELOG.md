@@ -4,6 +4,23 @@ All notable changes to the SciPy Jupyter Notebook image will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-15
+
+### Added
+- [H5 Web viewer](https://github.com/silx-kit/jupyterlab-h5web)
+
+### Changed
+- Updated base image to use tag `ac62373f9f60` to use the latest Ubuntu 24.04 LTS & Python 3.13 build.
+- Reduced image size:
+  - Removed `apt-get upgrade`; OS updates now come from bumping the base image.
+  - apt packages installed with `--no-install-recommends`; dropped packages already in the base image (gcc, build-essential, openssh-client, texlive-*).
+  - Conda installs consolidated into a single layer (separate solves retained).
+  - Replaced `opencv-python` with `opencv-python-headless`.
+  - Moved astroalign, flake8 and fuzzywuzzy from pip to conda.
+
+### Removed
+- Node.js and the `jupyter lab build` step (JupyterLab 4 extensions are prebuilt).
+
 ## [2.9.0] - 2026-06-01
 
 ### Added
