@@ -1,5 +1,5 @@
 # UWIT JupyterHub for Teaching RStudio notebook
-Docker image for RStudio notebooks using jupyter-rsession-proxy to handle auth flow with JupyterHub and redirect users to the `/rstudio` endpoint. This image uses [RStudio Server Open Source Edition](https://posit.co/products/open-source/rstudio-server), version v2026.08.2+200 Release with R version 4.5.3 (2026-03-11). This image also has JupyterLab version 4.6.3 (accessible at the `/lab` endpoint of the server) and Jupyter Notebook version 7.6.2 installed (accessible at the `/tree` endpoint of the server).
+Docker image for RStudio notebooks using jupyter-rsession-proxy to handle auth flow with JupyterHub and redirect users to the `/rstudio` endpoint. This image uses [RStudio Server Open Source Edition](https://posit.co/products/open-source/rstudio-server), version 2026.12.0 with R version 4.5.3 (2026-03-11). This image also has JupyterLab version 4.6.4 (accessible at the `/lab` endpoint of the server) and Jupyter Notebook version 7.6.2 installed (accessible at the `/tree` endpoint of the server).
 - Uses Ubuntu linux 24.04 LTS (noble) and Python 3.13.15.
 - Detailed information about base R notebook is here: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-r-notebook
 - General information about working with base images is here: https://jupyter-docker-stacks.readthedocs.io/en/latest/index.html
@@ -7,11 +7,11 @@ Docker image for RStudio notebooks using jupyter-rsession-proxy to handle auth f
 - A user guide for the RStudio UI can be found here: https://docs.posit.co/ide/user/ide/guide/ui/ui-panes.html
 
 ## Running notebook locally
-- `docker run -p 8888:8888 us-west1-docker.pkg.dev/uwit-mci-axdd/rttl-images/jupyter-rstudio-notebook:2.9`
+- `docker run -p 8888:8888 us-west1-docker.pkg.dev/uwit-mci-axdd/rttl-images/jupyter-rstudio-notebook:2.10`
 - Console output will include localhost url with access token. Add '/rstudio' to the end of the path portion, eg: `http://127.0.0.1:8888/rstudio`
 
 ## Accessing server shell locally
-- `docker run -it --entrypoint /bin/bash us-west1-docker.pkg.dev/uwit-mci-axdd/rttl-images/jupyter-rstudio-notebook:2.9`
+- `docker run -it --entrypoint /bin/bash us-west1-docker.pkg.dev/uwit-mci-axdd/rttl-images/jupyter-rstudio-notebook:2.10`
 
 ## About packages
 Only packages pre-installed in this image and listed below will be available by default. Users can install their own package at runtime, but those packages will not persist and will need to be installed again the next time their server is started. If a package you need is not available in this image, there are a few options:

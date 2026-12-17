@@ -2,7 +2,10 @@ bokeh
 choicemodels
 conda-tree
 cssselect
+flake8
+fuzzywuzzy
 hickle
+joblib
 jupyter-resource-usage
 lxml
 nltk
@@ -12,8 +15,11 @@ pandas
 pylogit
 PyTables
 requests
+scikit-learn
 seaborn
 selenium
 statsmodels
 textblob
+tqdm
+unidecode
 xlrd

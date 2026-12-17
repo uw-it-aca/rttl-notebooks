@@ -1,3 +1,8 @@
 conda-tree
 requests
 jupyter-resource-usage
+flake8
+folium
+fiona
+geopandas
+ipyleaflet
