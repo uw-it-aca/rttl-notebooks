@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reduced image size:
   - Removed `apt-get upgrade`; OS updates now come from bumping the base image.
   - apt packages installed with `--no-install-recommends`; dropped packages already in the base image (gcc, gfortran, openssh-client, texlive-*, unixodbc, zip).
-  - Octave no longer pulls in its recommended GUI/Java packages (LibreOffice, OpenJDK, Qt gnuplot, systemd). `gnuplot-nox` and `libopenblas0` are installed explicitly for plotting and fast BLAS.
+  - Octave no longer pulls in its recommended GUI/Java packages (LibreOffice, OpenJDK, Qt gnuplot, systemd). `gnuplot-nox`, `fonts-freefont-otf` and `ghostscript` are installed explicitly so plotting and `print` to PNG/PDF/EPS keep working, and `libopenblas0` for fast BLAS.
   - Conda installs consolidated into a single layer (separate solves retained).
   - Moved flake8, fuzzywuzzy, joblib, tqdm, unidecode and scikit-learn from pip to conda.
 

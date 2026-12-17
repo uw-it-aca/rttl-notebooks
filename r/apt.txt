@@ -1,1 +1,1 @@
-vim build-essential octave octave-control octave-image octave-io octave-optim octave-signal octave-statistics gnuplot-nox libopenblas0 libncurses5
+vim build-essential octave octave-control octave-image octave-io octave-optim octave-signal octave-statistics gnuplot-nox libopenblas0 fonts-freefont-otf ghostscript libncurses5
