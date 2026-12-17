@@ -1,5 +1,5 @@
 # UWIT JupyterHub for Teaching RStudio notebook
-Docker image for RStudio notebooks using jupyter-rsession-proxy to handle auth flow with JupyterHub and redirect users to the `/rstudio` endpoint. This image uses [RStudio Server Open Source Edition](https://posit.co/products/open-source/rstudio-server), version 2026.12.0 with R version 4.5.3 (2026-03-11). This image also has JupyterLab version 4.6.4 (accessible at the `/lab` endpoint of the server) and Jupyter Notebook version 7.6.2 installed (accessible at the `/tree` endpoint of the server).
+Docker image for RStudio notebooks using jupyter-rsession-proxy to handle auth flow with JupyterHub and redirect users to the `/rstudio` endpoint. This image uses [RStudio Server Open Source Edition](https://posit.co/products/open-source/rstudio-server), version 2026.12.0 with R version 4.5.3 (2026-03-11). This image also has JupyterLab version 4.6.4 (accessible at the `/lab` endpoint of the server) and Jupyter Notebook version 7.6.3 installed (accessible at the `/tree` endpoint of the server).
 - Uses Ubuntu linux 24.04 LTS (noble) and Python 3.13.15.
 - Detailed information about base R notebook is here: https://jupyter-docker-stacks.readthedocs.io/en/latest/using/selecting.html#jupyter-r-notebook
 - General information about working with base images is here: https://jupyter-docker-stacks.readthedocs.io/en/latest/index.html
@@ -33,46 +33,37 @@ blinker==1.9.0
 Brotli==1.2.0
 cached-property==2.0.1
 conda-libmamba-solver==26.7.0
-├── boltons [required: >=23.0.0, installed: 26.1.0]
-└── conda [required: >=26.5, installed: 26.7.1]
+├── boltons [required: >=23.0.0, installed: 26.2.0]
+└── conda [required: >=26.5, installed: 26.7.2]
     ├── archspec [required: >=0.2.3, installed: 0.2.5]
     ├── backports.zstd [required: >=1.3.0, installed: 1.7.0]
-    ├── boltons [required: >=23.0.0, installed: 26.1.0]
+    ├── boltons [required: >=23.0.0, installed: 26.2.0]
     ├── charset-normalizer [required: Any, installed: 3.5.1]
-    ├── conda-package-handling [required: >=2.2.0, installed: 2.5.0]
-    │   ├── conda_package_streaming [required: >=0.12.0, installed: 0.13.0]
+    ├── conda-package-handling [required: >=2.2.0, installed: 2.6.0]
+    │   ├── backports.zstd [required: >=1.1.0, installed: 1.7.0]
+    │   ├── conda_package_streaming [required: >=0.13.0, installed: 0.13.0]
     │   │   ├── backports.zstd [required: Any, installed: 1.7.0]
     │   │   └── requests [required: Any, installed: 2.34.2]
     │   │       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
     │   │       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-    │   │       ├── idna [required: >=2.5,<4, installed: 3.19]
-    │   │       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-    │   ├── requests [required: Any, installed: 2.34.2]
-    │   │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-    │   │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-    │   │   ├── idna [required: >=2.5,<4, installed: 3.19]
-    │   │   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-    │   └── zstandard [required: >=0.15, installed: 0.25.0]
+    │   │       ├── idna [required: >=2.5,<4, installed: 3.20]
+    │   │       └── urllib3 [required: >=1.26,<3, installed: 2.8.0]
+    │   └── requests [required: Any, installed: 2.34.2] (*)
     ├── distro [required: >=1.5.0, installed: 1.9.0]
     ├── frozendict [required: >=2.4.2, installed: 2.4.7]
     ├── menuinst [required: >=2, installed: 2.5.2]
     │   └── tomli_w [required: Any, installed: 1.2.0]
     ├── msgpack [required: >=1.1.1, installed: 1.2.2]
-    ├── packaging [required: >=23.0, installed: 26.3]
-    ├── platformdirs [required: >=3.10.0, installed: 4.11.6]
+    ├── packaging [required: >=23.0, installed: 26.4]
+    ├── platformdirs [required: >=3.10.0, installed: 4.12.0]
     ├── pluggy [required: >=1.6.0, installed: 1.6.0]
     ├── pycosat [required: >=0.6.3, installed: 0.6.6]
-    ├── requests [required: >=2.28.0,<3, installed: 2.34.2]
-    │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-    │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-    │   ├── idna [required: >=2.5,<4, installed: 3.19]
-    │   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-    ├── ruamel.yaml [required: >=0.11.14,<0.19, installed: 0.18.17]
-    │   └── ruamel.yaml.clib [required: >=0.2.15, installed: 0.2.15]
+    ├── requests [required: >=2.28.0,<3, installed: 2.34.2] (*)
+    ├── ruamel.yaml [required: >=0.11.14,<0.20, installed: 0.19.1]
     ├── setuptools [required: >=60.0.0, installed: 84.0.0]
-    ├── tqdm [required: >=4, installed: 4.70.0]
+    ├── tqdm [required: >=4, installed: 4.70.1]
     └── truststore [required: >=0.8.0, installed: 0.10.4]
-conda-lockfiles==0.2.1
+conda-lockfiles==0.2.2
 ├── pydantic [required: >=2.12.5,<3, installed: 2.13.5]
 │   ├── annotated-types [required: >=0.6.0, installed: 0.8.0]
 │   ├── pydantic_core [required: ==2.46.5, installed: 2.46.5]
@@ -80,97 +71,49 @@ conda-lockfiles==0.2.1
 │   ├── typing_extensions [required: >=4.14.1, installed: 4.16.0]
 │   └── typing-inspection [required: >=0.4.2, installed: 0.4.4]
 │       └── typing_extensions [required: >=4.15.0, installed: 4.16.0]
-└── ruamel.yaml [required: Any, installed: 0.18.17]
-    └── ruamel.yaml.clib [required: >=0.2.15, installed: 0.2.15]
-conda-pypi==0.11.0
-├── build [required: Any, installed: 1.6.0]
-│   ├── packaging [required: >=24.0, installed: 26.3]
+└── ruamel.yaml [required: Any, installed: 0.19.1]
+conda-pypi==0.12.0
+├── build [required: Any, installed: 1.6.1]
+│   ├── packaging [required: >=24.0, installed: 26.4]
 │   └── pyproject_hooks [required: Any, installed: 1.2.0]
-├── conda_index [required: >=0.11.0, installed: 0.12.1]
+├── conda_index [required: >=0.12.0, installed: 0.13.0]
+│   ├── backports.zstd [required: >=1.3.0, installed: 1.7.0]
 │   ├── conda_package_streaming [required: >=0.12.0, installed: 0.13.0]
 │   │   ├── backports.zstd [required: Any, installed: 1.7.0]
 │   │   └── requests [required: Any, installed: 2.34.2]
 │   │       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
 │   │       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   │       ├── idna [required: >=2.5,<4, installed: 3.19]
-│   │       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-│   ├── filelock [required: Any, installed: 3.32.5]
+│   │       ├── idna [required: >=2.5,<4, installed: 3.20]
+│   │       └── urllib3 [required: >=1.26,<3, installed: 2.8.0]
 │   ├── Jinja2 [required: Any, installed: 3.1.6]
 │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   ├── msgpack [required: Any, installed: 1.2.2]
-│   ├── ruamel.yaml [required: Any, installed: 0.18.17]
-│   │   └── ruamel.yaml.clib [required: >=0.2.15, installed: 0.2.15]
-│   └── zstandard [required: Any, installed: 0.25.0]
-├── conda_package_streaming [required: >=0.11, installed: 0.13.0]
-│   ├── backports.zstd [required: Any, installed: 1.7.0]
-│   └── requests [required: Any, installed: 2.34.2]
-│       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-│       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│       ├── idna [required: >=2.5,<4, installed: 3.19]
-│       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-├── installer [required: >=1.0, installed: 1.0.1]
-├── packaging [required: Any, installed: 26.3]
-├── pip [required: Any, installed: 26.2.1]
-├── platformdirs [required: Any, installed: 4.11.6]
+│   ├── msgpack [required: >=1.1.1, installed: 1.2.2]
+│   └── ruamel.yaml [required: Any, installed: 0.19.1]
+├── conda_package_streaming [required: >=0.11, installed: 0.13.0] (*)
+├── installer [required: >=1.0, installed: 1.1.0]
+├── packaging [required: Any, installed: 26.4]
+├── platformdirs [required: Any, installed: 4.12.0]
 └── unearth [required: Any, installed: 0.18.3]
     ├── httpx [required: >=0.27.0,<1, installed: 0.28.1]
-    │   ├── anyio [required: Any, installed: 4.14.2]
-    │   │   └── idna [required: >=2.8, installed: 3.19]
+    │   ├── anyio [required: Any, installed: 4.15.1]
+    │   │   ├── idna [required: >=2.8, installed: 3.20]
+    │   │   └── typing_extensions [required: >=4.16.0, installed: 4.16.0]
     │   ├── certifi [required: Any, installed: 2026.7.22]
     │   ├── httpcore [required: ==1.*, installed: 1.0.9]
     │   │   ├── certifi [required: Any, installed: 2026.7.22]
     │   │   └── h11 [required: >=0.16, installed: 0.16.0]
-    │   └── idna [required: Any, installed: 3.19]
-    └── packaging [required: >=20, installed: 26.3]
-conda-rattler-solver==0.1.1
-├── conda [required: >=26.5.0, installed: 26.7.1]
-│   ├── archspec [required: >=0.2.3, installed: 0.2.5]
-│   ├── backports.zstd [required: >=1.3.0, installed: 1.7.0]
-│   ├── boltons [required: >=23.0.0, installed: 26.1.0]
-│   ├── charset-normalizer [required: Any, installed: 3.5.1]
-│   ├── conda-package-handling [required: >=2.2.0, installed: 2.5.0]
-│   │   ├── conda_package_streaming [required: >=0.12.0, installed: 0.13.0]
-│   │   │   ├── backports.zstd [required: Any, installed: 1.7.0]
-│   │   │   └── requests [required: Any, installed: 2.34.2]
-│   │   │       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-│   │   │       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   │   │       ├── idna [required: >=2.5,<4, installed: 3.19]
-│   │   │       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-│   │   ├── requests [required: Any, installed: 2.34.2]
-│   │   │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-│   │   │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   │   │   ├── idna [required: >=2.5,<4, installed: 3.19]
-│   │   │   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-│   │   └── zstandard [required: >=0.15, installed: 0.25.0]
-│   ├── distro [required: >=1.5.0, installed: 1.9.0]
-│   ├── frozendict [required: >=2.4.2, installed: 2.4.7]
-│   ├── menuinst [required: >=2, installed: 2.5.2]
-│   │   └── tomli_w [required: Any, installed: 1.2.0]
-│   ├── msgpack [required: >=1.1.1, installed: 1.2.2]
-│   ├── packaging [required: >=23.0, installed: 26.3]
-│   ├── platformdirs [required: >=3.10.0, installed: 4.11.6]
-│   ├── pluggy [required: >=1.6.0, installed: 1.6.0]
-│   ├── pycosat [required: >=0.6.3, installed: 0.6.6]
-│   ├── requests [required: >=2.28.0,<3, installed: 2.34.2]
-│   │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-│   │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   │   ├── idna [required: >=2.5,<4, installed: 3.19]
-│   │   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-│   ├── ruamel.yaml [required: >=0.11.14,<0.19, installed: 0.18.17]
-│   │   └── ruamel.yaml.clib [required: >=0.2.15, installed: 0.2.15]
-│   ├── setuptools [required: >=60.0.0, installed: 84.0.0]
-│   ├── tqdm [required: >=4, installed: 4.70.0]
-│   └── truststore [required: >=0.8.0, installed: 0.10.4]
-└── py-rattler [required: >=0.25.0,<0.26.0a0, installed: 0.25.0]
-conda-self==0.2.1
+    │   └── idna [required: Any, installed: 3.20]
+    └── packaging [required: >=20, installed: 26.4]
+conda-rattler-solver==0.2.0
+└── py-rattler [required: >=0.26.0,<0.27.0a0, installed: 0.26.0]
+conda-self==0.3.0
 conda-tree==1.2.0
 ├── colorama [required: Any, installed: 0.4.6]
-└── networkx [required: Any, installed: 3.6.1]
-exceptiongroup==1.3.1
-flake8==7.3.0
+└── networkx [required: Any, installed: 3.7]
+flake8==7.5.0
 ├── mccabe [required: >=0.7.0,<0.8.0, installed: 0.7.0]
-├── pycodestyle [required: >=2.14.0,<2.15.0, installed: 2.14.0]
-└── pyflakes [required: >=3.4.0,<3.5.0, installed: 3.4.0]
+├── pycodestyle [required: >=2.15.0,<2.16.0, installed: 2.15.0]
+└── pyflakes [required: >=4.1.0,<4.2.0, installed: 4.1.0]
 GDAL==3.13.3
 h2==4.4.1
 ├── hpack [required: >=4.2,<5, installed: 4.2.0]
@@ -178,22 +121,23 @@ h2==4.4.1
 importlib_metadata==9.0.1
 └── zipp [required: >=3.20, installed: 4.1.0]
 jupyter-rsession-proxy==2.5.1
-└── jupyter_server_proxy [required: >4.1.0, installed: 4.5.0]
+└── jupyter_server_proxy [required: >4.1.0, installed: 4.6.1]
     ├── aiohttp [required: Any, installed: 3.14.3]
     │   ├── aiohappyeyeballs [required: >=2.5.0, installed: 2.7.1]
     │   ├── aiosignal [required: >=1.4.0, installed: 1.4.0]
     │   │   └── frozenlist [required: >=1.1.0, installed: 1.8.0]
     │   ├── attrs [required: >=17.3.0, installed: 26.1.0]
     │   ├── frozenlist [required: >=1.1.1, installed: 1.8.0]
-    │   ├── multidict [required: >=4.5,<7.0, installed: 6.8.0]
+    │   ├── multidict [required: >=4.5,<7.0, installed: 6.7.1]
     │   ├── propcache [required: >=0.2.0, installed: 0.5.2]
     │   └── yarl [required: >=1.17.0,<2.0, installed: 1.24.5]
-    │       ├── idna [required: >=2.0, installed: 3.19]
-    │       ├── multidict [required: >=4.0, installed: 6.8.0]
+    │       ├── idna [required: >=2.0, installed: 3.20]
+    │       ├── multidict [required: >=4.0, installed: 6.7.1]
     │       └── propcache [required: >=0.2.1, installed: 0.5.2]
-    ├── jupyter_server [required: >=1.24.0, installed: 2.21.0]
-    │   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-    │   │   └── idna [required: >=2.8, installed: 3.19]
+    ├── jupyter_server [required: >=1.24.0, installed: 2.21.1]
+    │   ├── anyio [required: >=3.1.0, installed: 4.15.1]
+    │   │   ├── idna [required: >=2.8, installed: 3.20]
+    │   │   └── typing_extensions [required: >=4.16.0, installed: 4.16.0]
     │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
     │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
     │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
@@ -202,35 +146,30 @@ jupyter-rsession-proxy==2.5.1
     │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
     │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
     │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-    │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
+    │   │   │   ├── platformdirs [required: >=2.5, installed: 4.12.0]
     │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
     │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
     │   │   │   └── six [required: >=1.5, installed: 1.17.0]
     │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-    │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+    │   │   ├── tornado [required: >=6.4.1, installed: 6.5.10]
     │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
     │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-    │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-    │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+    │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
     │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
     │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
     │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
     │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-    │   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
+    │   │   │   ├── idna [required: Any, installed: 3.20, extra: format-nongpl]
     │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
     │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-    │   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-    │   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-    │   │   │   │       └── tzdata [required: Any, installed: 2026.3]
+    │   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0] (*)
+    │   │   │   │       └── tzdata [required: Any, installed: 2026.4]
     │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
     │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
     │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
     │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
     │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-    │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
+    │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0] (*)
     │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
     │   │   │   │   └── six [required: Any, installed: 1.17.0]
     │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
@@ -239,150 +178,102 @@ jupyter-rsession-proxy==2.5.1
     │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
     │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
     │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-    │   │   ├── packaging [required: Any, installed: 26.3]
+    │   │   ├── packaging [required: Any, installed: 26.4]
     │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
     │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-    │   │   ├── referencing [required: Any, installed: 0.37.0]
-    │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-    │   │   │   └── six [required: Any, installed: 1.17.0]
+    │   │   ├── referencing [required: Any, installed: 0.37.0] (*)
+    │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4] (*)
     │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
     │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
     │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
     │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
     │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-    │   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
+    │   │       └── tornado [required: >=6.1.0, installed: 6.5.10]
     │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
     │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-    │   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
+    │   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.10]
     │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
     │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
     │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
     │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
     │   │   │   └── webencodings [required: Any, installed: 0.5.1]
     │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-    │   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-    │   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-    │   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-    │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+    │   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6] (*)
+    │   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1] (*)
     │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
     │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
     │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
     │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-    │   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-    │   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-    │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-    │   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-    │   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-    │   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-    │   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-    │   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-    │   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-    │   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-    │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+    │   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0] (*)
+    │   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1] (*)
     │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
     │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-    │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-    │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-    │   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-    │   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-    │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-    │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-    │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+    │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0] (*)
+    │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
     │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
     │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-    │   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-    │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-    │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-    │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-    │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-    │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-    │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-    │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-    │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-    │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-    │   │   ├── packaging [required: Any, installed: 26.3]
+    │   │   ├── nbformat [required: >=5.7, installed: 5.11.1] (*)
+    │   │   ├── packaging [required: Any, installed: 26.4]
     │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
     │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
     │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-    │   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-    │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-    │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-    │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-    │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-    │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-    │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-    │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-    │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-    │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-    │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-    │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-    │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-    │   ├── packaging [required: >=22.0, installed: 26.3]
+    │   ├── nbformat [required: >=5.3.0, installed: 5.11.1] (*)
+    │   ├── packaging [required: >=22.0, installed: 26.4]
     │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
     │   ├── pyzmq [required: >=24, installed: 27.2.0]
     │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-    │   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-    │   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-    │   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-    │   ├── tornado [required: >=6.2.0, installed: 6.5.8]
+    │   ├── terminado [required: >=0.8.3, installed: 0.18.1] (*)
+    │   ├── tornado [required: >=6.2.0, installed: 6.5.10]
     │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
     │   └── websocket-client [required: >=1.7, installed: 1.9.2]
     ├── simpervisor [required: >=1.0.0, installed: 1.0.0]
-    ├── tornado [required: >=6.1.0, installed: 6.5.8]
+    ├── tornado [required: >=6.1.0, installed: 6.5.10]
     └── traitlets [required: >=5.1.0, installed: 5.16.1]
-jupyterhub==5.5.1
-├── alembic [required: >=1.4, installed: 1.19.1]
-│   ├── Mako [required: Any, installed: 1.4.1]
+jupyterhub==6.0.1
+├── aiodns [required: Any, installed: 4.0.4]
+│   └── pycares [required: >=5.0.0,<6, installed: 5.0.1]
+│       └── cffi [required: >=1.5.0, installed: 2.1.1]
+│           └── pycparser [required: Any, installed: 3.0]
+├── aiohttp [required: Any, installed: 3.14.3]
+│   ├── aiohappyeyeballs [required: >=2.5.0, installed: 2.7.1]
+│   ├── aiosignal [required: >=1.4.0, installed: 1.4.0]
+│   │   └── frozenlist [required: >=1.1.0, installed: 1.8.0]
+│   ├── attrs [required: >=17.3.0, installed: 26.1.0]
+│   ├── frozenlist [required: >=1.1.1, installed: 1.8.0]
+│   ├── multidict [required: >=4.5,<7.0, installed: 6.7.1]
+│   ├── propcache [required: >=0.2.0, installed: 0.5.2]
+│   └── yarl [required: >=1.17.0,<2.0, installed: 1.24.5]
+│       ├── idna [required: >=2.0, installed: 3.20]
+│       ├── multidict [required: >=4.0, installed: 6.7.1]
+│       └── propcache [required: >=0.2.1, installed: 0.5.2]
+├── alembic [required: >=1.4, installed: 1.20.0]
+│   ├── Mako [required: Any, installed: 1.4.3]
 │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   ├── SQLAlchemy [required: >=1.4.23, installed: 2.0.52]
-│   │   ├── greenlet [required: >=1, installed: 3.5.5]
+│   ├── SQLAlchemy [required: >=2.0, installed: 2.1.1]
 │   │   └── typing_extensions [required: >=4.6.0, installed: 4.16.0]
 │   └── typing_extensions [required: >=4.12, installed: 4.16.0]
 ├── certipy [required: >=0.1.2, installed: 0.2.3]
-│   └── cryptography [required: Any, installed: 50.0.0]
-│       └── cffi [required: >=2.0.0, installed: 2.1.1]
-│           └── pycparser [required: Any, installed: 3.0]
-├── idna [required: Any, installed: 3.19]
+│   └── cryptography [required: Any, installed: 50.0.1]
+│       └── cffi [required: >=2.0.0, installed: 2.1.1] (*)
+├── idna [required: Any, installed: 3.20]
 ├── Jinja2 [required: >=2.11.0, installed: 3.1.6]
 │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-├── jupyter-events [required: Any, installed: 0.12.1]
+├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
 │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
 │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
+│   │   ├── idna [required: Any, installed: 3.20, extra: format-nongpl]
 │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
 │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
 │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
 │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │       └── tzdata [required: Any, installed: 2026.3]
+│   │   │       └── tzdata [required: Any, installed: 2026.4]
 │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
 │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
 │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
 │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
+│   │   ├── referencing [required: >=0.28.4, installed: 0.37.0] (*)
 │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
 │   │   │   └── six [required: Any, installed: 1.17.0]
 │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
@@ -391,18 +282,15 @@ jupyterhub==5.5.1
 │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
 │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
 │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   ├── packaging [required: Any, installed: 26.3]
+│   ├── packaging [required: Any, installed: 26.4]
 │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
 │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   ├── referencing [required: Any, installed: 0.37.0]
-│   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   └── six [required: Any, installed: 1.17.0]
+│   ├── referencing [required: Any, installed: 0.37.0] (*)
+│   ├── rfc3339_validator [required: Any, installed: 0.1.4] (*)
 │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
 │   └── traitlets [required: >=5.3, installed: 5.16.1]
-├── oauthlib [required: >=3.0, installed: 3.3.1]
-├── packaging [required: Any, installed: 26.3]
+├── oauthlib [required: >=3.0, installed: 4.0.0]
+├── packaging [required: Any, installed: 26.4]
 ├── pamela [required: >=1.1.0, installed: 1.2.0]
 ├── prometheus_client [required: >=0.5.0, installed: 0.26.0]
 ├── pydantic [required: >=2, installed: 2.13.5]
@@ -412,67 +300,50 @@ jupyterhub==5.5.1
 │   ├── typing_extensions [required: >=4.14.1, installed: 4.16.0]
 │   └── typing-inspection [required: >=0.4.2, installed: 0.4.4]
 │       └── typing_extensions [required: >=4.15.0, installed: 4.16.0]
-├── python-dateutil [required: Any, installed: 2.9.0.post0]
-│   └── six [required: >=1.5, installed: 1.17.0]
+├── python-dateutil [required: Any, installed: 2.9.0.post0] (*)
 ├── requests [required: Any, installed: 2.34.2]
 │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
 │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   ├── idna [required: >=2.5,<4, installed: 3.19]
-│   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-├── SQLAlchemy [required: >=1.4.1, installed: 2.0.52]
-│   ├── greenlet [required: >=1, installed: 3.5.5]
-│   └── typing_extensions [required: >=4.6.0, installed: 4.16.0]
-├── tornado [required: >=5.1, installed: 6.5.8]
-└── traitlets [required: >=4.3.2, installed: 5.16.1]
-jupyterlab_a11y_checker==0.2.9
+│   ├── idna [required: >=2.5,<4, installed: 3.20]
+│   └── urllib3 [required: >=1.26,<3, installed: 2.8.0]
+├── SQLAlchemy [required: >=1.4.1, installed: 2.1.1] (*)
+├── tornado [required: >=6.5, installed: 6.5.10]
+└── traitlets [required: >=5.4, installed: 5.16.1]
+jupyterlab_a11y_checker==0.2.10
 libmambapy==2.8.1
-nab==0.0.17
-├── nab-index [required: ==0.0.17, installed: 0.0.17]
-│   ├── nab-provider [required: ==0.0.17, installed: 0.0.17]
-│   │   ├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-│   │   ├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-│   │   └── typing_extensions [required: >=4.6, installed: 4.16.0]
-│   ├── packaging [required: >=24.0, installed: 26.3]
-│   ├── truststore [required: >=0.10, installed: 0.10.4]
-│   ├── typing_extensions [required: >=4.6, installed: 4.16.0]
-│   └── urllib3 [required: >=2.0, installed: 2.7.0]
-├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-├── nab-project [required: ==0.0.17, installed: 0.0.17]
-│   ├── build [required: >=1.2, installed: 1.6.0]
-│   │   ├── packaging [required: >=24.0, installed: 26.3]
-│   │   └── pyproject_hooks [required: Any, installed: 1.2.0]
-│   ├── installer [required: >=1.0, installed: 1.0.1]
-│   ├── nab-index [required: ==0.0.17, installed: 0.0.17]
-│   │   ├── nab-provider [required: ==0.0.17, installed: 0.0.17]
-│   │   │   ├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-│   │   │   ├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-│   │   │   └── typing_extensions [required: >=4.6, installed: 4.16.0]
-│   │   ├── packaging [required: >=24.0, installed: 26.3]
-│   │   ├── truststore [required: >=0.10, installed: 0.10.4]
-│   │   ├── typing_extensions [required: >=4.6, installed: 4.16.0]
-│   │   └── urllib3 [required: >=2.0, installed: 2.7.0]
-│   ├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-│   ├── nab-provider [required: ==0.0.17, installed: 0.0.17]
-│   │   ├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-│   │   ├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-│   │   └── typing_extensions [required: >=4.6, installed: 4.16.0]
-│   ├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-│   ├── packaging [required: >=24.0, installed: 26.3]
+nab==0.0.34
+├── nab-candidates [required: ==0.0.34, installed: 0.0.34]
+│   ├── nab-resolver [required: ==0.0.34, installed: 0.0.34]
+│   └── packaging [required: >=26.4, installed: 26.4]
+├── nab-index [required: ==0.0.34, installed: 0.0.34]
+│   ├── packaging [required: >=26.4, installed: 26.4]
+│   ├── truststore [required: >=0.10, installed: 0.10.4, extra: urllib3]
+│   └── urllib3 [required: >=2.0, installed: 2.8.0, extra: urllib3]
+├── nab-markersets [required: ==0.0.34, installed: 0.0.34]
+│   └── packaging [required: >=26.4, installed: 26.4]
+├── nab-project [required: ==0.0.34, installed: 0.0.34]
+│   ├── installer [required: >=1.1, installed: 1.1.0]
+│   ├── nab-candidates [required: ==0.0.34, installed: 0.0.34] (*)
+│   ├── nab-index [required: ==0.0.34, installed: 0.0.34] (*)
+│   ├── nab-markersets [required: ==0.0.34, installed: 0.0.34] (*)
+│   ├── nab-provider [required: ==0.0.34, installed: 0.0.34]
+│   │   ├── nab-candidates [required: ==0.0.34, installed: 0.0.34] (*)
+│   │   ├── nab-index [required: ==0.0.34, installed: 0.0.34] (*)
+│   │   ├── nab-markersets [required: ==0.0.34, installed: 0.0.34] (*)
+│   │   ├── nab-resolver [required: ==0.0.34, installed: 0.0.34]
+│   │   └── packaging [required: >=26.4, installed: 26.4]
+│   ├── nab-resolver [required: ==0.0.34, installed: 0.0.34]
+│   ├── packaging [required: >=26.4, installed: 26.4]
 │   ├── pyproject_hooks [required: >=1.2, installed: 1.2.0]
-│   ├── tomli [required: >=2.2, installed: 2.4.1]
-│   ├── tomli_w [required: >=1.2, installed: 1.2.0]
-│   └── typing_extensions [required: >=4.6, installed: 4.16.0]
-├── nab-provider [required: ==0.0.17, installed: 0.0.17]
-│   ├── nab-markersets [required: ==0.0.17, installed: 0.0.17]
-│   ├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-│   └── typing_extensions [required: >=4.6, installed: 4.16.0]
-├── nab-resolver [required: ==0.0.17, installed: 0.0.17]
-├── tomli [required: >=2.2, installed: 2.4.1]
-└── typing_extensions [required: >=4.6, installed: 4.16.0]
+│   └── tomli [required: >=2.2, installed: 2.4.1]
+├── nab-provider [required: ==0.0.34, installed: 0.0.34] (*)
+├── nab-resolver [required: ==0.0.34, installed: 0.0.34]
+├── packaging [required: >=26.4, installed: 26.4]
+└── tomli [required: >=2.2, installed: 2.4.1]
 nbclassic==1.3.3
 ├── ipykernel [required: Any, installed: 7.3.0]
 │   ├── comm [required: >=0.1.1, installed: 0.2.3]
-│   ├── debugpy [required: >=1.6.5, installed: 1.8.21]
+│   ├── debugpy [required: >=1.6.5, installed: 1.8.22]
 │   ├── ipython [required: >=7.23.1, installed: 9.17.1]
 │   │   ├── ipython_pygments_lexers [required: >=1.0.0, installed: 1.1.1]
 │   │   │   └── Pygments [required: Any, installed: 2.21.0]
@@ -483,78 +354,62 @@ nbclassic==1.3.3
 │   │   ├── pexpect [required: >4.6, installed: 4.9.0]
 │   │   │   └── ptyprocess [required: >=0.5, installed: 0.7.0]
 │   │   ├── prompt_toolkit [required: >=3.0.41,<3.1.0, installed: 3.0.53]
-│   │   │   └── wcwidth [required: >=0.1.4, installed: 0.8.3]
+│   │   │   └── wcwidth [required: >=0.1.4, installed: 0.9.1]
 │   │   ├── psutil [required: >=7, installed: 7.2.2]
 │   │   ├── Pygments [required: >=2.14.0, installed: 2.21.0]
 │   │   ├── stack_data [required: >=0.6.0, installed: 0.6.3]
 │   │   │   ├── asttokens [required: >=2.1.0, installed: 3.0.2]
 │   │   │   ├── executing [required: >=1.2.0, installed: 2.2.1]
-│   │   │   └── pure_eval [required: Any, installed: 0.2.3]
+│   │   │   └── pure_eval [required: Any, installed: 0.2.4]
 │   │   └── traitlets [required: >=5.13.0, installed: 5.16.1]
 │   ├── jupyter_client [required: >=8.9.0, installed: 8.10.0]
 │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
+│   │   │   ├── platformdirs [required: >=2.5, installed: 4.12.0]
 │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
 │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
 │   │   │   └── six [required: >=1.5, installed: 1.17.0]
 │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+│   │   ├── tornado [required: >=6.4.1, installed: 6.5.10]
 │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
 │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   ├── jupyter_core [required: >=5.1,!=6.0.*, installed: 5.9.1]
-│   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   ├── matplotlib-inline [required: >=0.1, installed: 0.2.2]
-│   │   └── traitlets [required: Any, installed: 5.16.1]
-│   ├── nest-asyncio2 [required: >=1.7.0, installed: 1.7.2]
-│   ├── packaging [required: >=22, installed: 26.3]
+│   ├── jupyter_core [required: >=5.1,!=6.0.*, installed: 5.9.1] (*)
+│   ├── matplotlib-inline [required: >=0.1, installed: 0.2.2] (*)
+│   ├── nest-asyncio2 [required: >=1.7.0, installed: 1.7.3]
+│   ├── packaging [required: >=22, installed: 26.4]
 │   ├── psutil [required: >=5.7, installed: 7.2.2]
 │   ├── pyzmq [required: >=25, installed: 27.2.0]
-│   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+│   ├── tornado [required: >=6.4.1, installed: 6.5.10]
 │   └── traitlets [required: >=5.4.0, installed: 5.16.1]
 ├── ipython_genutils [required: Any, installed: 0.2.0]
 ├── nest_asyncio [required: >=1.5, installed: 1.6.0]
 └── notebook_shim [required: >=0.2.3, installed: 0.2.4]
-    └── jupyter_server [required: >=1.8,<3, installed: 2.21.0]
-        ├── anyio [required: >=3.1.0, installed: 4.14.2]
-        │   └── idna [required: >=2.8, installed: 3.19]
+    └── jupyter_server [required: >=1.8,<3, installed: 2.21.1]
+        ├── anyio [required: >=3.1.0, installed: 4.15.1]
+        │   ├── idna [required: >=2.8, installed: 3.20]
+        │   └── typing_extensions [required: >=4.16.0, installed: 4.16.0]
         ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
         │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
         │       └── cffi [required: >=1.0.1, installed: 2.1.1]
         │           └── pycparser [required: Any, installed: 3.0]
         ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
         │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-        ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-        │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-        │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-        │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-        │   │   └── six [required: >=1.5, installed: 1.17.0]
-        │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-        │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-        │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-        │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-        ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-        │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   └── traitlets [required: >=5.3, installed: 5.16.1]
+        ├── jupyter_client [required: >=7.4.4, installed: 8.10.0] (*)
+        ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
         ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
         │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
         │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
         │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-        │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
+        │   │   ├── idna [required: Any, installed: 3.20, extra: format-nongpl]
         │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
         │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-        │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-        │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-        │   │   │       └── tzdata [required: Any, installed: 2026.3]
+        │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0] (*)
+        │   │   │       └── tzdata [required: Any, installed: 2026.4]
         │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
         │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
         │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
         │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
         │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-        │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
+        │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0] (*)
         │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
         │   │   │   └── six [required: Any, installed: 1.17.0]
         │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
@@ -563,118 +418,59 @@ nbclassic==1.3.3
         │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
         │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
         │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-        │   ├── packaging [required: Any, installed: 26.3]
+        │   ├── packaging [required: Any, installed: 26.4]
         │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
         │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-        │   ├── referencing [required: Any, installed: 0.37.0]
-        │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-        │   │   └── six [required: Any, installed: 1.17.0]
+        │   ├── referencing [required: Any, installed: 0.37.0] (*)
+        │   ├── rfc3339_validator [required: Any, installed: 0.1.4] (*)
         │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
         │   └── traitlets [required: >=5.3, installed: 5.16.1]
         ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
         │   └── terminado [required: >=0.8.3, installed: 0.18.1]
         │       ├── ptyprocess [required: Any, installed: 0.7.0]
-        │       └── tornado [required: >=6.1.0, installed: 6.5.8]
+        │       └── tornado [required: >=6.1.0, installed: 6.5.10]
         ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
         │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-        │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
+        │   │   ├── soupsieve [required: >=1.6.1, installed: 2.10]
         │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
         │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
         │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
         │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
         │   │   └── webencodings [required: Any, installed: 0.5.1]
         │   ├── defusedxml [required: Any, installed: 0.7.1]
-        │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-        │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-        │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-        │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+        │   ├── Jinja2 [required: >=3.0, installed: 3.1.6] (*)
+        │   ├── jupyter_core [required: >=4.7, installed: 5.9.1] (*)
         │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
         │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
         │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
         │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-        │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-        │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-        │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-        │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-        │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-        │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-        │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-        │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-        │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-        │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-        │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+        │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0] (*)
+        │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1] (*)
         │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
         │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-        │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-        │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-        │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-        │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-        │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-        │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-        │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+        │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0] (*)
+        │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
         │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
         │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-        │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-        │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-        │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-        │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-        │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-        │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-        │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-        │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-        │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-        │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-        │   ├── packaging [required: Any, installed: 26.3]
+        │   ├── nbformat [required: >=5.7, installed: 5.11.1] (*)
+        │   ├── packaging [required: Any, installed: 26.4]
         │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
         │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
         │   └── traitlets [required: >=5.1, installed: 5.16.1]
-        ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-        │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-        │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-        │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-        │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-        │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-        │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-        │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-        │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-        │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-        │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-        │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-        │   └── traitlets [required: >=5.1, installed: 5.16.1]
-        ├── packaging [required: >=22.0, installed: 26.3]
+        ├── nbformat [required: >=5.3.0, installed: 5.11.1] (*)
+        ├── packaging [required: >=22.0, installed: 26.4]
         ├── prometheus_client [required: >=0.9, installed: 0.26.0]
         ├── pyzmq [required: >=24, installed: 27.2.0]
         ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-        ├── terminado [required: >=0.8.3, installed: 0.18.1]
-        │   ├── ptyprocess [required: Any, installed: 0.7.0]
-        │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-        ├── tornado [required: >=6.2.0, installed: 6.5.8]
+        ├── terminado [required: >=0.8.3, installed: 0.18.1] (*)
+        ├── tornado [required: >=6.2.0, installed: 6.5.10]
         ├── traitlets [required: >=5.6.0, installed: 5.16.1]
         └── websocket-client [required: >=1.7, installed: 1.9.2]
 nbgitpuller==1.3.0
-├── jupyter_server [required: >=1.10.1, installed: 2.21.0]
-│   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │   └── idna [required: >=2.8, installed: 3.19]
+├── jupyter_server [required: >=1.10.1, installed: 2.21.1]
+│   ├── anyio [required: >=3.1.0, installed: 4.15.1]
+│   │   ├── idna [required: >=2.8, installed: 3.20]
+│   │   └── typing_extensions [required: >=4.16.0, installed: 4.16.0]
 │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
 │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
 │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
@@ -683,35 +479,30 @@ nbgitpuller==1.3.0
 │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
 │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
 │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
+│   │   │   ├── platformdirs [required: >=2.5, installed: 4.12.0]
 │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
 │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
 │   │   │   └── six [required: >=1.5, installed: 1.17.0]
 │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+│   │   ├── tornado [required: >=6.4.1, installed: 6.5.10]
 │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
 │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
 │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
 │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
 │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
+│   │   │   ├── idna [required: Any, installed: 3.20, extra: format-nongpl]
 │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
 │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │       └── tzdata [required: Any, installed: 2026.3]
+│   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0] (*)
+│   │   │   │       └── tzdata [required: Any, installed: 2026.4]
 │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
 │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
 │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
 │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
+│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0] (*)
 │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
 │   │   │   │   └── six [required: Any, installed: 1.17.0]
 │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
@@ -720,125 +511,66 @@ nbgitpuller==1.3.0
 │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
 │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
 │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │   ├── packaging [required: Any, installed: 26.3]
+│   │   ├── packaging [required: Any, installed: 26.4]
 │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
 │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │   ├── referencing [required: Any, installed: 0.37.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   │   └── six [required: Any, installed: 1.17.0]
+│   │   ├── referencing [required: Any, installed: 0.37.0] (*)
+│   │   ├── rfc3339_validator [required: Any, installed: 0.1.4] (*)
 │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
 │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
 │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
 │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
 │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
+│   │       └── tornado [required: >=6.1.0, installed: 6.5.10]
 │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
 │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
+│   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.10]
 │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
 │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
 │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
 │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
 │   │   │   └── webencodings [required: Any, installed: 0.5.1]
 │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6] (*)
+│   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1] (*)
 │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
 │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
 │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
 │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0] (*)
+│   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1] (*)
 │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
 │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0] (*)
+│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
 │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
 │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── packaging [required: Any, installed: 26.3]
+│   │   ├── nbformat [required: >=5.7, installed: 5.11.1] (*)
+│   │   ├── packaging [required: Any, installed: 26.4]
 │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
 │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
 │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   ├── packaging [required: >=22.0, installed: 26.3]
+│   ├── nbformat [required: >=5.3.0, installed: 5.11.1] (*)
+│   ├── packaging [required: >=22.0, installed: 26.4]
 │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
 │   ├── pyzmq [required: >=24, installed: 27.2.0]
 │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   ├── tornado [required: >=6.2.0, installed: 6.5.8]
+│   ├── terminado [required: >=0.8.3, installed: 0.18.1] (*)
+│   ├── tornado [required: >=6.2.0, installed: 6.5.10]
 │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
 │   └── websocket-client [required: >=1.7, installed: 1.9.2]
-└── tornado [required: Any, installed: 6.5.8]
+└── tornado [required: Any, installed: 6.5.10]
 nlopt==2.11.0
-notebook==7.6.2
-├── jupyter_builder [required: >=1.0.2,<2, installed: 1.2.2]
+notebook==7.6.3
+├── jupyter_builder [required: >=1.0.2,<2, installed: 1.2.3]
 │   ├── jupyter_core [required: Any, installed: 5.9.1]
-│   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
+│   │   ├── platformdirs [required: >=2.5, installed: 4.12.0]
 │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
 │   └── traitlets [required: Any, installed: 5.16.1]
-├── jupyter_server [required: >=2.19.0,<3, installed: 2.21.0]
-│   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │   └── idna [required: >=2.8, installed: 3.19]
+├── jupyter_server [required: >=2.19.0,<3, installed: 2.21.1]
+│   ├── anyio [required: >=3.1.0, installed: 4.15.1]
+│   │   ├── idna [required: >=2.8, installed: 3.20]
+│   │   └── typing_extensions [required: >=4.16.0, installed: 4.16.0]
 │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
 │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
 │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
@@ -846,36 +578,29 @@ notebook==7.6.2
 │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
 │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
 │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1] (*)
 │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
 │   │   │   └── six [required: >=1.5, installed: 1.17.0]
 │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+│   │   ├── tornado [required: >=6.4.1, installed: 6.5.10]
 │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
 │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
 │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
 │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
 │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
+│   │   │   ├── idna [required: Any, installed: 3.20, extra: format-nongpl]
 │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
 │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │       └── tzdata [required: Any, installed: 2026.3]
+│   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0] (*)
+│   │   │   │       └── tzdata [required: Any, installed: 2026.4]
 │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
 │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
 │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
 │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
 │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
+│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0] (*)
 │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
 │   │   │   │   └── six [required: Any, installed: 1.17.0]
 │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
@@ -884,127 +609,66 @@ notebook==7.6.2
 │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
 │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
 │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │   ├── packaging [required: Any, installed: 26.3]
+│   │   ├── packaging [required: Any, installed: 26.4]
 │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
 │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │   ├── referencing [required: Any, installed: 0.37.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   │   └── six [required: Any, installed: 1.17.0]
+│   │   ├── referencing [required: Any, installed: 0.37.0] (*)
+│   │   ├── rfc3339_validator [required: Any, installed: 0.1.4] (*)
 │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
 │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
 │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
 │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
 │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
+│   │       └── tornado [required: >=6.1.0, installed: 6.5.10]
 │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
 │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
+│   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.10]
 │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
 │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
 │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
 │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
 │   │   │   └── webencodings [required: Any, installed: 0.5.1]
 │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6] (*)
+│   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1] (*)
 │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
 │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
 │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
 │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0] (*)
+│   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1] (*)
 │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
 │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0] (*)
+│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1] (*)
 │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
 │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── packaging [required: Any, installed: 26.3]
+│   │   ├── nbformat [required: >=5.7, installed: 5.11.1] (*)
+│   │   ├── packaging [required: Any, installed: 26.4]
 │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
 │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
 │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   ├── packaging [required: >=22.0, installed: 26.3]
+│   ├── nbformat [required: >=5.3.0, installed: 5.11.1] (*)
+│   ├── packaging [required: >=22.0, installed: 26.4]
 │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
 │   ├── pyzmq [required: >=24, installed: 27.2.0]
 │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   ├── tornado [required: >=6.2.0, installed: 6.5.8]
+│   ├── terminado [required: >=0.8.3, installed: 0.18.1] (*)
+│   ├── tornado [required: >=6.2.0, installed: 6.5.10]
 │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
 │   └── websocket-client [required: >=1.7, installed: 1.9.2]
-├── jupyterlab [required: >=4.6.3,<4.7, installed: 4.6.3]
+├── jupyterlab [required: >=4.6.4,<4.7, installed: 4.6.4]
 │   ├── async-lru [required: >=1.0.0, installed: 2.3.0]
 │   ├── httpx [required: >=0.25.0,<1, installed: 0.28.1]
-│   │   ├── anyio [required: Any, installed: 4.14.2]
-│   │   │   └── idna [required: >=2.8, installed: 3.19]
+│   │   ├── anyio [required: Any, installed: 4.15.1] (*)
 │   │   ├── certifi [required: Any, installed: 2026.7.22]
 │   │   ├── httpcore [required: ==1.*, installed: 1.0.9]
 │   │   │   ├── certifi [required: Any, installed: 2026.7.22]
 │   │   │   └── h11 [required: >=0.16, installed: 0.16.0]
-│   │   └── idna [required: Any, installed: 3.19]
+│   │   └── idna [required: Any, installed: 3.20]
 │   ├── ipykernel [required: >=6.5.0,!=6.30.0, installed: 7.3.0]
 │   │   ├── comm [required: >=0.1.1, installed: 0.2.3]
-│   │   ├── debugpy [required: >=1.6.5, installed: 1.8.21]
+│   │   ├── debugpy [required: >=1.6.5, installed: 1.8.22]
 │   │   ├── ipython [required: >=7.23.1, installed: 9.17.1]
 │   │   │   ├── ipython_pygments_lexers [required: >=1.0.0, installed: 1.1.1]
 │   │   │   │   └── Pygments [required: Any, installed: 2.21.0]
@@ -1015,1096 +679,113 @@ notebook==7.6.2
 │   │   │   ├── pexpect [required: >4.6, installed: 4.9.0]
 │   │   │   │   └── ptyprocess [required: >=0.5, installed: 0.7.0]
 │   │   │   ├── prompt_toolkit [required: >=3.0.41,<3.1.0, installed: 3.0.53]
-│   │   │   │   └── wcwidth [required: >=0.1.4, installed: 0.8.3]
+│   │   │   │   └── wcwidth [required: >=0.1.4, installed: 0.9.1]
 │   │   │   ├── psutil [required: >=7, installed: 7.2.2]
 │   │   │   ├── Pygments [required: >=2.14.0, installed: 2.21.0]
 │   │   │   ├── stack_data [required: >=0.6.0, installed: 0.6.3]
 │   │   │   │   ├── asttokens [required: >=2.1.0, installed: 3.0.2]
 │   │   │   │   ├── executing [required: >=1.2.0, installed: 2.2.1]
-│   │   │   │   └── pure_eval [required: Any, installed: 0.2.3]
+│   │   │   │   └── pure_eval [required: Any, installed: 0.2.4]
 │   │   │   └── traitlets [required: >=5.13.0, installed: 5.16.1]
-│   │   ├── jupyter_client [required: >=8.9.0, installed: 8.10.0]
-│   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   ├── jupyter_core [required: >=5.1,!=6.0.*, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   ├── matplotlib-inline [required: >=0.1, installed: 0.2.2]
-│   │   │   └── traitlets [required: Any, installed: 5.16.1]
-│   │   ├── nest-asyncio2 [required: >=1.7.0, installed: 1.7.2]
-│   │   ├── packaging [required: >=22, installed: 26.3]
+│   │   ├── jupyter_client [required: >=8.9.0, installed: 8.10.0] (*)
+│   │   ├── jupyter_core [required: >=5.1,!=6.0.*, installed: 5.9.1] (*)
+│   │   ├── matplotlib-inline [required: >=0.1, installed: 0.2.2] (*)
+│   │   ├── nest-asyncio2 [required: >=1.7.0, installed: 1.7.3]
+│   │   ├── packaging [required: >=22, installed: 26.4]
 │   │   ├── psutil [required: >=5.7, installed: 7.2.2]
 │   │   ├── pyzmq [required: >=25, installed: 27.2.0]
-│   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
+│   │   ├── tornado [required: >=6.4.1, installed: 6.5.10]
 │   │   └── traitlets [required: >=5.4.0, installed: 5.16.1]
-│   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   ├── jupyter_builder [required: >=1.0.2, installed: 1.2.2]
-│   │   ├── jupyter_core [required: Any, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   └── traitlets [required: Any, installed: 5.16.1]
-│   ├── jupyter_core [required: Any, installed: 5.9.1]
-│   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   └── traitlets [required: >=5.3, installed: 5.16.1]
+│   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6] (*)
+│   ├── jupyter_builder [required: >=1.0.2, installed: 1.2.3] (*)
+│   ├── jupyter_core [required: Any, installed: 5.9.1] (*)
 │   ├── jupyter-lsp [required: >=2.0.0, installed: 2.3.1]
-│   │   └── jupyter_server [required: >=1.1.2, installed: 2.21.0]
-│   │       ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │       │   └── idna [required: >=2.8, installed: 3.19]
-│   │       ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│   │       │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│   │       │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│   │       │           └── pycparser [required: Any, installed: 3.0]
-│   │       ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │       │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │       │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │       │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │       │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │       │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │       ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│   │       │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │       │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│   │       │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│   │       │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │       │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │       │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│   │       │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│   │       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│   │       │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │       │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│   │       │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│   │       │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│   │       │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│   │       │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │       │   ├── packaging [required: Any, installed: 26.3]
-│   │       │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│   │       │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │       │   ├── referencing [required: Any, installed: 0.37.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │       │   │   └── six [required: Any, installed: 1.17.0]
-│   │       │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│   │       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│   │       │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │       │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │       ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│   │       │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │       │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│   │       │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│   │       │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│   │       │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│   │       │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│   │       │   │   └── webencodings [required: Any, installed: 0.5.1]
-│   │       │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │       │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │       │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│   │       │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│   │       │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │       │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │       │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │       │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │       │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │       │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │       │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│   │       │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │       │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │       │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       │   ├── packaging [required: Any, installed: 26.3]
-│   │       │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│   │       │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│   │       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │       │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       ├── packaging [required: >=22.0, installed: 26.3]
-│   │       ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│   │       ├── pyzmq [required: >=24, installed: 27.2.0]
-│   │       ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   │       ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │       │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │       ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│   │       ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│   │       └── websocket-client [required: >=1.7, installed: 1.9.2]
-│   ├── jupyter_server [required: >=2.19.0,<3, installed: 2.21.0]
-│   │   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │   │   └── idna [required: >=2.8, installed: 3.19]
-│   │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│   │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│   │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│   │   │           └── pycparser [required: Any, installed: 3.0]
-│   │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│   │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│   │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│   │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│   │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│   │   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│   │   │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│   │   │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│   │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│   │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│   │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │   │   ├── referencing [required: Any, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│   │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│   │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│   │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│   │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│   │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│   │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│   │   │   │   └── webencodings [required: Any, installed: 0.5.1]
-│   │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│   │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│   │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│   │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│   │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── packaging [required: >=22.0, installed: 26.3]
-│   │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│   │   ├── pyzmq [required: >=24, installed: 27.2.0]
-│   │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   │   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│   │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│   │   └── websocket-client [required: >=1.7, installed: 1.9.2]
-│   ├── jupyterlab_server [required: >=2.28.0,<3, installed: 2.28.0]
+│   │   └── jupyter_server [required: >=1.1.2, installed: 2.21.1] (*)
+│   ├── jupyter_server [required: >=2.19.0,<3, installed: 2.21.1] (*)
+│   ├── jupyterlab_server [required: >=2.28.0,<3, installed: 2.28.1]
 │   │   ├── babel [required: >=2.10, installed: 2.18.0]
-│   │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
+│   │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6] (*)
 │   │   ├── json5 [required: >=0.9.0, installed: 0.15.0]
-│   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   ├── jupyter_server [required: >=1.21,<3, installed: 2.21.0]
-│   │   │   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │   │   │   └── idna [required: >=2.8, installed: 3.19]
-│   │   │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│   │   │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│   │   │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│   │   │   │           └── pycparser [required: Any, installed: 3.0]
-│   │   │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│   │   │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   │   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│   │   │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│   │   │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │   │   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │   │   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│   │   │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│   │   │   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│   │   │   │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│   │   │   │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│   │   │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│   │   │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│   │   │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │   │   │   ├── referencing [required: Any, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│   │   │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│   │   │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │   │   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│   │   │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│   │   │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│   │   │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│   │   │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│   │   │   │   │   └── webencodings [required: Any, installed: 0.5.1]
-│   │   │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │   │   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │   │   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│   │   │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│   │   │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │   │   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │   │   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│   │   │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │   │   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│   │   │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   ├── packaging [required: >=22.0, installed: 26.3]
-│   │   │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│   │   │   ├── pyzmq [required: >=24, installed: 27.2.0]
-│   │   │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   │   │   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   │   ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│   │   │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│   │   │   └── websocket-client [required: >=1.7, installed: 1.9.2]
-│   │   ├── packaging [required: >=21.3, installed: 26.3]
+│   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0] (*)
+│   │   ├── jupyter_server [required: >=1.21,<3, installed: 2.21.1] (*)
+│   │   ├── packaging [required: >=21.3, installed: 26.4]
 │   │   └── requests [required: >=2.31, installed: 2.34.2]
 │   │       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
 │   │       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   │       ├── idna [required: >=2.5,<4, installed: 3.19]
-│   │       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
+│   │       ├── idna [required: >=2.5,<4, installed: 3.20]
+│   │       └── urllib3 [required: >=1.26,<3, installed: 2.8.0]
 │   ├── notebook_shim [required: >=0.2, installed: 0.2.4]
-│   │   └── jupyter_server [required: >=1.8,<3, installed: 2.21.0]
-│   │       ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │       │   └── idna [required: >=2.8, installed: 3.19]
-│   │       ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│   │       │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│   │       │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│   │       │           └── pycparser [required: Any, installed: 3.0]
-│   │       ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │       │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │       │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │       │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │       │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │       │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │       ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│   │       │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │       │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│   │       │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│   │       │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │       │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │       │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│   │       │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│   │       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│   │       │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │       │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│   │       │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│   │       │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│   │       │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│   │       │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │       │   ├── packaging [required: Any, installed: 26.3]
-│   │       │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│   │       │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │       │   ├── referencing [required: Any, installed: 0.37.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │       │   │   └── six [required: Any, installed: 1.17.0]
-│   │       │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│   │       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│   │       │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │       │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │       ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│   │       │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │       │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│   │       │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│   │       │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│   │       │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│   │       │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│   │       │   │   └── webencodings [required: Any, installed: 0.5.1]
-│   │       │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │       │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │       │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│   │       │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │       │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│   │       │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │       │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │       │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │       │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │       │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │       │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │       │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │       │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│   │       │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │       │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │       │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       │   ├── packaging [required: Any, installed: 26.3]
-│   │       │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│   │       │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│   │       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │       │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │       │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │       │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │       │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │       ├── packaging [required: >=22.0, installed: 26.3]
-│   │       ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│   │       ├── pyzmq [required: >=24, installed: 27.2.0]
-│   │       ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   │       ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │       │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │       │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │       ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│   │       ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│   │       └── websocket-client [required: >=1.7, installed: 1.9.2]
-│   ├── packaging [required: >=23.2, installed: 26.3]
-│   ├── tornado [required: >=6.2.0, installed: 6.5.8]
+│   │   └── jupyter_server [required: >=1.8,<3, installed: 2.21.1] (*)
+│   ├── packaging [required: >=23.2, installed: 26.4]
+│   ├── tornado [required: >=6.2.0, installed: 6.5.10]
 │   └── traitlets [required: Any, installed: 5.16.1]
-├── jupyterlab_server [required: >=2.28.0,<3, installed: 2.28.0]
-│   ├── babel [required: >=2.10, installed: 2.18.0]
-│   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   ├── json5 [required: >=0.9.0, installed: 0.15.0]
-│   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   ├── jupyter_server [required: >=1.21,<3, installed: 2.21.0]
-│   │   ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│   │   │   └── idna [required: >=2.8, installed: 3.19]
-│   │   ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│   │   │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│   │   │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│   │   │           └── pycparser [required: Any, installed: 3.0]
-│   │   ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│   │   │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│   │   │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│   │   │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│   │   │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│   │   │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│   │   │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│   │   │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│   │   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│   │   │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│   │   │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│   │   │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│   │   │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│   │   │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│   │   │   ├── referencing [required: Any, installed: 0.37.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│   │   │   │   └── six [required: Any, installed: 1.17.0]
-│   │   │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│   │   │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│   │   │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│   │   │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│   │   │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│   │   │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│   │   │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│   │   │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│   │   │   │   └── webencodings [required: Any, installed: 0.5.1]
-│   │   │   ├── defusedxml [required: Any, installed: 0.7.1]
-│   │   │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│   │   │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│   │   │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│   │   │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│   │   │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│   │   │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│   │   │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│   │   │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│   │   │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│   │   │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│   │   │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│   │   │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│   │   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│   │   │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│   │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   │   ├── packaging [required: Any, installed: 26.3]
-│   │   │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│   │   │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│   │   ├── packaging [required: >=22.0, installed: 26.3]
-│   │   ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│   │   ├── pyzmq [required: >=24, installed: 27.2.0]
-│   │   ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│   │   ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│   │   │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│   │   │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│   │   ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│   │   ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│   │   └── websocket-client [required: >=1.7, installed: 1.9.2]
-│   ├── packaging [required: >=21.3, installed: 26.3]
-│   └── requests [required: >=2.31, installed: 2.34.2]
-│       ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
-│       ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│       ├── idna [required: >=2.5,<4, installed: 3.19]
-│       └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-├── notebook_shim [required: >=0.2,<0.3, installed: 0.2.4]
-│   └── jupyter_server [required: >=1.8,<3, installed: 2.21.0]
-│       ├── anyio [required: >=3.1.0, installed: 4.14.2]
-│       │   └── idna [required: >=2.8, installed: 3.19]
-│       ├── argon2-cffi [required: >=21.1, installed: 25.1.0]
-│       │   └── argon2-cffi-bindings [required: Any, installed: 26.1.0]
-│       │       └── cffi [required: >=1.0.1, installed: 2.1.1]
-│       │           └── pycparser [required: Any, installed: 3.0]
-│       ├── Jinja2 [required: >=3.0.3, installed: 3.1.6]
-│       │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│       ├── jupyter_client [required: >=7.4.4, installed: 8.10.0]
-│       │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│       │   │   └── six [required: >=1.5, installed: 1.17.0]
-│       │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│       │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│       │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│       ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│       │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       ├── jupyter-events [required: >=0.11.0, installed: 0.12.1]
-│       │   ├── jsonschema [required: >=4.18.0, installed: 4.26.0]
-│       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   ├── fqdn [required: Any, installed: 1.5.1, extra: format-nongpl]
-│       │   │   ├── idna [required: Any, installed: 3.19, extra: format-nongpl]
-│       │   │   ├── isoduration [required: Any, installed: 20.11.0, extra: format-nongpl]
-│       │   │   │   └── arrow [required: >=0.15.0, installed: 1.4.0]
-│       │   │   │       ├── python-dateutil [required: >=2.7.0, installed: 2.9.0.post0]
-│       │   │   │       │   └── six [required: >=1.5, installed: 1.17.0]
-│       │   │   │       └── tzdata [required: Any, installed: 2026.3]
-│       │   │   ├── jsonpointer [required: >1.13, installed: 3.1.1, extra: format-nongpl]
-│       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   ├── rfc3339_validator [required: Any, installed: 0.1.4, extra: format-nongpl]
-│       │   │   │   └── six [required: Any, installed: 1.17.0]
-│       │   │   ├── rfc3986-validator [required: >0.1.0, installed: 0.1.1, extra: format-nongpl]
-│       │   │   ├── rfc3987-syntax [required: >=1.1.0, installed: 1.1.0, extra: format-nongpl]
-│       │   │   │   └── lark [required: >=1.2.2, installed: 1.3.1]
-│       │   │   ├── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│       │   │   ├── uri-template [required: Any, installed: 1.3.0, extra: format-nongpl]
-│       │   │   └── webcolors [required: >=24.6.0, installed: 25.10.0, extra: format-nongpl]
-│       │   ├── packaging [required: Any, installed: 26.3]
-│       │   ├── python-json-logger [required: >=2.0.4, installed: 4.2.0]
-│       │   ├── PyYAML [required: >=5.3, installed: 6.0.3]
-│       │   ├── referencing [required: Any, installed: 0.37.0]
-│       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   ├── rfc3339_validator [required: Any, installed: 0.1.4]
-│       │   │   └── six [required: Any, installed: 1.17.0]
-│       │   ├── rfc3986-validator [required: >=0.1.1, installed: 0.1.1]
-│       │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       ├── jupyter_server_terminals [required: >=0.4.4, installed: 0.5.4]
-│       │   └── terminado [required: >=0.8.3, installed: 0.18.1]
-│       │       ├── ptyprocess [required: Any, installed: 0.7.0]
-│       │       └── tornado [required: >=6.1.0, installed: 6.5.8]
-│       ├── nbconvert [required: >=6.4.4, installed: 7.17.1]
-│       │   ├── beautifulsoup4 [required: Any, installed: 4.15.0]
-│       │   │   ├── soupsieve [required: >=1.6.1, installed: 2.9.2]
-│       │   │   └── typing_extensions [required: >=4.0.0, installed: 4.16.0]
-│       │   ├── bleach [required: !=5.0.0, installed: 6.4.0]
-│       │   │   ├── tinycss2 [required: >=1.1.0, installed: 1.4.0, extra: css]
-│       │   │   │   └── webencodings [required: >=0.4, installed: 0.5.1]
-│       │   │   └── webencodings [required: Any, installed: 0.5.1]
-│       │   ├── defusedxml [required: Any, installed: 0.7.1]
-│       │   ├── Jinja2 [required: >=3.0, installed: 3.1.6]
-│       │   │   └── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│       │   ├── jupyter_core [required: >=4.7, installed: 5.9.1]
-│       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   ├── jupyterlab_pygments [required: Any, installed: 0.3.0]
-│       │   ├── MarkupSafe [required: >=2.0, installed: 3.0.3]
-│       │   ├── mistune [required: >=2.0.3,<4, installed: 3.3.4]
-│       │   ├── nbclient [required: >=0.5.0, installed: 0.11.0]
-│       │   │   ├── jupyter_client [required: >=7.0.0, installed: 8.10.0]
-│       │   │   │   ├── jupyter_core [required: >=5.1, installed: 5.9.1]
-│       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   │   │   ├── python-dateutil [required: >=2.8.2, installed: 2.9.0.post0]
-│       │   │   │   │   └── six [required: >=1.5, installed: 1.17.0]
-│       │   │   │   ├── pyzmq [required: >=25.0, installed: 27.2.0]
-│       │   │   │   ├── tornado [required: >=6.4.1, installed: 6.5.8]
-│       │   │   │   ├── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   │   │   └── typing_extensions [required: >=4.13.0, installed: 4.16.0]
-│       │   │   ├── jupyter_core [required: >=5.4.0, installed: 5.9.1]
-│       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   │   ├── nbformat [required: >=5.2.0, installed: 5.11.1]
-│       │   │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│       │   │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│       │   │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│       │   │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│       │   │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│       │   │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│       │   │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│       │   │   └── traitlets [required: >=5.13, installed: 5.16.1]
-│       │   ├── nbformat [required: >=5.7, installed: 5.11.1]
-│       │   │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│       │   │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│       │   │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│       │   │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│       │   │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│       │   │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│       │   │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│       │   ├── packaging [required: Any, installed: 26.3]
-│       │   ├── pandocfilters [required: >=1.4.1, installed: 1.5.0]
-│       │   ├── Pygments [required: >=2.4.1, installed: 2.21.0]
-│       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│       ├── nbformat [required: >=5.3.0, installed: 5.11.1]
-│       │   ├── fastjsonschema [required: >=2.15, installed: 2.22.2]
-│       │   ├── jsonschema [required: >=2.6, installed: 4.26.0]
-│       │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   ├── jsonschema-specifications [required: >=2023.3.6, installed: 2025.9.1]
-│       │   │   │   └── referencing [required: >=0.31.0, installed: 0.37.0]
-│       │   │   │       ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │       └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   ├── referencing [required: >=0.28.4, installed: 0.37.0]
-│       │   │   │   ├── attrs [required: >=22.2.0, installed: 26.1.0]
-│       │   │   │   └── rpds-py [required: >=0.7.0, installed: 2026.6.3]
-│       │   │   └── rpds-py [required: >=0.25.0, installed: 2026.6.3]
-│       │   ├── jupyter_core [required: >=4.12,!=5.0.*, installed: 5.9.1]
-│       │   │   ├── platformdirs [required: >=2.5, installed: 4.11.6]
-│       │   │   └── traitlets [required: >=5.3, installed: 5.16.1]
-│       │   └── traitlets [required: >=5.1, installed: 5.16.1]
-│       ├── packaging [required: >=22.0, installed: 26.3]
-│       ├── prometheus_client [required: >=0.9, installed: 0.26.0]
-│       ├── pyzmq [required: >=24, installed: 27.2.0]
-│       ├── Send2Trash [required: >=1.8.2, installed: 2.1.0]
-│       ├── terminado [required: >=0.8.3, installed: 0.18.1]
-│       │   ├── ptyprocess [required: Any, installed: 0.7.0]
-│       │   └── tornado [required: >=6.1.0, installed: 6.5.8]
-│       ├── tornado [required: >=6.2.0, installed: 6.5.8]
-│       ├── traitlets [required: >=5.6.0, installed: 5.16.1]
-│       └── websocket-client [required: >=1.7, installed: 1.9.2]
-└── tornado [required: >=6.2.0, installed: 6.5.8]
+├── jupyterlab_server [required: >=2.28.0,<3, installed: 2.28.1] (*)
+├── notebook_shim [required: >=0.2,<0.3, installed: 0.2.4] (*)
+└── tornado [required: >=6.2.0, installed: 6.5.10]
 overrides==7.7.0
-PyJWT==2.13.0
+pip==26.2.1
+PyJWT==2.15.0
 PySocks==1.7.1
+ruamel.yaml.clib==0.2.15
 sniffio==1.3.1
-tensorflow==2.21.0
-├── absl-py [required: >=1.0.0, installed: 2.5.0]
+tensorflow==2.22.0
+├── absl-py [required: >=1.0.0, installed: 2.5.1]
 ├── astunparse [required: >=1.6.0, installed: 1.6.3]
 │   ├── six [required: >=1.6.1,<2.0, installed: 1.17.0]
 │   └── wheel [required: >=0.23.0,<1.0, installed: 0.48.0]
-│       └── packaging [required: >=24.0, installed: 26.3]
-├── flatbuffers [required: >=25.9.23, installed: 25.12.19]
+│       └── packaging [required: >=24.0, installed: 26.4]
+├── flatbuffers [required: >=25.9.23, installed: 26.12.11]
 ├── gast [required: >=0.2.1,!=0.5.0,!=0.5.1,!=0.5.2, installed: 0.7.0]
 ├── google-pasta [required: >=0.1.1, installed: 0.2.0]
 │   └── six [required: Any, installed: 1.17.0]
-├── grpcio [required: >=1.24.3,<2.0, installed: 1.83.1]
+├── grpcio [required: >=1.24.3,<2.0, installed: 1.86.1]
 │   └── typing_extensions [required: ~=4.12, installed: 4.16.0]
 ├── h5py [required: >=3.11.0,<3.15.0, installed: 3.14.0]
-│   └── numpy [required: >=1.19.3, installed: 2.5.3]
-├── keras [required: >=3.12.0, installed: 3.15.1]
-│   ├── absl-py [required: Any, installed: 2.5.0]
-│   ├── h5py [required: Any, installed: 3.14.0]
-│   │   └── numpy [required: >=1.19.3, installed: 2.5.3]
-│   ├── ml_dtypes [required: Any, installed: 0.6.0]
-│   │   ├── numpy [required: >=2.0.0, installed: 2.5.3]
-│   │   └── numpy [required: >=2.1.0, installed: 2.5.3]
+│   └── numpy [required: >=1.19.3, installed: 2.5.5]
+├── keras [required: >=3.12.0, installed: 3.16.0]
+│   ├── absl-py [required: Any, installed: 2.5.1]
+│   ├── h5py [required: Any, installed: 3.14.0] (*)
+│   ├── ml_dtypes [required: Any, installed: 0.7.0]
+│   │   ├── numpy [required: >=2.0.0, installed: 2.5.5]
+│   │   └── numpy [required: >=2.1.0, installed: 2.5.5]
 │   ├── namex [required: Any, installed: 0.1.0]
-│   ├── numpy [required: Any, installed: 2.5.3]
+│   ├── numpy [required: Any, installed: 2.5.5]
 │   ├── optree [required: Any, installed: 0.20.0]
 │   │   ├── typing_extensions [required: >=4.10.0, installed: 4.16.0]
 │   │   └── typing_extensions [required: >=4.12.0, installed: 4.16.0]
-│   ├── packaging [required: Any, installed: 26.3]
+│   ├── packaging [required: Any, installed: 26.4]
 │   └── rich [required: Any, installed: 15.0.0]
-│       ├── markdown-it-py [required: >=2.2.0, installed: 4.2.0]
+│       ├── markdown-it-py [required: >=2.2.0, installed: 4.4.0]
 │       │   └── mdurl [required: ~=0.1, installed: 0.1.2]
 │       └── Pygments [required: >=2.13.0,<3.0.0, installed: 2.21.0]
 ├── libclang [required: >=13.0.0, installed: 18.1.1]
-├── ml_dtypes [required: >=0.5.1,<1.0.0, installed: 0.6.0]
-│   ├── numpy [required: >=2.0.0, installed: 2.5.3]
-│   └── numpy [required: >=2.1.0, installed: 2.5.3]
-├── numpy [required: >=1.26.0, installed: 2.5.3]
+├── ml_dtypes [required: >=0.5.1,<1.0.0, installed: 0.7.0] (*)
+├── numpy [required: >=1.26.0, installed: 2.5.5]
 ├── opt_einsum [required: >=2.3.2, installed: 3.4.0]
-├── packaging [required: Any, installed: 26.3]
-├── protobuf [required: >=6.31.1,<8.0.0, installed: 7.36.1]
+├── packaging [required: Any, installed: 26.4]
+├── protobuf [required: >=6.31.1,<8.0.0, installed: 7.37.0]
 ├── requests [required: >=2.21.0,<3, installed: 2.34.2]
 │   ├── certifi [required: >=2023.5.7, installed: 2026.7.22]
 │   ├── charset-normalizer [required: >=2,<4, installed: 3.5.1]
-│   ├── idna [required: >=2.5,<4, installed: 3.19]
-│   └── urllib3 [required: >=1.26,<3, installed: 2.7.0]
-├── setuptools [required: Any, installed: 84.0.0]
+│   ├── idna [required: >=2.5,<4, installed: 3.20]
+│   └── urllib3 [required: >=1.26,<3, installed: 2.8.0]
 ├── six [required: >=1.12.0, installed: 1.17.0]
-├── termcolor [required: >=1.1.0, installed: 3.3.0]
+├── termcolor [required: >=1.1.0, installed: 3.4.0]
 ├── typing_extensions [required: >=3.6.6, installed: 4.16.0]
-└── wrapt [required: >=1.11.0, installed: 2.4.0]
+└── wrapt [required: >=1.11.0, installed: 2.5.2]
 typing_utils==0.1.0
 ```
 
+
 ### Conda packages
 via `conda-tree -n base deptree --exclude conda-tree --small`
-
 ```
 mamba==2.8.1
   ├─ libmamba 2.8.1 [required: >=2.8.1,<2.9.0a0]
   │  ├─ cpp-expected 1.3.1 [required: >=1.3.1,<1.3.2.0a0]
   │  │  ├─ libstdcxx 16.2.0 [required: >=14]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  └─ libgcc 16.2.0 [required: 16.2.0, ha9f2e26_4]
+  │  │  │  └─ libgcc 16.2.0 [required: 16.2.0, ha9f2e26_7]
   │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │     └─ _openmp_mutex 4.5 [required: >=4.5]
   │  │  │        ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -2125,7 +806,7 @@ mamba==2.8.1
   │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  └─ libgcc 16.2.0 [required: >=14]
   │  │     └─ dependencies of libgcc displayed above
-  │  ├─ simdjson 4.6.9 [required: >=4.6.4,<4.7.0a0]
+  │  ├─ simdjson 4.6.11 [required: >=4.6.4,<4.7.0a0]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
@@ -2147,7 +828,7 @@ mamba==2.8.1
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  └─ libgcc 16.2.0 [required: >=14]
   │  │  │     └─ dependencies of libgcc displayed above
-  │  │  ├─ libxml2 2.15.3 [required: any]
+  │  │  ├─ libxml2 2.15.4 [required: any]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
   │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -2155,7 +836,7 @@ mamba==2.8.1
   │  │  │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  │  │  └─ libgcc 16.2.0 [required: >=14]
   │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
   │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -2163,11 +844,11 @@ mamba==2.8.1
   │  │  │  │     └─ dependencies of libgcc displayed above
   │  │  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
   │  │  │  │  └─ dependencies of liblzma displayed above
-  │  │  │  ├─ libxml2-16 2.15.3 [required: 2.15.3, hca6bf5a_1]
+  │  │  │  ├─ libxml2-16 2.15.4 [required: 2.15.4, hf3af7cc_0]
   │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
   │  │  │  │  │  └─ dependencies of icu displayed above
-  │  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
   │  │  │  │  │  └─ dependencies of libiconv displayed above
@@ -2177,7 +858,7 @@ mamba==2.8.1
   │  │  │  │     └─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │     └─ dependencies of libzlib displayed above
-  │  │  ├─ libxml2-16 2.15.3 [required: >=2.15.3]
+  │  │  ├─ libxml2-16 2.15.4 [required: >=2.15.3]
   │  │  │  └─ dependencies of libxml2-16 displayed above
   │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │  └─ dependencies of libzlib displayed above
@@ -2225,7 +906,7 @@ mamba==2.8.1
   │  │     └─ dependencies of libstdcxx displayed above
   │  ├─ fmt 12.1.0 [required: >=12.1.0,<12.2.0a0]
   │  │  └─ dependencies of fmt displayed above
-  │  ├─ libcurl 8.21.0 [required: >=8.20.0,<9.0a0]
+  │  ├─ libcurl 8.22.0 [required: >=8.20.0,<9.0a0]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ krb5 1.22.2 [required: >=1.22.2,<1.23.0a0]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -2285,18 +966,18 @@ mamba==2.8.1
   │  │  │     └─ dependencies of openssl displayed above
   │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │  └─ dependencies of libzlib displayed above
-  │  │  ├─ openssl 3.6.4 [required: >=3.5.7,<4.0a0]
+  │  │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
   │  │  │  └─ dependencies of openssl displayed above
   │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
   │  │     └─ dependencies of zstd displayed above
   │  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
   │  │  └─ dependencies of zstd displayed above
-  │  ├─ libsolv 0.7.39 [required: >=0.7.39,<0.8.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
+  │  ├─ libsolv 0.7.40 [required: >=0.7.39,<0.8.0a0]
   │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │     └─ dependencies of libzlib displayed above
   │  └─ yaml-cpp 0.8.0 [required: >=0.8.0,<0.9.0a0]
@@ -2312,36 +993,480 @@ mamba==2.8.1
   │  └─ dependencies of zstd displayed above
   └─ reproc 14.2.8.post0 [required: >=14.2,<15.0a0]
      └─ dependencies of reproc displayed above
-gdal==3.13.3
-  ├─ python 3.13.15 [required: any]
-  ├─ libgdal-core 3.13.3 [required: 3.13.3.*]
+pip==26.2.1
+  └─ python 3.13.15 [required: >=3.13.0a0]
+flake8==7.5.0
+  ├─ mccabe 0.7.0 [required: >=0.7.0,<0.8.0]
+  │  └─ python 3.13.15 [required: >=3.9]
+  ├─ pycodestyle 2.15.0 [required: >=2.15.0,<2.16.0]
+  │  └─ python 3.13.15 [required: any]
+  ├─ pyflakes 4.1.0 [required: >=4.1.0,<4.2.0]
+  │  └─ python 3.13.15 [required: >=3.11]
+  └─ python 3.13.15 [required: >=3.11]
+r-spatial==7.3_19
+  ├─ __glibc [required: >=2.17,<3.0.a0]
+  ├─ libgcc 16.2.0 [required: >=15]
+  │  └─ dependencies of libgcc displayed above
+  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+     ├─ __glibc [required: >=2.17,<3.0.a0]
+     ├─ _openmp_mutex 4.5 [required: >=4.5]
+     │  └─ dependencies of _openmp_mutex displayed above
+     ├─ _r-mutex 1.0.1 [required: 1.*, anacondar_1]
+     ├─ bwidget 1.10.1 [required: any]
+     │  └─ tk 8.6.13 [required: any]
+     │     ├─ libgcc 16.2.0 [required: >=15]
+     │     │  └─ dependencies of libgcc displayed above
+     │     ├─ __glibc [required: >=2.17,<3.0.a0]
+     │     └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │        └─ dependencies of libzlib displayed above
+     ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
+     │  └─ dependencies of bzip2 displayed above
+     ├─ cairo 1.18.6 [required: >=1.18.4,<2.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ fontconfig 2.18.3 [required: >=2.18.3,<3.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  └─ libgcc 16.2.0 [required: >=15]
+     │  │  │     └─ dependencies of libgcc displayed above
+     │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
+     │  │  │  └─ libfreetype6 2.14.3 [required: >=2.14.3]
+     │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │     ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │     │  └─ dependencies of libgcc displayed above
+     │  │  │     ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+     │  │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │     │  │  └─ dependencies of libgcc displayed above
+     │  │  │     │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  │     │     └─ dependencies of libzlib displayed above
+     │  │  │     └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  │        └─ dependencies of libzlib displayed above
+     │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
+     │  │  │  └─ dependencies of libfreetype6 displayed above
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ libuuid 2.42.4 [required: >=2.42.2,<3.0a0]
+     │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  │  └─ dependencies of libgcc displayed above
+     │  │  │  └─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │     └─ dependencies of libzlib displayed above
+     │  ├─ fonts-conda-ecosystem 1 [required: any]
+     │  │  └─ fonts-conda-forge 1 [required: any]
+     │  │     ├─ font-ttf-ubuntu 0.83 [required: any]
+     │  │     ├─ font-ttf-inconsolata 3.000 [required: any]
+     │  │     ├─ font-ttf-dejavu-sans-mono 2.37 [required: any]
+     │  │     └─ font-ttf-source-code-pro 2.038 [required: any]
+     │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
+     │  │  └─ dependencies of icu displayed above
+     │  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+     │  │  └─ dependencies of libexpat displayed above
+     │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
+     │  │  └─ dependencies of libfreetype displayed above
+     │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
+     │  │  └─ dependencies of libfreetype6 displayed above
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ libglib 2.90.0 [required: >=2.90.0,<3.0a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
+     │  │  │  └─ dependencies of libiconv displayed above
+     │  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
+     │  │  │  │  └─ dependencies of bzip2 displayed above
+     │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  │  └─ dependencies of libgcc displayed above
+     │  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  │     └─ dependencies of libzlib displayed above
+     │  │  ├─ libffi 3.7.0 [required: >=3.7.0,<3.8.0a0]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  └─ libgcc 16.2.0 [required: >=15]
+     │  │  │     └─ dependencies of libgcc displayed above
+     │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │     └─ dependencies of libzlib displayed above
+     │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+     │  │  └─ dependencies of libpng displayed above
+     │  ├─ libstdcxx 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libstdcxx displayed above
+     │  ├─ libxcb 1.17.0 [required: >=1.17.0,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ pthread-stubs 0.4 [required: any]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  └─ libgcc 16.2.0 [required: >=15]
+     │  │  │     └─ dependencies of libgcc displayed above
+     │  │  ├─ xorg-libxau 1.0.12 [required: >=1.0.12,<2.0a0]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  └─ libgcc 16.2.0 [required: >=15]
+     │  │  │     └─ dependencies of libgcc displayed above
+     │  │  └─ xorg-libxdmcp 1.1.5 [required: >=1.1.5,<2.0a0]
+     │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │     └─ libgcc 16.2.0 [required: >=15]
+     │  │        └─ dependencies of libgcc displayed above
+     │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  └─ dependencies of libzlib displayed above
+     │  ├─ pixman 0.46.4 [required: >=0.46.4,<1.0a0]
+     │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libstdcxx displayed above
+     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  └─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  └─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
+     │  │  │  └─ dependencies of xorg-libice displayed above
+     │  │  └─ libuuid 2.42.4 [required: >=2.42.2,<3.0a0]
+     │  │     └─ dependencies of libuuid displayed above
+     │  ├─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  └─ libxcb 1.17.0 [required: >=1.17.0,<2.0a0]
+     │  │     └─ dependencies of libxcb displayed above
+     │  ├─ xorg-libxext 1.3.7 [required: >=1.3.7,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+     │  │     └─ dependencies of xorg-libx11 displayed above
+     │  └─ xorg-libxrender 0.9.12 [required: >=0.9.12,<0.10.0a0]
+     │     ├─ __glibc [required: >=2.17,<3.0.a0]
+     │     ├─ libgcc 16.2.0 [required: >=14]
+     │     │  └─ dependencies of libgcc displayed above
+     │     └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+     │        └─ dependencies of xorg-libx11 displayed above
+     ├─ curl 8.22.0 [required: any]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ krb5 1.22.2 [required: >=1.22.2,<1.23.0a0]
+     │  │  └─ dependencies of krb5 displayed above
+     │  ├─ libcurl 8.22.0 [required: 8.22.0, ha042cf0_0]
+     │  │  └─ dependencies of libcurl displayed above
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ libpsl 0.23.1 [required: >=0.23.1,<0.24.0a0]
+     │  │  └─ dependencies of libpsl displayed above
+     │  ├─ libssh2 1.11.1 [required: >=1.11.1,<2.0a0]
+     │  │  └─ dependencies of libssh2 displayed above
+     │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  └─ dependencies of libzlib displayed above
+     │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
+     │  │  └─ dependencies of openssl displayed above
+     │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+     │     └─ dependencies of zstd displayed above
+     ├─ gcc_linux-64 16.2.0 [required: >=14]
+     │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0.*]
+     │  │  ├─ binutils_impl_linux-64 2.46.1 [required: >=2.46.1]
+     │  │  │  ├─ ld_impl_linux-64 2.46.1 [required: 2.46.1, default_hbd61a6d_102]
+     │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+     │  │  │  │     └─ dependencies of zstd displayed above
+     │  │  │  ├─ sysroot_linux-64 2.39 [required: any]
+     │  │  │  │  ├─ __glibc [required: >=2.39]
+     │  │  │  │  ├─ kernel-headers_linux-64 6.12.0 [required: 6.12.0, he073ed8_6]
+     │  │  │  │  └─ tzdata 2026c [required: any]
+     │  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+     │  │  │     └─ dependencies of zstd displayed above
+     │  │  ├─ libgcc 16.2.0 [required: >=16.2.0]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ libgcc-devel_linux-64 16.2.0 [required: 16.2.0, he3ce08f_107]
+     │  │  │  └─ __unix [required: any]
+     │  │  ├─ libgomp 16.2.0 [required: >=16.2.0]
+     │  │  │  └─ dependencies of libgomp displayed above
+     │  │  ├─ libsanitizer 16.2.0 [required: 16.2.0, h3048135_7]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  ├─ libgcc 16.2.0 [required: >=16.2.0]
+     │  │  │  │  └─ dependencies of libgcc displayed above
+     │  │  │  └─ libstdcxx 16.2.0 [required: >=16.2.0]
+     │  │  │     └─ dependencies of libstdcxx displayed above
+     │  │  ├─ libstdcxx 16.2.0 [required: >=16.2.0]
+     │  │  │  └─ dependencies of libstdcxx displayed above
+     │  │  ├─ libstdcxx-devel_linux-64 16.2.0 [required: 16.2.0, h86e191b_107]
+     │  │  │  └─ __unix [required: any]
+     │  │  └─ sysroot_linux-64 2.39 [required: any]
+     │  │     └─ dependencies of sysroot_linux-64 displayed above
+     │  ├─ binutils_linux-64 2.46.1 [required: any]
+     │  │  └─ binutils_impl_linux-64 2.46.1 [required: 2.46.1, default_hfdba357_102]
+     │  │     └─ dependencies of binutils_impl_linux-64 displayed above
+     │  └─ sysroot_linux-64 2.39 [required: any]
+     │     └─ dependencies of sysroot_linux-64 displayed above
+     ├─ gfortran_impl_linux-64 16.2.0 [required: any]
+     │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0.*]
+     │  │  └─ dependencies of gcc_impl_linux-64 displayed above
+     │  ├─ libgcc 16.2.0 [required: >=16.2.0]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ libgfortran5 16.2.0 [required: >=16.2.0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  └─ libgcc 16.2.0 [required: >=16.2.0]
+     │  │     └─ dependencies of libgcc displayed above
+     │  ├─ libstdcxx 16.2.0 [required: >=16.2.0]
+     │  │  └─ dependencies of libstdcxx displayed above
+     │  └─ sysroot_linux-64 2.39 [required: any]
+     │     └─ dependencies of sysroot_linux-64 displayed above
+     ├─ gsl 2.7 [required: >=2.7,<2.8.0a0]
+     │  ├─ libblas 3.11.0 [required: >=3.8.0,<4.0a0]
+     │  │  └─ libopenblas 0.3.34 [required: >=0.3.34,<1.0a0]
+     │  │     ├─ libgfortran5 16.2.0 [required: >=15.3.0]
+     │  │     │  └─ dependencies of libgfortran5 displayed above
+     │  │     ├─ libgfortran 16.2.0 [required: any]
+     │  │     │  └─ libgfortran5 16.2.0 [required: 16.2.0, h6b99dfc_7]
+     │  │     │     └─ dependencies of libgfortran5 displayed above
+     │  │     ├─ libgcc 16.2.0 [required: >=15]
+     │  │     │  └─ dependencies of libgcc displayed above
+     │  │     └─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ libcblas 3.11.0 [required: >=3.8.0,<4.0a0]
+     │  │  └─ libblas 3.11.0 [required: 3.11.0, 11_h4a7cf45_openblas]
+     │  │     └─ dependencies of libblas displayed above
+     │  └─ libgcc-ng 16.2.0 [required: >=9.3.0]
+     │     └─ libgcc 16.2.0 [required: 16.2.0, ha9f2e26_7]
+     │        └─ dependencies of libgcc displayed above
+     ├─ gxx_linux-64 16.2.0 [required: >=14]
+     │  ├─ gxx_impl_linux-64 16.2.0 [required: 16.2.0.*]
+     │  │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0, h9891192_7]
+     │  │  │  └─ dependencies of gcc_impl_linux-64 displayed above
+     │  │  ├─ libstdcxx-devel_linux-64 16.2.0 [required: 16.2.0, h86e191b_107]
+     │  │  │  └─ dependencies of libstdcxx-devel_linux-64 displayed above
+     │  │  ├─ sysroot_linux-64 2.39 [required: any]
+     │  │  │  └─ dependencies of sysroot_linux-64 displayed above
+     │  │  └─ tzdata 2026c [required: any]
+     │  ├─ gcc_linux-64 16.2.0 [required: ==16.2.0, h0ab548f_2]
+     │  │  └─ dependencies of gcc_linux-64 displayed above
+     │  ├─ binutils_linux-64 2.46.1 [required: any]
+     │  │  └─ dependencies of binutils_linux-64 displayed above
+     │  └─ sysroot_linux-64 2.39 [required: any]
+     │     └─ dependencies of sysroot_linux-64 displayed above
+     ├─ icu 78.3 [required: >=78.3,<79.0a0]
+     │  └─ dependencies of icu displayed above
+     ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
+     │  └─ dependencies of libblas displayed above
+     ├─ libcurl 8.22.0 [required: >=8.20.0,<9.0a0]
+     │  └─ dependencies of libcurl displayed above
+     ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  └─ libgcc 16.2.0 [required: >=14]
+     │     └─ dependencies of libgcc displayed above
+     ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+     │  └─ dependencies of libexpat displayed above
+     ├─ libgcc 16.2.0 [required: >=14]
+     │  └─ dependencies of libgcc displayed above
+     ├─ libgfortran 16.2.0 [required: any]
+     │  └─ dependencies of libgfortran displayed above
+     ├─ libgfortran5 16.2.0 [required: >=14.3.0]
+     │  └─ dependencies of libgfortran5 displayed above
+     ├─ libglib 2.90.0 [required: >=2.88.1,<3.0a0]
+     │  └─ dependencies of libglib displayed above
+     ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
+     │  └─ dependencies of libiconv displayed above
+     ├─ libjpeg-turbo 3.2.0 [required: >=3.1.4.1,<4.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  └─ libgcc 16.2.0 [required: >=14]
+     │     └─ dependencies of libgcc displayed above
+     ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
+     │  └─ libblas 3.11.0 [required: 3.11.0, 11_h4a7cf45_openblas]
+     │     └─ dependencies of libblas displayed above
+     ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
+     │  └─ dependencies of liblzma displayed above
+     ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+     │  └─ dependencies of libpng displayed above
+     ├─ libstdcxx 16.2.0 [required: >=14]
+     │  └─ dependencies of libstdcxx displayed above
+     ├─ libtiff 4.7.2 [required: >=4.7.1,<4.8.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  └─ libstdcxx 16.2.0 [required: >=14]
+     │  │     └─ dependencies of libstdcxx displayed above
+     │  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
+     │  │  └─ dependencies of libdeflate displayed above
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
+     │  │  └─ dependencies of libjpeg-turbo displayed above
+     │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
+     │  │  └─ dependencies of liblzma displayed above
+     │  ├─ libstdcxx 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libstdcxx displayed above
+     │  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  └─ libgcc 16.2.0 [required: >=14]
+     │  │     └─ dependencies of libgcc displayed above
+     │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │  └─ dependencies of libzlib displayed above
+     │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+     │     └─ dependencies of zstd displayed above
+     ├─ libuuid 2.42.4 [required: >=2.42.1,<3.0a0]
+     │  └─ dependencies of libuuid displayed above
+     ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  └─ dependencies of libzlib displayed above
+     ├─ make 4.4.1 [required: any]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  └─ libgcc 16.2.0 [required: >=14]
+     │     └─ dependencies of libgcc displayed above
+     ├─ pango 1.58.2 [required: >=1.56.4,<2.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ cairo 1.18.6 [required: >=1.18.4,<2.0a0]
+     │  │  └─ dependencies of cairo displayed above
+     │  ├─ fontconfig 2.18.3 [required: >=2.18.3,<3.0a0]
+     │  │  └─ dependencies of fontconfig displayed above
+     │  ├─ fonts-conda-ecosystem 1 [required: any]
+     │  │  └─ dependencies of fonts-conda-ecosystem displayed above
+     │  ├─ fribidi 1.0.17 [required: >=1.0.16,<2.0a0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  └─ libgcc 16.2.0 [required: >=15]
+     │  │     └─ dependencies of libgcc displayed above
+     │  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+     │  │  └─ dependencies of libexpat displayed above
+     │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
+     │  │  └─ dependencies of libfreetype displayed above
+     │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
+     │  │  └─ dependencies of libfreetype6 displayed above
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ libglib 2.90.0 [required: >=2.88.3,<3.0a0]
+     │  │  └─ dependencies of libglib displayed above
+     │  ├─ libharfbuzz 14.5.0 [required: >=14.4.0]
+     │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  ├─ cairo 1.18.6 [required: >=1.18.6,<2.0a0]
+     │  │  │  └─ dependencies of cairo displayed above
+     │  │  ├─ graphite2 1.3.15 [required: >=1.3.15,<2.0a0]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+     │  │  │  │  └─ dependencies of libstdcxx displayed above
+     │  │  │  └─ libgcc 16.2.0 [required: >=14]
+     │  │  │     └─ dependencies of libgcc displayed above
+     │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
+     │  │  │  └─ dependencies of icu displayed above
+     │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
+     │  │  │  └─ dependencies of libfreetype displayed above
+     │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
+     │  │  │  └─ dependencies of libfreetype6 displayed above
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ libglib 2.90.0 [required: >=2.90.0,<3.0a0]
+     │  │  │  └─ dependencies of libglib displayed above
+     │  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+     │  │  │  └─ dependencies of libpng displayed above
+     │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libstdcxx displayed above
+     │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │  │     └─ dependencies of libzlib displayed above
+     │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+     │  │  └─ dependencies of libpng displayed above
+     │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+     │     └─ dependencies of libzlib displayed above
+     ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
+     │  └─ dependencies of pcre2 displayed above
+     ├─ readline 8.3 [required: >=8.3,<9.0a0]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  └─ ncurses 6.6 [required: >=6.6,<7.0a0]
+     │     └─ dependencies of ncurses displayed above
+     ├─ sed 4.10 [required: any]
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  └─ libgcc 16.2.0 [required: >=14]
+     │     └─ dependencies of libgcc displayed above
+     ├─ tk 8.6.13 [required: >=8.6.13,<8.7.0a0]
+     │  └─ dependencies of tk displayed above
+     ├─ tktable 2.10 [required: any]
+     │  ├─ tk 8.6.13 [required: >=8.6.13,<8.7.0a0]
+     │  │  └─ dependencies of tk displayed above
+     │  ├─ libgcc 16.2.0 [required: >=15]
+     │  │  └─ dependencies of libgcc displayed above
+     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+     │     └─ dependencies of xorg-libx11 displayed above
+     ├─ tzdata 2026c [required: >=2024a]
+     ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
+     │  └─ dependencies of xorg-libice displayed above
+     ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
+     │  └─ dependencies of xorg-libsm displayed above
+     ├─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+     │  └─ dependencies of xorg-libx11 displayed above
+     └─ xorg-libxt 1.3.1 [required: >=1.3.1,<2.0a0]
+        ├─ __glibc [required: >=2.17,<3.0.a0]
+        ├─ libgcc 16.2.0 [required: >=15]
+        │  └─ dependencies of libgcc displayed above
+        ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
+        │  └─ dependencies of xorg-libice displayed above
+        ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
+        │  └─ dependencies of xorg-libsm displayed above
+        └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
+           └─ dependencies of xorg-libx11 displayed above
+r-nloptr==2.2.1
+  ├─ __glibc [required: >=2.17,<3.0.a0]
+  ├─ libgcc 16.2.0 [required: >=15]
+  │  └─ dependencies of libgcc displayed above
+  ├─ libgfortran 16.2.0 [required: any]
+  │  └─ dependencies of libgfortran displayed above
+  ├─ libgfortran5 16.2.0 [required: >=15.3.0]
+  │  └─ dependencies of libgfortran5 displayed above
+  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  └─ dependencies of libstdcxx displayed above
+  ├─ nlopt 2.11.0 [required: >=2.11.0,<2.12.0a0]
+  │  ├─ python 3.13.15 [required: any]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  └─ dependencies of libstdcxx displayed above
   │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  └─ dependencies of libgcc displayed above
-  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ numpy 2.5.5 [required: >=1.25,<3]
+  │  │  ├─ python 3.13.15 [required: any]
   │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
-  │  │  └─ libstdcxx 16.2.0 [required: >=15]
-  │  │     └─ dependencies of libstdcxx displayed above
-  │  ├─ muparser 2.3.5 [required: >=2.3.5,<2.4.0a0]
   │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
+  │  │  │  └─ dependencies of libblas displayed above
+  │  │  ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
+  │  │  │  └─ dependencies of liblapack displayed above
+  │  │  ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │  └─ libcblas 3.11.0 [required: >=3.9.0,<4.0a0]
+  │  │     └─ dependencies of libcblas displayed above
+  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+     └─ dependencies of r-base displayed above
+r-terra==1.9_50
+  ├─ __glibc [required: >=2.17,<3.0.a0]
+  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
+  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libgcc displayed above
+  │  └─ libstdcxx 16.2.0 [required: >=15]
+  │     └─ dependencies of libstdcxx displayed above
+  ├─ libgcc 16.2.0 [required: >=15]
+  │  └─ dependencies of libgcc displayed above
+  ├─ libgdal-core 3.13.3 [required: >=3.13.3,<4.0a0]
+  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libstdcxx displayed above
+  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libgcc displayed above
+  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
+  │  │  └─ dependencies of libdeflate displayed above
+  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
+  │  │  └─ dependencies of libpng displayed above
+  │  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
+  │  │  └─ dependencies of libjpeg-turbo displayed above
+  │  ├─ giflib 6.1.3 [required: >=6.1.3,<6.2.0a0]
   │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  └─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │     └─ dependencies of libgcc displayed above
-  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │     └─ dependencies of libzlib displayed above
+  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
+  │  │  └─ dependencies of geos displayed above
   │  ├─ xerces-c 3.3.0 [required: >=3.3.0,<3.4.0a0]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
@@ -2355,68 +1480,10 @@ gdal==3.13.3
   │  │  └─ libstdcxx 16.2.0 [required: >=15]
   │  │     └─ dependencies of libstdcxx displayed above
   │  ├─ json-c 0.18 [required: >=0.18,<0.19.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ libgcc 16.2.0 [required: >=13]
-  │  │     └─ dependencies of libgcc displayed above
-  │  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │     └─ dependencies of libgcc displayed above
-  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
-  │  │  │  └─ dependencies of bzip2 displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │     └─ dependencies of libzlib displayed above
-  │  ├─ giflib 6.1.3 [required: >=6.1.3,<6.2.0a0]
   │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  └─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
-  │  │  └─ dependencies of lz4-c displayed above
-  │  ├─ libjxl 0.12.0 [required: >=0.12.0,<0.13.0a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libhwy 1.4.0 [required: >=1.4.0,<1.5.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │     └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libbrotlienc 1.2.0 [required: >=1.2.0,<1.3.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libbrotlicommon 1.2.0 [required: 1.2.0, h39a168f_3]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  └─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  └─ libgcc 16.2.0 [required: >=15]
-  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  └─ libbrotlidec 1.2.0 [required: >=1.2.0,<1.3.0a0]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ libbrotlicommon 1.2.0 [required: 1.2.0, h39a168f_3]
-  │  │     │  └─ dependencies of libbrotlicommon displayed above
-  │  │     └─ libgcc 16.2.0 [required: >=15]
-  │  │        └─ dependencies of libgcc displayed above
-  │  ├─ libcurl 8.21.0 [required: >=8.21.0,<9.0a0]
-  │  │  └─ dependencies of libcurl displayed above
-  │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
-  │  │  └─ dependencies of openssl displayed above
-  │  ├─ libxml2 2.15.3 [required: any]
-  │  │  └─ dependencies of libxml2 displayed above
-  │  ├─ libxml2-16 2.15.3 [required: >=2.15.3]
-  │  │  └─ dependencies of libxml2-16 displayed above
-  │  ├─ libarchive 3.8.9 [required: >=3.8.9,<3.9.0a0]
-  │  │  └─ dependencies of libarchive displayed above
-  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  └─ dependencies of libzlib displayed above
-  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
-  │  │  └─ dependencies of liblzma displayed above
-  │  ├─ proj 9.8.1 [required: >=9.8.1,<9.9.0a0]
+  │  ├─ proj 9.9.0 [required: >=9.9.0,<9.10.0a0]
   │  │  ├─ sqlite 3.53.4 [required: any]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
@@ -2436,136 +1503,109 @@ gdal==3.13.3
   │  │  │  ├─ ncurses 6.6 [required: >=6.6,<7.0a0]
   │  │  │  │  └─ dependencies of ncurses displayed above
   │  │  │  └─ readline 8.3 [required: >=8.3,<9.0a0]
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │     │  └─ dependencies of libgcc displayed above
-  │  │  │     └─ ncurses 6.6 [required: >=6.6,<7.0a0]
-  │  │  │        └─ dependencies of ncurses displayed above
-  │  │  ├─ libtiff 4.7.2 [required: >=4.7.1,<4.8.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  │  └─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  │     └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
-  │  │  │  │  └─ dependencies of libjpeg-turbo displayed above
-  │  │  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
-  │  │  │  │  └─ dependencies of liblzma displayed above
-  │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
-  │  │  │  │  └─ dependencies of libwebp-base displayed above
-  │  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  │  └─ dependencies of libzlib displayed above
-  │  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │  │     └─ dependencies of zstd displayed above
-  │  │  ├─ libcurl 8.21.0 [required: >=8.19.0,<9.0a0]
+  │  │  │     └─ dependencies of readline displayed above
+  │  │  ├─ libtiff 4.7.2 [required: >=4.7.2,<4.8.0a0]
+  │  │  │  └─ dependencies of libtiff displayed above
+  │  │  ├─ libcurl 8.22.0 [required: >=8.22.0,<9.0a0]
   │  │  │  └─ dependencies of libcurl displayed above
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  └─ libsqlite 3.53.4 [required: >=3.53.0,<4.0a0]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  └─ libsqlite 3.53.4 [required: >=3.53.4,<4.0a0]
   │  │     └─ dependencies of libsqlite displayed above
+  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+  │  │  └─ dependencies of libzlib displayed above
+  │  ├─ libsqlite 3.53.4 [required: >=3.53.4,<4.0a0]
+  │  │  └─ dependencies of libsqlite displayed above
+  │  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
+  │  │  └─ dependencies of libwebp-base displayed above
   │  ├─ libkml 1.3.0 [required: >=1.3.0,<1.4.0a0]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libexpat 2.8.1 [required: >=2.7.5,<3.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │     └─ dependencies of libgcc displayed above
+  │  │  ├─ libexpat 2.8.5 [required: >=2.7.5,<3.0a0]
+  │  │  │  └─ dependencies of libexpat displayed above
   │  │  ├─ libgcc 16.2.0 [required: >=14]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ libstdcxx 16.2.0 [required: >=14]
   │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │  └─ dependencies of libzlib displayed above
-  │  │  └─ uriparser 0.9.8 [required: >=0.9.8,<1.0a0]
-  │  │     ├─ libgcc-ng 16.2.0 [required: >=12]
-  │  │     │  └─ libgcc 16.2.0 [required: 16.2.0, ha9f2e26_4]
-  │  │     │     └─ dependencies of libgcc displayed above
-  │  │     └─ libstdcxx-ng 16.2.0 [required: >=12]
-  │  │        └─ libstdcxx 16.2.0 [required: 16.2.0, h934c35e_4]
-  │  │           └─ dependencies of libstdcxx displayed above
-  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  └─ dependencies of libexpat displayed above
-  │  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
-  │  │  └─ dependencies of lerc displayed above
+  │  │  └─ uriparser 0.9.9 [required: >=0.9.8,<1.0a0]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     └─ libstdcxx 16.2.0 [required: >=15]
+  │  │        └─ dependencies of libstdcxx displayed above
+  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
+  │  │  └─ dependencies of libiconv displayed above
   │  ├─ libspatialite 5.1.0 [required: >=5.1.0,<5.2.0a0]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ freexl 2.0.0 [required: >=2.0.0,<3.0a0]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  │  │  └─ dependencies of libexpat displayed above
   │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
-  │  │  │  │  └─ dependencies of libiconv displayed above
-  │  │  │  └─ minizip 4.2.2 [required: >=4.2.2,<5.0a0]
-  │  │  │     ├─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │     │  └─ dependencies of libstdcxx displayed above
-  │  │  │     ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │     │  └─ dependencies of libgcc displayed above
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │  │     │  └─ dependencies of zstd displayed above
-  │  │  │     ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │     │  └─ dependencies of libzlib displayed above
-  │  │  │     ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
-  │  │  │     │  └─ dependencies of libiconv displayed above
-  │  │  │     ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
-  │  │  │     │  └─ dependencies of bzip2 displayed above
-  │  │  │     ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
-  │  │  │     │  └─ dependencies of openssl displayed above
-  │  │  │     └─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
-  │  │  │        └─ dependencies of liblzma displayed above
+  │  │  │  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+  │  │  │  │  └─ dependencies of libexpat displayed above
+  │  │  │  ├─ minizip 4.2.2 [required: >=4.2.2,<5.0a0]
+  │  │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  │  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+  │  │  │  │  │  └─ dependencies of zstd displayed above
+  │  │  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+  │  │  │  │  │  └─ dependencies of libzlib displayed above
+  │  │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
+  │  │  │  │  │  └─ dependencies of libiconv displayed above
+  │  │  │  │  ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
+  │  │  │  │  │  └─ dependencies of bzip2 displayed above
+  │  │  │  │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
+  │  │  │  │  │  └─ dependencies of openssl displayed above
+  │  │  │  │  └─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
+  │  │  │  │     └─ dependencies of liblzma displayed above
+  │  │  │  └─ libiconv 1.18 [required: >=1.18,<2.0a0]
+  │  │  │     └─ dependencies of libiconv displayed above
   │  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
   │  │  │  └─ dependencies of geos displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ librttopo 1.1.0 [required: >=1.1.0,<1.2.0a0]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
   │  │  │  │  └─ dependencies of geos displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ libstdcxx 16.2.0 [required: >=14]
+  │  │  │  └─ libstdcxx 16.2.0 [required: >=15]
   │  │  │     └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libsqlite 3.53.4 [required: >=3.51.2,<4.0a0]
+  │  │  ├─ libsqlite 3.53.4 [required: >=3.53.4,<4.0a0]
   │  │  │  └─ dependencies of libsqlite displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libxml2 2.15.3 [required: any]
+  │  │  ├─ libxml2 2.15.4 [required: any]
   │  │  │  └─ dependencies of libxml2 displayed above
-  │  │  ├─ libxml2-16 2.15.3 [required: >=2.14.6]
+  │  │  ├─ libxml2-16 2.15.4 [required: >=2.15.4]
   │  │  │  └─ dependencies of libxml2-16 displayed above
-  │  │  ├─ libxml2-devel 2.15.3 [required: any]
+  │  │  ├─ libxml2-devel 2.15.4 [required: any]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
   │  │  │  │  └─ dependencies of icu displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
   │  │  │  │  └─ dependencies of libiconv displayed above
   │  │  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
   │  │  │  │  └─ dependencies of liblzma displayed above
-  │  │  │  ├─ libxml2 2.15.3 [required: 2.15.3, h49c6c72_1]
+  │  │  │  ├─ libxml2 2.15.4 [required: 2.15.4, h7df9aa5_0]
   │  │  │  │  └─ dependencies of libxml2 displayed above
-  │  │  │  ├─ libxml2-16 2.15.3 [required: 2.15.3, hca6bf5a_1]
+  │  │  │  ├─ libxml2-16 2.15.4 [required: 2.15.4, hf3af7cc_0]
   │  │  │  │  └─ dependencies of libxml2-16 displayed above
   │  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │     └─ dependencies of libzlib displayed above
-  │  │  ├─ libzlib 1.3.2 [required: >=1.3.1,<2.0a0]
+  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │  └─ dependencies of libzlib displayed above
-  │  │  ├─ proj 9.8.1 [required: >=9.8.0,<9.9.0a0]
+  │  │  ├─ proj 9.9.0 [required: >=9.9.0,<9.10.0a0]
   │  │  │  └─ dependencies of proj displayed above
   │  │  ├─ sqlite 3.53.4 [required: any]
   │  │  │  └─ dependencies of sqlite displayed above
@@ -2573,670 +1613,160 @@ gdal==3.13.3
   │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     └─ libzlib 1.3.2 [required: 1.3.2, h25fd6f3_3]
   │  │        └─ dependencies of libzlib displayed above
-  │  ├─ libsqlite 3.53.4 [required: >=3.53.4,<4.0a0]
-  │  │  └─ dependencies of libsqlite displayed above
+  │  ├─ libarchive 3.8.9 [required: >=3.8.9,<3.9.0a0]
+  │  │  └─ dependencies of libarchive displayed above
+  │  ├─ libjxl 0.12.0 [required: >=0.12.0,<0.13.0a0]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libbrotlienc 1.2.0 [required: >=1.2.0,<1.3.0a0]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libbrotlicommon 1.2.0 [required: 1.2.0, h39a168f_4]
+  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  │  └─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │     └─ dependencies of libgcc displayed above
+  │  │  │  └─ libgcc 16.2.0 [required: >=15]
+  │  │  │     └─ dependencies of libgcc displayed above
+  │  │  ├─ libbrotlidec 1.2.0 [required: >=1.2.0,<1.3.0a0]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libbrotlicommon 1.2.0 [required: 1.2.0, h39a168f_4]
+  │  │  │  │  └─ dependencies of libbrotlicommon displayed above
+  │  │  │  └─ libgcc 16.2.0 [required: >=15]
+  │  │  │     └─ dependencies of libgcc displayed above
+  │  │  └─ libhwy 1.4.0 [required: >=1.4.0,<1.5.0a0]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     └─ libstdcxx 16.2.0 [required: >=15]
+  │  │        └─ dependencies of libstdcxx displayed above
+  │  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+  │  │  └─ dependencies of libexpat displayed above
+  │  ├─ muparser 2.3.5 [required: >=2.3.5,<2.4.0a0]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  └─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
+  │  │  └─ dependencies of lz4-c displayed above
   │  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
   │  │  └─ dependencies of zstd displayed above
-  │  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
-  │  │  └─ dependencies of libdeflate displayed above
-  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
-  │  │  └─ dependencies of libiconv displayed above
-  │  └─ blosc 1.21.6 [required: >=1.21.6,<2.0a0]
-  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     ├─ libgcc 16.2.0 [required: >=13]
-  │     │  └─ dependencies of libgcc displayed above
-  │     ├─ libstdcxx 16.2.0 [required: >=13]
-  │     │  └─ dependencies of libstdcxx displayed above
-  │     ├─ libzlib 1.3.2 [required: >=1.3.1,<2.0a0]
-  │     │  └─ dependencies of libzlib displayed above
-  │     ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
-  │     │  └─ dependencies of lz4-c displayed above
-  │     ├─ snappy 1.2.2 [required: >=1.2.1,<1.3.0a0]
-  │     │  ├─ libgcc 16.2.0 [required: >=14]
-  │     │  │  └─ dependencies of libgcc displayed above
-  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     │  └─ libstdcxx 16.2.0 [required: >=14]
-  │     │     └─ dependencies of libstdcxx displayed above
-  │     └─ zstd 1.5.7 [required: >=1.5.6,<1.6.0a0]
-  │        └─ dependencies of zstd displayed above
-  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
+  │  │  └─ dependencies of openssl displayed above
+  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
+  │  │  └─ dependencies of pcre2 displayed above
+  │  ├─ blosc 1.21.7 [required: >=1.21.6,<2.0a0]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+  │  │  │  └─ dependencies of libzlib displayed above
+  │  │  ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
+  │  │  │  └─ dependencies of lz4-c displayed above
+  │  │  ├─ snappy 1.3.1 [required: >=1.3.1,<1.4.0a0]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  └─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │     └─ dependencies of libstdcxx displayed above
+  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+  │  │     └─ dependencies of zstd displayed above
+  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
+  │  │  └─ dependencies of liblzma displayed above
+  │  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
+  │  │  └─ dependencies of lerc displayed above
+  │  ├─ libcurl 8.22.0 [required: >=8.22.0,<9.0a0]
+  │  │  └─ dependencies of libcurl displayed above
+  │  ├─ libxml2 2.15.4 [required: any]
+  │  │  └─ dependencies of libxml2 displayed above
+  │  └─ libxml2-16 2.15.4 [required: >=2.15.4]
+  │     └─ dependencies of libxml2-16 displayed above
+  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  └─ dependencies of libstdcxx displayed above
+  ├─ proj 9.9.0 [required: >=9.9.0,<9.10.0a0]
+  │  └─ dependencies of proj displayed above
+  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  └─ dependencies of r-base displayed above
+  └─ r-rcpp 1.1.2 [required: >=1.0_10]
+     ├─ __glibc [required: >=2.17,<3.0.a0]
+     ├─ libgcc 16.2.0 [required: >=14]
+     │  └─ dependencies of libgcc displayed above
+     ├─ libstdcxx 16.2.0 [required: >=14]
+     │  └─ dependencies of libstdcxx displayed above
+     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+        └─ dependencies of r-base displayed above
+gdal==3.13.3
+  ├─ python 3.13.15 [required: any]
+  ├─ libgdal-core 3.13.3 [required: 3.13.3.*]
+  │  └─ dependencies of libgdal-core displayed above
   ├─ libstdcxx 16.2.0 [required: >=15]
   │  └─ dependencies of libstdcxx displayed above
   ├─ libgcc 16.2.0 [required: >=15]
   │  └─ dependencies of libgcc displayed above
-  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
-  │  └─ dependencies of geos displayed above
-  ├─ muparser 2.3.5 [required: >=2.3.5,<2.4.0a0]
-  │  └─ dependencies of muparser displayed above
-  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
-  │  └─ dependencies of libjpeg-turbo displayed above
+  ├─ __glibc [required: >=2.17,<3.0.a0]
+  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
+  │  └─ dependencies of libdeflate displayed above
   ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
   │  └─ dependencies of libpng displayed above
+  ├─ libjpeg-turbo 3.2.0 [required: >=3.2.0,<4.0a0]
+  │  └─ dependencies of libjpeg-turbo displayed above
+  ├─ giflib 6.1.3 [required: >=6.1.3,<6.2.0a0]
+  │  └─ dependencies of giflib displayed above
+  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
+  │  └─ dependencies of geos displayed above
   ├─ xerces-c 3.3.0 [required: >=3.3.0,<3.4.0a0]
   │  └─ dependencies of xerces-c displayed above
   ├─ json-c 0.18 [required: >=0.18,<0.19.0a0]
   │  └─ dependencies of json-c displayed above
-  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
-  │  └─ dependencies of libwebp-base displayed above
-  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
-  │  └─ dependencies of pcre2 displayed above
-  ├─ giflib 6.1.3 [required: >=6.1.3,<6.2.0a0]
-  │  └─ dependencies of giflib displayed above
-  ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
-  │  └─ dependencies of lz4-c displayed above
-  ├─ libjxl 0.12.0 [required: >=0.12.0,<0.13.0a0]
-  │  └─ dependencies of libjxl displayed above
-  ├─ libcurl 8.21.0 [required: >=8.21.0,<9.0a0]
-  │  └─ dependencies of libcurl displayed above
-  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
-  │  └─ dependencies of openssl displayed above
-  ├─ libxml2 2.15.3 [required: any]
-  │  └─ dependencies of libxml2 displayed above
-  ├─ libxml2-16 2.15.3 [required: >=2.15.3]
-  │  └─ dependencies of libxml2-16 displayed above
-  ├─ libarchive 3.8.9 [required: >=3.8.9,<3.9.0a0]
-  │  └─ dependencies of libarchive displayed above
+  ├─ proj 9.9.0 [required: >=9.9.0,<9.10.0a0]
+  │  └─ dependencies of proj displayed above
   ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  └─ dependencies of libzlib displayed above
-  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
-  │  └─ dependencies of liblzma displayed above
-  ├─ proj 9.8.1 [required: >=9.8.1,<9.9.0a0]
-  │  └─ dependencies of proj displayed above
-  ├─ libkml 1.3.0 [required: >=1.3.0,<1.4.0a0]
-  │  └─ dependencies of libkml displayed above
-  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  └─ dependencies of libexpat displayed above
-  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
-  │  └─ dependencies of lerc displayed above
-  ├─ libspatialite 5.1.0 [required: >=5.1.0,<5.2.0a0]
-  │  └─ dependencies of libspatialite displayed above
   ├─ libsqlite 3.53.4 [required: >=3.53.4,<4.0a0]
   │  └─ dependencies of libsqlite displayed above
-  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  └─ dependencies of zstd displayed above
-  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
-  │  └─ dependencies of libdeflate displayed above
+  ├─ libwebp-base 1.6.0 [required: >=1.6.0,<2.0a0]
+  │  └─ dependencies of libwebp-base displayed above
+  ├─ libkml 1.3.0 [required: >=1.3.0,<1.4.0a0]
+  │  └─ dependencies of libkml displayed above
   ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
   │  └─ dependencies of libiconv displayed above
-  ├─ blosc 1.21.6 [required: >=1.21.6,<2.0a0]
+  ├─ libspatialite 5.1.0 [required: >=5.1.0,<5.2.0a0]
+  │  └─ dependencies of libspatialite displayed above
+  ├─ libarchive 3.8.9 [required: >=3.8.9,<3.9.0a0]
+  │  └─ dependencies of libarchive displayed above
+  ├─ libjxl 0.12.0 [required: >=0.12.0,<0.13.0a0]
+  │  └─ dependencies of libjxl displayed above
+  ├─ libexpat 2.8.5 [required: >=2.8.1,<3.0a0]
+  │  └─ dependencies of libexpat displayed above
+  ├─ muparser 2.3.5 [required: >=2.3.5,<2.4.0a0]
+  │  └─ dependencies of muparser displayed above
+  ├─ lz4-c 1.10.0 [required: >=1.10.0,<1.11.0a0]
+  │  └─ dependencies of lz4-c displayed above
+  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+  │  └─ dependencies of zstd displayed above
+  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
+  │  └─ dependencies of openssl displayed above
+  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
+  │  └─ dependencies of pcre2 displayed above
+  ├─ blosc 1.21.7 [required: >=1.21.6,<2.0a0]
   │  └─ dependencies of blosc displayed above
+  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
+  │  └─ dependencies of liblzma displayed above
+  ├─ lerc 4.2.0 [required: >=4.2.0,<5.0a0]
+  │  └─ dependencies of lerc displayed above
+  ├─ libcurl 8.22.0 [required: >=8.22.0,<9.0a0]
+  │  └─ dependencies of libcurl displayed above
+  ├─ libxml2 2.15.4 [required: any]
+  │  └─ dependencies of libxml2 displayed above
+  ├─ libxml2-16 2.15.4 [required: >=2.15.4]
+  │  └─ dependencies of libxml2-16 displayed above
   ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  └─ numpy 2.5.3 [required: >=1.25,<3]
-     ├─ python 3.13.15 [required: any]
-     ├─ libgcc 16.2.0 [required: >=15]
-     │  └─ dependencies of libgcc displayed above
-     ├─ __glibc [required: >=2.17,<3.0.a0]
-     ├─ libstdcxx 16.2.0 [required: >=15]
-     │  └─ dependencies of libstdcxx displayed above
-     ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
-     │  └─ libblas 3.11.0 [required: 3.11.0, 10_h4a7cf45_openblas]
-     │     └─ libopenblas 0.3.34 [required: >=0.3.34,<1.0a0]
-     │        ├─ __glibc [required: >=2.17,<3.0.a0]
-     │        ├─ libgcc 16.2.0 [required: >=15]
-     │        │  └─ dependencies of libgcc displayed above
-     │        ├─ libgfortran 16.2.0 [required: any]
-     │        │  └─ libgfortran5 16.2.0 [required: 16.2.0, h6b99dfc_4]
-     │        │     ├─ __glibc [required: >=2.17,<3.0.a0]
-     │        │     └─ libgcc 16.2.0 [required: >=16.2.0]
-     │        │        └─ dependencies of libgcc displayed above
-     │        └─ libgfortran5 16.2.0 [required: >=15.3.0]
-     │           └─ dependencies of libgfortran5 displayed above
-     ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
-     ├─ libcblas 3.11.0 [required: >=3.9.0,<4.0a0]
-     │  └─ libblas 3.11.0 [required: 3.11.0, 10_h4a7cf45_openblas]
-     │     └─ dependencies of libblas displayed above
-     └─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
-        └─ dependencies of libblas displayed above
-r-gstat==2.1_6
-  ├─ __glibc [required: >=2.17,<3.0.a0]
-  ├─ libgcc 16.2.0 [required: >=14]
-  │  └─ dependencies of libgcc displayed above
-  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ _openmp_mutex 4.5 [required: >=4.5]
-  │  │  └─ dependencies of _openmp_mutex displayed above
-  │  ├─ _r-mutex 1.0.1 [required: 1.*, anacondar_1]
-  │  ├─ bwidget 1.10.1 [required: any]
-  │  │  └─ tk 8.6.13 [required: any]
-  │  │     ├─ libgcc 16.2.0 [required: >=15]
-  │  │     │  └─ dependencies of libgcc displayed above
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │        └─ dependencies of libzlib displayed above
-  │  ├─ bzip2 1.0.8 [required: >=1.0.8,<2.0a0]
-  │  │  └─ dependencies of bzip2 displayed above
-  │  ├─ cairo 1.18.4 [required: >=1.18.4,<2.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ fontconfig 2.18.3 [required: >=2.18.3,<3.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  │  │  └─ dependencies of libexpat displayed above
-  │  │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
-  │  │  │  │  └─ libfreetype6 2.14.3 [required: >=2.14.3]
-  │  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │     ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │     │  └─ dependencies of libgcc displayed above
-  │  │  │  │     ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  │  │     │  └─ dependencies of libpng displayed above
-  │  │  │  │     └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  │        └─ dependencies of libzlib displayed above
-  │  │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
-  │  │  │  │  └─ dependencies of libfreetype6 displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libuuid 2.42.2 [required: >=2.42.2,<3.0a0]
-  │  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  │  └─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │     └─ dependencies of libzlib displayed above
-  │  │  ├─ fonts-conda-ecosystem 1 [required: any]
-  │  │  │  └─ fonts-conda-forge 1 [required: any]
-  │  │  │     ├─ font-ttf-ubuntu 0.83 [required: any]
-  │  │  │     ├─ font-ttf-inconsolata 3.000 [required: any]
-  │  │  │     ├─ font-ttf-dejavu-sans-mono 2.37 [required: any]
-  │  │  │     └─ font-ttf-source-code-pro 2.038 [required: any]
-  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
-  │  │  │  └─ dependencies of icu displayed above
-  │  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  │  └─ dependencies of libexpat displayed above
-  │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
-  │  │  │  └─ dependencies of libfreetype displayed above
-  │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
-  │  │  │  └─ dependencies of libfreetype6 displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libglib 2.88.3 [required: >=2.88.3,<3.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
-  │  │  │  │  └─ dependencies of pcre2 displayed above
-  │  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  │  └─ dependencies of libzlib displayed above
-  │  │  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
-  │  │  │  │  └─ dependencies of libiconv displayed above
-  │  │  │  └─ libffi 3.7.0 [required: >=3.7.0,<3.8.0a0]
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     └─ libgcc 16.2.0 [required: >=15]
-  │  │  │        └─ dependencies of libgcc displayed above
-  │  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  │  └─ dependencies of libpng displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libxcb 1.17.0 [required: >=1.17.0,<2.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ pthread-stubs 0.4 [required: any]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  ├─ xorg-libxau 1.0.12 [required: >=1.0.12,<2.0a0]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  └─ xorg-libxdmcp 1.1.5 [required: >=1.1.5,<2.0a0]
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     └─ libgcc 16.2.0 [required: >=14]
-  │  │  │        └─ dependencies of libgcc displayed above
-  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  └─ dependencies of libzlib displayed above
-  │  │  ├─ pixman 0.46.4 [required: >=0.46.4,<1.0a0]
-  │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
-  │  │  │  │  └─ dependencies of xorg-libice displayed above
-  │  │  │  └─ libuuid 2.42.2 [required: >=2.42.2,<3.0a0]
-  │  │  │     └─ dependencies of libuuid displayed above
-  │  │  ├─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ libxcb 1.17.0 [required: >=1.17.0,<2.0a0]
-  │  │  │     └─ dependencies of libxcb displayed above
-  │  │  ├─ xorg-libxext 1.3.7 [required: >=1.3.7,<2.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │  │  │     └─ dependencies of xorg-libx11 displayed above
-  │  │  └─ xorg-libxrender 0.9.12 [required: >=0.9.12,<0.10.0a0]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │     │  └─ dependencies of libgcc displayed above
-  │  │     └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │  │        └─ dependencies of xorg-libx11 displayed above
-  │  ├─ curl 8.21.0 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ krb5 1.22.2 [required: >=1.22.2,<1.23.0a0]
-  │  │  │  └─ dependencies of krb5 displayed above
-  │  │  ├─ libcurl 8.21.0 [required: 8.21.0, ha042cf0_5]
-  │  │  │  └─ dependencies of libcurl displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libpsl 0.23.1 [required: >=0.23.1,<0.24.0a0]
-  │  │  │  └─ dependencies of libpsl displayed above
-  │  │  ├─ libssh2 1.11.1 [required: >=1.11.1,<2.0a0]
-  │  │  │  └─ dependencies of libssh2 displayed above
-  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  └─ dependencies of libzlib displayed above
-  │  │  ├─ openssl 3.6.4 [required: >=3.5.7,<4.0a0]
-  │  │  │  └─ dependencies of openssl displayed above
-  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │     └─ dependencies of zstd displayed above
-  │  ├─ gcc_linux-64 16.2.0 [required: >=14]
-  │  │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0.*]
-  │  │  │  ├─ binutils_impl_linux-64 2.46.1 [required: >=2.46.1]
-  │  │  │  │  ├─ ld_impl_linux-64 2.46.1 [required: 2.46.1, default_hbd61a6d_102]
-  │  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │  │  │  │     └─ dependencies of zstd displayed above
-  │  │  │  │  ├─ sysroot_linux-64 2.39 [required: any]
-  │  │  │  │  │  ├─ __glibc [required: >=2.39]
-  │  │  │  │  │  ├─ kernel-headers_linux-64 6.12.0 [required: 6.12.0, he073ed8_6]
-  │  │  │  │  │  └─ tzdata 2026c [required: any]
-  │  │  │  │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │  │  │     └─ dependencies of zstd displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=16.2.0]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libgcc-devel_linux-64 16.2.0 [required: 16.2.0, he3ce08f_104]
-  │  │  │  │  └─ __unix [required: any]
-  │  │  │  ├─ libgomp 16.2.0 [required: >=16.2.0]
-  │  │  │  │  └─ dependencies of libgomp displayed above
-  │  │  │  ├─ libsanitizer 16.2.0 [required: 16.2.0, h3048135_4]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  ├─ libgcc 16.2.0 [required: >=16.2.0]
-  │  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  │  └─ libstdcxx 16.2.0 [required: >=16.2.0]
-  │  │  │  │     └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ libstdcxx 16.2.0 [required: >=16.2.0]
-  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ libstdcxx-devel_linux-64 16.2.0 [required: 16.2.0, h86e191b_104]
-  │  │  │  │  └─ __unix [required: any]
-  │  │  │  └─ sysroot_linux-64 2.39 [required: any]
-  │  │  │     └─ dependencies of sysroot_linux-64 displayed above
-  │  │  ├─ binutils_linux-64 2.46.1 [required: any]
-  │  │  │  └─ binutils_impl_linux-64 2.46.1 [required: 2.46.1, default_hfdba357_102]
-  │  │  │     └─ dependencies of binutils_impl_linux-64 displayed above
-  │  │  └─ sysroot_linux-64 2.39 [required: any]
-  │  │     └─ dependencies of sysroot_linux-64 displayed above
-  │  ├─ gfortran_impl_linux-64 16.2.0 [required: any]
-  │  │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0.*]
-  │  │  │  └─ dependencies of gcc_impl_linux-64 displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=16.2.0]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libgfortran5 16.2.0 [required: >=16.2.0]
-  │  │  │  └─ dependencies of libgfortran5 displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=16.2.0]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  └─ sysroot_linux-64 2.39 [required: any]
-  │  │     └─ dependencies of sysroot_linux-64 displayed above
-  │  ├─ gsl 2.7 [required: >=2.7,<2.8.0a0]
-  │  │  ├─ libblas 3.11.0 [required: >=3.8.0,<4.0a0]
-  │  │  │  └─ dependencies of libblas displayed above
-  │  │  ├─ libcblas 3.11.0 [required: >=3.8.0,<4.0a0]
-  │  │  │  └─ dependencies of libcblas displayed above
-  │  │  └─ libgcc-ng 16.2.0 [required: >=9.3.0]
-  │  │     └─ dependencies of libgcc-ng displayed above
-  │  ├─ gxx_linux-64 16.2.0 [required: >=14]
-  │  │  ├─ gxx_impl_linux-64 16.2.0 [required: 16.2.0.*]
-  │  │  │  ├─ gcc_impl_linux-64 16.2.0 [required: 16.2.0, h176d5d0_4]
-  │  │  │  │  └─ dependencies of gcc_impl_linux-64 displayed above
-  │  │  │  ├─ libstdcxx-devel_linux-64 16.2.0 [required: 16.2.0, h86e191b_104]
-  │  │  │  │  └─ dependencies of libstdcxx-devel_linux-64 displayed above
-  │  │  │  ├─ sysroot_linux-64 2.39 [required: any]
-  │  │  │  │  └─ dependencies of sysroot_linux-64 displayed above
-  │  │  │  └─ tzdata 2026c [required: any]
-  │  │  ├─ gcc_linux-64 16.2.0 [required: ==16.2.0, h0ab548f_1]
-  │  │  │  └─ dependencies of gcc_linux-64 displayed above
-  │  │  ├─ binutils_linux-64 2.46.1 [required: any]
-  │  │  │  └─ dependencies of binutils_linux-64 displayed above
-  │  │  └─ sysroot_linux-64 2.39 [required: any]
-  │  │     └─ dependencies of sysroot_linux-64 displayed above
-  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
-  │  │  └─ dependencies of icu displayed above
-  │  ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
-  │  │  └─ dependencies of libblas displayed above
-  │  ├─ libcurl 8.21.0 [required: >=8.20.0,<9.0a0]
-  │  │  └─ dependencies of libcurl displayed above
-  │  ├─ libdeflate 1.25 [required: >=1.25,<1.26.0a0]
-  │  │  └─ dependencies of libdeflate displayed above
-  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  └─ dependencies of libexpat displayed above
-  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libgcc displayed above
-  │  ├─ libgfortran 16.2.0 [required: any]
-  │  │  └─ dependencies of libgfortran displayed above
-  │  ├─ libgfortran5 16.2.0 [required: >=14.3.0]
-  │  │  └─ dependencies of libgfortran5 displayed above
-  │  ├─ libglib 2.88.3 [required: >=2.88.1,<3.0a0]
-  │  │  └─ dependencies of libglib displayed above
-  │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
-  │  │  └─ dependencies of libiconv displayed above
-  │  ├─ libjpeg-turbo 3.2.0 [required: >=3.1.4.1,<4.0a0]
-  │  │  └─ dependencies of libjpeg-turbo displayed above
-  │  ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
-  │  │  └─ dependencies of liblapack displayed above
-  │  ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
-  │  │  └─ dependencies of liblzma displayed above
-  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  └─ dependencies of libpng displayed above
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libstdcxx displayed above
-  │  ├─ libtiff 4.7.2 [required: >=4.7.1,<4.8.0a0]
-  │  │  └─ dependencies of libtiff displayed above
-  │  ├─ libuuid 2.42.2 [required: >=2.42.1,<3.0a0]
-  │  │  └─ dependencies of libuuid displayed above
-  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  └─ dependencies of libzlib displayed above
-  │  ├─ make 4.4.1 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │     └─ dependencies of libgcc displayed above
-  │  ├─ pango 1.58.2 [required: >=1.56.4,<2.0a0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ cairo 1.18.4 [required: >=1.18.4,<2.0a0]
-  │  │  │  └─ dependencies of cairo displayed above
-  │  │  ├─ fontconfig 2.18.3 [required: >=2.18.2,<3.0a0]
-  │  │  │  └─ dependencies of fontconfig displayed above
-  │  │  ├─ fonts-conda-ecosystem 1 [required: any]
-  │  │  │  └─ dependencies of fonts-conda-ecosystem displayed above
-  │  │  ├─ fribidi 1.0.16 [required: >=1.0.16,<2.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  ├─ libexpat 2.8.1 [required: >=2.8.1,<3.0a0]
-  │  │  │  └─ dependencies of libexpat displayed above
-  │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
-  │  │  │  └─ dependencies of libfreetype displayed above
-  │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
-  │  │  │  └─ dependencies of libfreetype6 displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libglib 2.88.3 [required: >=2.88.3,<3.0a0]
-  │  │  │  └─ dependencies of libglib displayed above
-  │  │  ├─ libharfbuzz 14.4.0 [required: >=14.3.0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ cairo 1.18.4 [required: >=1.18.4,<2.0a0]
-  │  │  │  │  └─ dependencies of cairo displayed above
-  │  │  │  ├─ graphite2 1.3.15 [required: >=1.3.15,<2.0a0]
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │     └─ dependencies of libgcc displayed above
-  │  │  │  ├─ icu 78.3 [required: >=78.3,<79.0a0]
-  │  │  │  │  └─ dependencies of icu displayed above
-  │  │  │  ├─ libfreetype 2.14.3 [required: >=2.14.3]
-  │  │  │  │  └─ dependencies of libfreetype displayed above
-  │  │  │  ├─ libfreetype6 2.14.3 [required: >=2.14.3]
-  │  │  │  │  └─ dependencies of libfreetype6 displayed above
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libglib 2.88.3 [required: >=2.88.3,<3.0a0]
-  │  │  │  │  └─ dependencies of libglib displayed above
-  │  │  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  │  │  └─ dependencies of libpng displayed above
-  │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │     └─ dependencies of libzlib displayed above
-  │  │  ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
-  │  │  │  └─ dependencies of libpng displayed above
-  │  │  └─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │     └─ dependencies of libzlib displayed above
-  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
-  │  │  └─ dependencies of pcre2 displayed above
-  │  ├─ readline 8.3 [required: >=8.3,<9.0a0]
-  │  │  └─ dependencies of readline displayed above
-  │  ├─ sed 4.10 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ libgcc 16.2.0 [required: >=14]
-  │  │     └─ dependencies of libgcc displayed above
-  │  ├─ tk 8.6.13 [required: >=8.6.13,<8.7.0a0]
-  │  │  └─ dependencies of tk displayed above
-  │  ├─ tktable 2.10 [required: any]
-  │  │  ├─ tk 8.6.13 [required: >=8.6.13,<8.7.0a0]
-  │  │  │  └─ dependencies of tk displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │  │     └─ dependencies of xorg-libx11 displayed above
-  │  ├─ tzdata 2026c [required: >=2024a]
-  │  ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
-  │  │  └─ dependencies of xorg-libice displayed above
-  │  ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
-  │  │  └─ dependencies of xorg-libsm displayed above
-  │  ├─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │  │  └─ dependencies of xorg-libx11 displayed above
-  │  └─ xorg-libxt 1.3.1 [required: >=1.3.1,<2.0a0]
-  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     ├─ libgcc 16.2.0 [required: >=15]
-  │     │  └─ dependencies of libgcc displayed above
-  │     ├─ xorg-libice 1.1.2 [required: >=1.1.2,<2.0a0]
-  │     │  └─ dependencies of xorg-libice displayed above
-  │     ├─ xorg-libsm 1.2.6 [required: >=1.2.6,<2.0a0]
-  │     │  └─ dependencies of xorg-libsm displayed above
-  │     └─ xorg-libx11 1.8.13 [required: >=1.8.13,<2.0a0]
-  │        └─ dependencies of xorg-libx11 displayed above
-  ├─ r-fnn 1.1.4.1 [required: any]
-  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libgcc displayed above
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libstdcxx displayed above
-  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │     └─ dependencies of r-base displayed above
-  ├─ r-lattice 0.23_1 [required: any]
-  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  └─ dependencies of libgcc displayed above
-  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │     └─ dependencies of r-base displayed above
-  ├─ r-sf 1.1_2 [required: >=0.7_2]
-  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
-  │  │  └─ dependencies of geos displayed above
-  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libgcc displayed above
-  │  ├─ libgdal-core 3.13.3 [required: >=3.13.2,<4.0a0]
-  │  │  └─ dependencies of libgdal-core displayed above
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libstdcxx displayed above
-  │  ├─ proj 9.8.1 [required: >=9.8.1,<9.9.0a0]
-  │  │  └─ dependencies of proj displayed above
-  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  └─ dependencies of r-base displayed above
-  │  ├─ r-classint 0.4_11 [required: >=0.4_1]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libgfortran 16.2.0 [required: any]
-  │  │  │  └─ dependencies of libgfortran displayed above
-  │  │  ├─ libgfortran5 16.2.0 [required: >=14.3.0]
-  │  │  │  └─ dependencies of libgfortran5 displayed above
-  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │  └─ dependencies of r-base displayed above
-  │  │  ├─ r-class 7.3_23 [required: any]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │  │  └─ dependencies of r-base displayed above
-  │  │  │  └─ r-mass 7.3_66 [required: any]
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │     │  └─ dependencies of libgcc displayed above
-  │  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │        └─ dependencies of r-base displayed above
-  │  │  ├─ r-e1071 1.7_17 [required: any]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │  │  └─ dependencies of r-base displayed above
-  │  │  │  ├─ r-class 7.3_23 [required: any]
-  │  │  │  │  └─ dependencies of r-class displayed above
-  │  │  │  └─ r-proxy 0.4_29 [required: any]
-  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │     │  └─ dependencies of libgcc displayed above
-  │  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │        └─ dependencies of r-base displayed above
-  │  │  └─ r-kernsmooth 2.23_26 [required: any]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
-  │  │     │  └─ dependencies of libblas displayed above
-  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │     │  └─ dependencies of libgcc displayed above
-  │  │     ├─ libgfortran 16.2.0 [required: any]
-  │  │     │  └─ dependencies of libgfortran displayed above
-  │  │     ├─ libgfortran5 16.2.0 [required: >=14.3.0]
-  │  │     │  └─ dependencies of libgfortran5 displayed above
-  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │        └─ dependencies of r-base displayed above
-  │  ├─ r-dbi 1.3.0 [required: >=0.8]
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-magrittr 2.0.5 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-rcpp 1.1.2 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-s2 1.1.11 [required: >=1.1.0]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libabseil 20260526.0 [required: >=20260526.0,<20260527.0a0]
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  └─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │     └─ dependencies of libstdcxx displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  ├─ openssl 3.6.4 [required: >=3.5.7,<4.0a0]
-  │  │  │  └─ dependencies of openssl displayed above
-  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │  └─ dependencies of r-base displayed above
-  │  │  ├─ r-rcpp 1.1.2 [required: any]
-  │  │  │  └─ dependencies of r-rcpp displayed above
-  │  │  └─ r-wk 0.9.5 [required: >=0.6.0]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │     │  └─ dependencies of libgcc displayed above
-  │  │     ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │     │  └─ dependencies of libstdcxx displayed above
-  │  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     │  └─ dependencies of r-base displayed above
-  │  │     └─ r-cpp11 0.5.5 [required: any]
-  │  │        └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │           └─ dependencies of r-base displayed above
-  │  └─ r-units 1.0_1 [required: >=0.7_0]
-  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     ├─ libgcc 16.2.0 [required: >=14]
-  │     │  └─ dependencies of libgcc displayed above
-  │     ├─ libstdcxx 16.2.0 [required: >=14]
-  │     │  └─ dependencies of libstdcxx displayed above
-  │     ├─ libudunits2 2.2.28 [required: >=2.2.28,<3.0a0]
-  │     │  ├─ libexpat 2.8.1 [required: >=2.5.0,<3.0a0]
-  │     │  │  └─ dependencies of libexpat displayed above
-  │     │  └─ libgcc-ng 16.2.0 [required: >=12]
-  │     │     └─ dependencies of libgcc-ng displayed above
-  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │     │  └─ dependencies of r-base displayed above
-  │     └─ r-rcpp 1.1.2 [required: any]
-  │        └─ dependencies of r-rcpp displayed above
-  ├─ r-sftime 0.3.2 [required: any]
-  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  └─ dependencies of r-base displayed above
-  │  └─ r-sf 1.1_2 [required: >=1.0.7]
-  │     └─ dependencies of r-sf displayed above
-  ├─ r-sp 2.2_3 [required: >=0.9_72]
-  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libgcc displayed above
-  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  └─ dependencies of r-base displayed above
-  │  └─ r-lattice 0.23_1 [required: any]
-  │     └─ dependencies of r-lattice displayed above
-  ├─ r-spacetime 1.3_3 [required: >=1.2_8]
-  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  └─ dependencies of r-base displayed above
-  │  ├─ r-intervals 0.15.5 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-lattice 0.23_1 [required: any]
-  │  │  └─ dependencies of r-lattice displayed above
-  │  ├─ r-sp 2.2_3 [required: >=1.1_0]
-  │  │  └─ dependencies of r-sp displayed above
-  │  ├─ r-xts 0.14.2 [required: >=0.8_8]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  │  └─ dependencies of r-base displayed above
-  │  │  └─ r-zoo 1.8_15 [required: >=1.7_12]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ libgcc 16.2.0 [required: >=14]
-  │  │     │  └─ dependencies of libgcc displayed above
-  │  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     │  └─ dependencies of r-base displayed above
-  │  │     └─ r-lattice 0.23_1 [required: >=0.20_27]
-  │  │        └─ dependencies of r-lattice displayed above
-  │  └─ r-zoo 1.8_15 [required: >=1.7_9]
-  │     └─ dependencies of r-zoo displayed above
-  ├─ r-stars 0.7_3 [required: any]
-  │  ├─ r-abind 1.4_8 [required: any]
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │  └─ dependencies of r-base displayed above
-  │  ├─ r-classint 0.4_11 [required: >=0.4_1]
-  │  │  └─ dependencies of r-classint displayed above
-  │  ├─ r-rlang 1.3.0 [required: any]
-  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-sf 1.1_2 [required: >=1.0_19]
-  │  │  └─ dependencies of r-sf displayed above
-  │  └─ r-units 1.0_1 [required: any]
-  │     └─ dependencies of r-units displayed above
-  └─ r-zoo 1.8_15 [required: any]
-     └─ dependencies of r-zoo displayed above
+  └─ numpy 2.5.5 [required: >=1.25,<3]
+     └─ dependencies of numpy displayed above
 r-keras==2.16.1
   ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  └─ dependencies of r-base displayed above
@@ -3247,7 +1777,13 @@ r-keras==2.16.1
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
   │  └─ r-rlang 1.3.0 [required: >=0.3.0]
-  │     └─ dependencies of r-rlang displayed above
+  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │     ├─ libgcc 16.2.0 [required: >=14]
+  │     │  └─ dependencies of libgcc displayed above
+  │     ├─ libstdcxx 16.2.0 [required: >=14]
+  │     │  └─ dependencies of libstdcxx displayed above
+  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │        └─ dependencies of r-base displayed above
   ├─ r-generics 0.1.4 [required: >=0.0.1]
   │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │     └─ dependencies of r-base displayed above
@@ -3258,7 +1794,11 @@ r-keras==2.16.1
   │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │     └─ dependencies of r-base displayed above
   ├─ r-magrittr 2.0.5 [required: any]
-  │  └─ dependencies of r-magrittr displayed above
+  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  └─ dependencies of libgcc displayed above
+  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │     └─ dependencies of r-base displayed above
   ├─ r-r6 2.6.1 [required: any]
   │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │     └─ dependencies of r-base displayed above
@@ -3293,7 +1833,11 @@ r-keras==2.16.1
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
   │  │  └─ r-lattice 0.23_1 [required: any]
-  │  │     └─ dependencies of r-lattice displayed above
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │        └─ dependencies of r-base displayed above
   │  ├─ r-png 0.1_9 [required: any]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ libgcc 16.2.0 [required: >=14]
@@ -3314,9 +1858,9 @@ r-keras==2.16.1
   │  │  └─ dependencies of r-rcpp displayed above
   │  ├─ r-rcpptoml 0.2.3 [required: any]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
@@ -3446,34 +1990,197 @@ r-keras==2.16.1
   └─ r-zeallot 0.2.0 [required: any]
      └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
         └─ dependencies of r-base displayed above
-r-nloptr==2.2.1
+r-gstat==2.1_6
   ├─ __glibc [required: >=2.17,<3.0.a0]
   ├─ libgcc 16.2.0 [required: >=14]
   │  └─ dependencies of libgcc displayed above
-  ├─ libgfortran 16.2.0 [required: any]
-  │  └─ dependencies of libgfortran displayed above
-  ├─ libgfortran5 16.2.0 [required: >=14.3.0]
-  │  └─ dependencies of libgfortran5 displayed above
-  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  └─ dependencies of libstdcxx displayed above
-  ├─ nlopt 2.11.0 [required: >=2.11.0,<2.12.0a0]
-  │  ├─ python 3.13.15 [required: any]
+  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  └─ dependencies of r-base displayed above
+  ├─ r-fnn 1.1.4.1 [required: any]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  │  └─ dependencies of libstdcxx displayed above
   │  ├─ libgcc 16.2.0 [required: >=14]
   │  │  └─ dependencies of libgcc displayed above
-  │  ├─ numpy 2.5.3 [required: >=1.23,<3]
-  │  │  └─ dependencies of numpy displayed above
-  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-     └─ dependencies of r-base displayed above
-r-spatial==7.3_18
-  ├─ __glibc [required: >=2.17,<3.0.a0]
-  ├─ libgcc 16.2.0 [required: >=14]
-  │  └─ dependencies of libgcc displayed above
-  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-     └─ dependencies of r-base displayed above
+  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  └─ dependencies of libstdcxx displayed above
+  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │     └─ dependencies of r-base displayed above
+  ├─ r-lattice 0.23_1 [required: any]
+  │  └─ dependencies of r-lattice displayed above
+  ├─ r-sf 1.1_3 [required: >=0.7_2]
+  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
+  │  │  └─ dependencies of geos displayed above
+  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libgcc displayed above
+  │  ├─ libgdal-core 3.13.3 [required: >=3.13.3,<4.0a0]
+  │  │  └─ dependencies of libgdal-core displayed above
+  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libstdcxx displayed above
+  │  ├─ proj 9.9.0 [required: >=9.9.0,<9.10.0a0]
+  │  │  └─ dependencies of proj displayed above
+  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  └─ dependencies of r-base displayed above
+  │  ├─ r-classint 0.4_11 [required: >=0.4_1]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ libgfortran 16.2.0 [required: any]
+  │  │  │  └─ dependencies of libgfortran displayed above
+  │  │  ├─ libgfortran5 16.2.0 [required: >=15.3.0]
+  │  │  │  └─ dependencies of libgfortran5 displayed above
+  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │  └─ dependencies of r-base displayed above
+  │  │  ├─ r-class 7.3_24 [required: any]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │  │  └─ dependencies of r-base displayed above
+  │  │  │  └─ r-mass 7.3_66 [required: any]
+  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │     ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │     │  └─ dependencies of libgcc displayed above
+  │  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │        └─ dependencies of r-base displayed above
+  │  │  ├─ r-e1071 1.7_17 [required: any]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │  │  └─ dependencies of r-base displayed above
+  │  │  │  ├─ r-class 7.3_24 [required: any]
+  │  │  │  │  └─ dependencies of r-class displayed above
+  │  │  │  └─ r-proxy 0.4_29 [required: any]
+  │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │     ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │     │  └─ dependencies of libgcc displayed above
+  │  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │        └─ dependencies of r-base displayed above
+  │  │  └─ r-kernsmooth 2.23_27 [required: any]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
+  │  │     │  └─ dependencies of libblas displayed above
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ libgfortran 16.2.0 [required: any]
+  │  │     │  └─ dependencies of libgfortran displayed above
+  │  │     ├─ libgfortran5 16.2.0 [required: >=15.3.0]
+  │  │     │  └─ dependencies of libgfortran5 displayed above
+  │  │     └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │        └─ dependencies of r-base displayed above
+  │  ├─ r-dbi 1.3.0 [required: >=0.8]
+  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │     └─ dependencies of r-base displayed above
+  │  ├─ r-magrittr 2.0.5 [required: any]
+  │  │  └─ dependencies of r-magrittr displayed above
+  │  ├─ r-rcpp 1.1.2 [required: any]
+  │  │  └─ dependencies of r-rcpp displayed above
+  │  ├─ r-s2 1.1.11 [required: >=1.1.0]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libabseil 20260526.0 [required: >=20260526.0,<20260527.0a0]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  └─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │     └─ dependencies of libstdcxx displayed above
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  ├─ openssl 3.6.4 [required: >=3.5.10,<4.0a0]
+  │  │  │  └─ dependencies of openssl displayed above
+  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │  └─ dependencies of r-base displayed above
+  │  │  ├─ r-rcpp 1.1.2 [required: any]
+  │  │  │  └─ dependencies of r-rcpp displayed above
+  │  │  └─ r-wk 0.9.5 [required: >=0.6.0]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ libstdcxx 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libstdcxx displayed above
+  │  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │     │  └─ dependencies of r-base displayed above
+  │  │     └─ r-cpp11 0.5.5 [required: any]
+  │  │        └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │           └─ dependencies of r-base displayed above
+  │  └─ r-units 1.0_1 [required: >=0.7_0]
+  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │     ├─ libgcc 16.2.0 [required: >=15]
+  │     │  └─ dependencies of libgcc displayed above
+  │     ├─ libstdcxx 16.2.0 [required: >=15]
+  │     │  └─ dependencies of libstdcxx displayed above
+  │     ├─ libudunits2 2.2.28 [required: >=2.2.28,<3.0a0]
+  │     │  ├─ libexpat 2.8.5 [required: >=2.5.0,<3.0a0]
+  │     │  │  └─ dependencies of libexpat displayed above
+  │     │  └─ libgcc-ng 16.2.0 [required: >=12]
+  │     │     └─ dependencies of libgcc-ng displayed above
+  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │     │  └─ dependencies of r-base displayed above
+  │     └─ r-rcpp 1.1.2 [required: any]
+  │        └─ dependencies of r-rcpp displayed above
+  ├─ r-sftime 0.3.2 [required: any]
+  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  └─ dependencies of r-base displayed above
+  │  └─ r-sf 1.1_3 [required: >=1.0.7]
+  │     └─ dependencies of r-sf displayed above
+  ├─ r-sp 2.2_3 [required: >=0.9_72]
+  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  └─ dependencies of libgcc displayed above
+  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  └─ dependencies of r-base displayed above
+  │  └─ r-lattice 0.23_1 [required: any]
+  │     └─ dependencies of r-lattice displayed above
+  ├─ r-spacetime 1.3_3 [required: >=1.2_8]
+  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  └─ dependencies of r-base displayed above
+  │  ├─ r-intervals 0.15.5 [required: any]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │     └─ dependencies of r-base displayed above
+  │  ├─ r-lattice 0.23_1 [required: any]
+  │  │  └─ dependencies of r-lattice displayed above
+  │  ├─ r-sp 2.2_3 [required: >=1.1_0]
+  │  │  └─ dependencies of r-sp displayed above
+  │  ├─ r-xts 0.14.3 [required: >=0.8_8]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  │  └─ dependencies of r-base displayed above
+  │  │  └─ r-zoo 1.9_0 [required: >=1.7_12]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=14]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │     │  └─ dependencies of r-base displayed above
+  │  │     └─ r-lattice 0.23_1 [required: >=0.20_27]
+  │  │        └─ dependencies of r-lattice displayed above
+  │  └─ r-zoo 1.9_0 [required: >=1.7_9]
+  │     └─ dependencies of r-zoo displayed above
+  ├─ r-stars 0.7_4 [required: any]
+  │  ├─ r-abind 1.4_8 [required: any]
+  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │     └─ dependencies of r-base displayed above
+  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
+  │  │  └─ dependencies of r-base displayed above
+  │  ├─ r-classint 0.4_11 [required: >=0.4_1]
+  │  │  └─ dependencies of r-classint displayed above
+  │  ├─ r-rlang 1.3.0 [required: any]
+  │  │  └─ dependencies of r-rlang displayed above
+  │  ├─ r-sf 1.1_3 [required: >=1.0_19]
+  │  │  └─ dependencies of r-sf displayed above
+  │  └─ r-units 1.0_1 [required: any]
+  │     └─ dependencies of r-units displayed above
+  └─ r-zoo 1.9_0 [required: any]
+     └─ dependencies of r-zoo displayed above
 r-spatialreg==1.4_3
   ├─ __glibc [required: >=2.17,<3.0.a0]
   ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
@@ -3499,9 +2206,9 @@ r-spatialreg==1.4_3
   │  │  └─ dependencies of r-coda displayed above
   │  ├─ r-lattice 0.23_1 [required: any]
   │  │  └─ dependencies of r-lattice displayed above
-  │  └─ r-survival 3.8_9 [required: any]
+  │  └─ r-survival 3.8_12 [required: any]
   │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     ├─ libgcc 16.2.0 [required: >=14]
+  │     ├─ libgcc 16.2.0 [required: >=15]
   │     │  └─ dependencies of libgcc displayed above
   │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │     │  └─ dependencies of r-base displayed above
@@ -3517,19 +2224,19 @@ r-spatialreg==1.4_3
   │  │  └─ dependencies of r-backports displayed above
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
-  │  ├─ r-checkmate 2.3.3 [required: any]
+  │  ├─ r-checkmate 2.3.4 [required: any]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ r-backports 1.5.1 [required: >=1.1.0]
   │  │  │  └─ dependencies of r-backports displayed above
   │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │     └─ dependencies of r-base displayed above
-  │  ├─ r-data.table 1.18.4 [required: >=1.16.4]
+  │  ├─ r-data.table 1.18.6.1 [required: >=1.16.4]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ _openmp_mutex 4.5 [required: >=4.5]
   │  │  │  └─ dependencies of _openmp_mutex displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │  │  └─ dependencies of libzlib displayed above
@@ -3540,20 +2247,20 @@ r-spatialreg==1.4_3
   │  │     └─ dependencies of r-base displayed above
   │  ├─ r-generics 0.1.4 [required: any]
   │  │  └─ dependencies of r-generics displayed above
-  │  ├─ r-insight 1.5.4 [required: >=1.3.0]
+  │  ├─ r-insight 1.8.0 [required: >=1.3.0]
   │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │     └─ dependencies of r-base displayed above
   │  ├─ r-rcpp 1.1.2 [required: >=1.0.0]
   │  │  └─ dependencies of r-rcpp displayed above
-  │  ├─ r-rcppeigen 0.3.4.0.2 [required: any]
+  │  ├─ r-rcppeigen 0.5.0.1_1 [required: any]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  │  └─ dependencies of libblas displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  │  └─ dependencies of liblapack displayed above
-  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
@@ -3575,11 +2282,11 @@ r-spatialreg==1.4_3
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  │  └─ dependencies of libblas displayed above
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ libgfortran 16.2.0 [required: any]
   │  │  │  └─ dependencies of libgfortran displayed above
-  │  │  ├─ libgfortran5 16.2.0 [required: >=14.3.0]
+  │  │  ├─ libgfortran5 16.2.0 [required: >=15.3.0]
   │  │  │  └─ dependencies of libgfortran5 displayed above
   │  │  ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  │  └─ dependencies of liblapack displayed above
@@ -3588,16 +2295,16 @@ r-spatialreg==1.4_3
   │  ├─ r-sandwich 3.1_3 [required: >=2.3_0]
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
-  │  │  └─ r-zoo 1.8_15 [required: any]
+  │  │  └─ r-zoo 1.9_0 [required: any]
   │  │     └─ dependencies of r-zoo displayed above
-  │  ├─ r-survival 3.8_9 [required: >=2.39_4]
+  │  ├─ r-survival 3.8_12 [required: >=2.39_4]
   │  │  └─ dependencies of r-survival displayed above
   │  └─ r-th.data 1.1_5 [required: >=1.0_2]
   │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │     │  └─ dependencies of r-base displayed above
   │     ├─ r-mass 7.3_66 [required: any]
   │     │  └─ dependencies of r-mass displayed above
-  │     └─ r-survival 3.8_9 [required: any]
+  │     └─ r-survival 3.8_12 [required: any]
   │        └─ dependencies of r-survival displayed above
   ├─ r-mvtnorm 1.4_2 [required: any]
   │  └─ dependencies of r-mvtnorm displayed above
@@ -3613,7 +2320,7 @@ r-spatialreg==1.4_3
   │  │  └─ dependencies of r-base displayed above
   │  └─ r-lattice 0.23_1 [required: any]
   │     └─ dependencies of r-lattice displayed above
-  ├─ r-sf 1.1_2 [required: any]
+  ├─ r-sf 1.1_3 [required: any]
   │  └─ dependencies of r-sf displayed above
   ├─ r-spdata 2.3.5 [required: >=2.3.1]
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
@@ -3642,7 +2349,7 @@ r-spatialreg==1.4_3
      │  └─ dependencies of r-e1071 displayed above
      ├─ r-s2 1.1.11 [required: any]
      │  └─ dependencies of r-s2 displayed above
-     ├─ r-sf 1.1_2 [required: any]
+     ├─ r-sf 1.1_3 [required: any]
      │  └─ dependencies of r-sf displayed above
      ├─ r-sp 2.2_3 [required: >=1.0]
      │  └─ dependencies of r-sp displayed above
@@ -3650,22 +2357,6 @@ r-spatialreg==1.4_3
      │  └─ dependencies of r-spdata displayed above
      └─ r-units 1.0_1 [required: any]
         └─ dependencies of r-units displayed above
-r-terra==1.9_34
-  ├─ __glibc [required: >=2.17,<3.0.a0]
-  ├─ geos 3.14.1 [required: >=3.14.1,<3.14.2.0a0]
-  │  └─ dependencies of geos displayed above
-  ├─ libgcc 16.2.0 [required: >=14]
-  │  └─ dependencies of libgcc displayed above
-  ├─ libgdal-core 3.13.3 [required: >=3.13.1,<4.0a0]
-  │  └─ dependencies of libgdal-core displayed above
-  ├─ libstdcxx 16.2.0 [required: >=14]
-  │  └─ dependencies of libstdcxx displayed above
-  ├─ proj 9.8.1 [required: >=9.8.1,<9.9.0a0]
-  │  └─ dependencies of proj displayed above
-  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
-  │  └─ dependencies of r-base displayed above
-  └─ r-rcpp 1.1.2 [required: >=1.0_10]
-     └─ dependencies of r-rcpp displayed above
 r-caret==7.0_1
   ├─ __glibc [required: >=2.17,<3.0.a0]
   ├─ libgcc 16.2.0 [required: >=14]
@@ -3773,7 +2464,7 @@ r-caret==7.0_1
   │  │  └─ dependencies of libstdcxx displayed above
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
-  │  ├─ r-data.table 1.18.4 [required: any]
+  │  ├─ r-data.table 1.18.6.1 [required: any]
   │  │  └─ dependencies of r-data.table displayed above
   │  └─ r-rcpp 1.1.2 [required: any]
   │     └─ dependencies of r-rcpp displayed above
@@ -3950,7 +2641,7 @@ r-caret==7.0_1
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
-  │  │  ├─ r-class 7.3_23 [required: any]
+  │  │  ├─ r-class 7.3_24 [required: any]
   │  │  │  └─ dependencies of r-class displayed above
   │  │  ├─ r-mass 7.3_66 [required: any]
   │  │  │  └─ dependencies of r-mass displayed above
@@ -3970,7 +2661,7 @@ r-caret==7.0_1
   │  │  │  │  └─ dependencies of libstdcxx displayed above
   │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  └─ dependencies of r-base displayed above
-  │  │  │  ├─ r-data.table 1.18.4 [required: any]
+  │  │  │  ├─ r-data.table 1.18.6.1 [required: any]
   │  │  │  │  └─ dependencies of r-data.table displayed above
   │  │  │  ├─ r-diagram 1.6.5 [required: any]
   │  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
@@ -3980,7 +2671,7 @@ r-caret==7.0_1
   │  │  │  │        └─ dependencies of r-base displayed above
   │  │  │  ├─ r-ggplot2 4.0.3 [required: any]
   │  │  │  │  └─ dependencies of r-ggplot2 displayed above
-  │  │  │  ├─ r-kernsmooth 2.23_26 [required: any]
+  │  │  │  ├─ r-kernsmooth 2.23_27 [required: any]
   │  │  │  │  └─ dependencies of r-kernsmooth displayed above
   │  │  │  ├─ r-lava 1.9.3 [required: any]
   │  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
@@ -3990,7 +2681,7 @@ r-caret==7.0_1
   │  │  │  │  ├─ r-future.apply 1.20.2 [required: any]
   │  │  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  │  │  └─ dependencies of r-base displayed above
-  │  │  │  │  │  ├─ r-future 1.75.0 [required: >=1.28.0]
+  │  │  │  │  │  ├─ r-future 1.76.0 [required: >=1.28.0]
   │  │  │  │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  │  │  │  └─ dependencies of r-base displayed above
   │  │  │  │  │  │  ├─ r-digest 0.6.39 [required: any]
@@ -4028,13 +2719,13 @@ r-caret==7.0_1
   │  │  │  │  ├─ r-squarem 2026.1 [required: any]
   │  │  │  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  │     └─ dependencies of r-base displayed above
-  │  │  │  │  └─ r-survival 3.8_9 [required: any]
+  │  │  │  │  └─ r-survival 3.8_12 [required: any]
   │  │  │  │     └─ dependencies of r-survival displayed above
   │  │  │  ├─ r-rcpp 1.1.2 [required: >=0.11.5]
   │  │  │  │  └─ dependencies of r-rcpp displayed above
   │  │  │  ├─ r-rlang 1.3.0 [required: any]
   │  │  │  │  └─ dependencies of r-rlang displayed above
-  │  │  │  └─ r-survival 3.8_9 [required: any]
+  │  │  │  └─ r-survival 3.8_12 [required: any]
   │  │  │     └─ dependencies of r-survival displayed above
   │  │  ├─ r-rpart 4.1.27 [required: >=3.1_8]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -4042,7 +2733,7 @@ r-caret==7.0_1
   │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │     └─ dependencies of r-base displayed above
-  │  │  └─ r-survival 3.8_9 [required: any]
+  │  │  └─ r-survival 3.8_12 [required: any]
   │  │     └─ dependencies of r-survival displayed above
   │  ├─ r-lifecycle 1.0.5 [required: >=1.0.3]
   │  │  └─ dependencies of r-lifecycle displayed above
@@ -4466,9 +3157,9 @@ r-devtools==2.5.2
   │  │     │  └─ dependencies of liblzma displayed above
   │  │     ├─ libstdcxx 16.2.0 [required: >=14]
   │  │     │  └─ dependencies of libstdcxx displayed above
-  │  │     ├─ libxml2 2.15.3 [required: any]
+  │  │     ├─ libxml2 2.15.4 [required: any]
   │  │     │  └─ dependencies of libxml2 displayed above
-  │  │     ├─ libxml2-16 2.15.3 [required: >=2.14.6]
+  │  │     ├─ libxml2-16 2.15.4 [required: >=2.14.6]
   │  │     │  └─ dependencies of libxml2-16 displayed above
   │  │     ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  │     │  └─ dependencies of libzlib displayed above
@@ -4482,7 +3173,7 @@ r-devtools==2.5.2
   │  │  └─ dependencies of r-crayon displayed above
   │  ├─ r-curl 8.0.0 [required: >=3.2]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libcurl 8.21.0 [required: >=8.21.0,<9.0a0]
+  │  │  ├─ libcurl 8.22.0 [required: >=8.21.0,<9.0a0]
   │  │  │  └─ dependencies of libcurl displayed above
   │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
@@ -4699,12 +3390,12 @@ r-devtools==2.5.2
   │  │  │     └─ dependencies of r-lifecycle displayed above
   │  │  └─ r-textshaping 1.0.5 [required: >=0.3.0]
   │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     ├─ fribidi 1.0.16 [required: >=1.0.16,<2.0a0]
+  │  │     ├─ fribidi 1.0.17 [required: >=1.0.16,<2.0a0]
   │  │     │  └─ dependencies of fribidi displayed above
-  │  │     ├─ harfbuzz 14.4.0 [required: >=12.3.2]
-  │  │     │  └─ libharfbuzz-devel 14.4.0 [required: 14.4.0, h23af247_0]
+  │  │     ├─ harfbuzz 14.5.0 [required: >=12.3.2]
+  │  │     │  └─ libharfbuzz-devel 14.5.0 [required: 14.5.0, h23af247_0]
   │  │     │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     │     ├─ cairo 1.18.4 [required: >=1.18.4,<2.0a0]
+  │  │     │     ├─ cairo 1.18.6 [required: >=1.18.6,<2.0a0]
   │  │     │     │  └─ dependencies of cairo displayed above
   │  │     │     ├─ freetype 2.14.3 [required: any]
   │  │     │     │  ├─ libfreetype 2.14.3 [required: 2.14.3, ha770c72_2]
@@ -4721,9 +3412,9 @@ r-devtools==2.5.2
   │  │     │     │  └─ dependencies of libfreetype6 displayed above
   │  │     │     ├─ libgcc 16.2.0 [required: >=15]
   │  │     │     │  └─ dependencies of libgcc displayed above
-  │  │     │     ├─ libglib 2.88.3 [required: >=2.88.3,<3.0a0]
+  │  │     │     ├─ libglib 2.90.0 [required: >=2.90.0,<3.0a0]
   │  │     │     │  └─ dependencies of libglib displayed above
-  │  │     │     ├─ libharfbuzz 14.4.0 [required: 14.4.0, h23af247_0]
+  │  │     │     ├─ libharfbuzz 14.5.0 [required: 14.5.0, h23af247_0]
   │  │     │     │  └─ dependencies of libharfbuzz displayed above
   │  │     │     ├─ libpng 1.6.58 [required: >=1.6.58,<1.7.0a0]
   │  │     │     │  └─ dependencies of libpng displayed above
@@ -4751,8 +3442,8 @@ r-devtools==2.5.2
   │  │        └─ dependencies of r-systemfonts displayed above
   │  ├─ r-rlang 1.3.0 [required: >=1.1.4]
   │  │  └─ dependencies of r-rlang displayed above
-  │  ├─ r-rmarkdown 2.31 [required: >=2.27]
-  │  │  ├─ pandoc 3.11 [required: >=1.14]
+  │  ├─ r-rmarkdown 2.32 [required: >=2.27]
+  │  │  ├─ pandoc 3.11 [required: >=2.8]
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  └─ dependencies of r-base displayed above
   │  │  ├─ r-bslib 0.12.0 [required: >=0.2.5.1]
@@ -4767,7 +3458,7 @@ r-devtools==2.5.2
   │  │  │  └─ dependencies of r-jquerylib displayed above
   │  │  ├─ r-jsonlite 2.0.0 [required: any]
   │  │  │  └─ dependencies of r-jsonlite displayed above
-  │  │  ├─ r-knitr 1.51 [required: >=1.43]
+  │  │  ├─ r-knitr 1.52 [required: >=1.50]
   │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  └─ dependencies of r-base displayed above
   │  │  │  ├─ r-evaluate 1.0.5 [required: >=0.15]
@@ -4840,9 +3531,9 @@ r-devtools==2.5.2
   │  │  │  └─ dependencies of r-htmltools displayed above
   │  │  ├─ r-jsonlite 2.0.0 [required: >=0.9.16]
   │  │  │  └─ dependencies of r-jsonlite displayed above
-  │  │  ├─ r-knitr 1.51 [required: >=1.8]
+  │  │  ├─ r-knitr 1.52 [required: >=1.8]
   │  │  │  └─ dependencies of r-knitr displayed above
-  │  │  ├─ r-rmarkdown 2.31 [required: any]
+  │  │  ├─ r-rmarkdown 2.32 [required: any]
   │  │  │  └─ dependencies of r-rmarkdown displayed above
   │  │  └─ r-yaml 2.3.12 [required: any]
   │  │     └─ dependencies of r-yaml displayed above
@@ -4908,7 +3599,7 @@ r-devtools==2.5.2
   │  │  └─ dependencies of r-commonmark displayed above
   │  ├─ r-desc 1.4.3 [required: >=1.2.0]
   │  │  └─ dependencies of r-desc displayed above
-  │  ├─ r-knitr 1.51 [required: any]
+  │  ├─ r-knitr 1.52 [required: any]
   │  │  └─ dependencies of r-knitr displayed above
   │  ├─ r-lifecycle 1.0.5 [required: any]
   │  │  └─ dependencies of r-lifecycle displayed above
@@ -4981,9 +3672,9 @@ r-devtools==2.5.2
   │  │  │  └─ dependencies of r-base displayed above
   │  │  ├─ r-cli 3.6.6 [required: any]
   │  │  │  └─ dependencies of r-cli displayed above
-  │  │  ├─ r-diffobj 0.3.8 [required: >=0.3.4]
+  │  │  ├─ r-diffobj 0.3.9 [required: >=0.3.4]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  └─ dependencies of r-base displayed above
@@ -5038,19 +3729,19 @@ r-devtools==2.5.2
   │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ libgit2 1.9.7 [required: >=1.9.6,<1.10.0a0]
-  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  │  │  └─ dependencies of libstdcxx displayed above
-  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
-  │  │  │  │  └─ dependencies of libzlib displayed above
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │  └─ dependencies of libgcc displayed above
   │  │  │  ├─ libssh2 1.11.1 [required: >=1.11.1,<2.0a0]
   │  │  │  │  └─ dependencies of libssh2 displayed above
-  │  │  │  ├─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
-  │  │  │  │  └─ dependencies of pcre2 displayed above
-  │  │  │  └─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
-  │  │  │     └─ dependencies of openssl displayed above
+  │  │  │  ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
+  │  │  │  │  └─ dependencies of openssl displayed above
+  │  │  │  ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
+  │  │  │  │  └─ dependencies of libzlib displayed above
+  │  │  │  └─ pcre2 10.47 [required: >=10.47,<10.48.0a0]
+  │  │  │     └─ dependencies of pcre2 displayed above
   │  │  ├─ r-askpass 1.2.1 [required: any]
   │  │  │  └─ dependencies of r-askpass displayed above
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
@@ -5154,7 +3845,7 @@ r-forecast==9.0.2
   │  │  └─ dependencies of libgfortran5 displayed above
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
-  │  └─ r-zoo 1.8_15 [required: any]
+  │  └─ r-zoo 1.9_0 [required: any]
   │     └─ dependencies of r-zoo displayed above
   ├─ r-magrittr 2.0.5 [required: any]
   │  └─ dependencies of r-magrittr displayed above
@@ -5162,17 +3853,17 @@ r-forecast==9.0.2
   │  └─ dependencies of r-nnet displayed above
   ├─ r-rcpp 1.1.2 [required: >=0.11.0]
   │  └─ dependencies of r-rcpp displayed above
-  ├─ r-rcpparmadillo 15.4.2_1 [required: >=0.2.35]
+  ├─ r-rcpparmadillo 15.6.0_1 [required: >=0.2.35]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  ├─ _openmp_mutex 4.5 [required: >=4.5]
   │  │  └─ dependencies of _openmp_mutex displayed above
   │  ├─ libblas 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  └─ dependencies of libblas displayed above
-  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  └─ dependencies of libgcc displayed above
   │  ├─ liblapack 3.11.0 [required: >=3.9.0,<4.0a0]
   │  │  └─ dependencies of liblapack displayed above
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  └─ dependencies of libstdcxx displayed above
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
@@ -5219,15 +3910,15 @@ r-forecast==9.0.2
   │  │  │  │  └─ dependencies of r-base displayed above
   │  │  │  ├─ r-curl 8.0.0 [required: any]
   │  │  │  │  └─ dependencies of r-curl displayed above
-  │  │  │  ├─ r-xts 0.14.2 [required: >=0.10_0]
+  │  │  │  ├─ r-xts 0.14.3 [required: >=0.10_0]
   │  │  │  │  └─ dependencies of r-xts displayed above
-  │  │  │  └─ r-zoo 1.8_15 [required: any]
+  │  │  │  └─ r-zoo 1.9_0 [required: any]
   │  │  │     └─ dependencies of r-zoo displayed above
-  │  │  ├─ r-xts 0.14.2 [required: >=0.9_0]
+  │  │  ├─ r-xts 0.14.3 [required: >=0.9_0]
   │  │  │  └─ dependencies of r-xts displayed above
-  │  │  └─ r-zoo 1.8_15 [required: any]
+  │  │  └─ r-zoo 1.9_0 [required: any]
   │  │     └─ dependencies of r-zoo displayed above
-  │  └─ r-zoo 1.8_15 [required: any]
+  │  └─ r-zoo 1.9_0 [required: any]
   │     └─ dependencies of r-zoo displayed above
   ├─ r-urca 1.3_4 [required: any]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -5243,7 +3934,7 @@ r-forecast==9.0.2
   │     └─ dependencies of r-nlme displayed above
   ├─ r-withr 3.0.3 [required: any]
   │  └─ dependencies of r-withr displayed above
-  └─ r-zoo 1.8_15 [required: any]
+  └─ r-zoo 1.9_0 [required: any]
      └─ dependencies of r-zoo displayed above
 r-hexbin==1.28.6
   ├─ __glibc [required: >=2.17,<3.0.a0]
@@ -5291,17 +3982,17 @@ r-irkernel==1.3.2
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
   │  └─ zeromq 4.3.5 [required: >=4.3.5,<4.4.0a0]
-  │     ├─ libgcc 16.2.0 [required: >=14]
-  │     │  └─ dependencies of libgcc displayed above
   │     ├─ __glibc [required: >=2.17,<3.0.a0]
-  │     ├─ libstdcxx 16.2.0 [required: >=14]
+  │     ├─ libgcc 16.2.0 [required: >=15]
+  │     │  └─ dependencies of libgcc displayed above
+  │     ├─ libstdcxx 16.2.0 [required: >=15]
   │     │  └─ dependencies of libstdcxx displayed above
-  │     ├─ krb5 1.22.2 [required: >=1.22.2,<1.23.0a0]
-  │     │  └─ dependencies of krb5 displayed above
-  │     └─ libsodium 1.0.22 [required: >=1.0.22,<1.0.23.0a0]
-  │        ├─ libgcc 16.2.0 [required: >=15]
-  │        │  └─ dependencies of libgcc displayed above
-  │        └─ __glibc [required: >=2.17,<3.0.a0]
+  │     ├─ libsodium 1.0.22 [required: >=1.0.22,<1.0.23.0a0]
+  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │     │  └─ libgcc 16.2.0 [required: >=15]
+  │     │     └─ dependencies of libgcc displayed above
+  │     └─ krb5 1.22.2 [required: >=1.22.2,<1.23.0a0]
+  │        └─ dependencies of krb5 displayed above
   ├─ r-repr 1.1.7 [required: >=0.4.99]
   │  └─ dependencies of r-repr displayed above
   └─ r-uuid 1.2_2 [required: any]
@@ -5327,27 +4018,27 @@ r-randomforest==4.7_1.2
      └─ dependencies of r-base displayed above
 r-rcurl==1.98_1.19
   ├─ __glibc [required: >=2.17,<3.0.a0]
-  ├─ libcurl 8.21.0 [required: >=8.20.0,<9.0a0]
+  ├─ libcurl 8.22.0 [required: >=8.20.0,<9.0a0]
   │  └─ dependencies of libcurl displayed above
   ├─ libgcc 16.2.0 [required: >=14]
   │  └─ dependencies of libgcc displayed above
   ├─ liblzma 5.8.3 [required: >=5.8.3,<6.0a0]
   │  └─ dependencies of liblzma displayed above
-  ├─ libxml2 2.15.3 [required: any]
+  ├─ libxml2 2.15.4 [required: any]
   │  └─ dependencies of libxml2 displayed above
-  ├─ libxml2-16 2.15.3 [required: >=2.14.6]
+  ├─ libxml2-16 2.15.4 [required: >=2.14.6]
   │  └─ dependencies of libxml2-16 displayed above
   ├─ libzlib 1.3.2 [required: >=1.3.2,<2.0a0]
   │  └─ dependencies of libzlib displayed above
   ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  └─ dependencies of r-base displayed above
-  └─ r-bitops 1.0_9 [required: any]
+  └─ r-bitops 1.1_0 [required: any]
      ├─ __glibc [required: >=2.17,<3.0.a0]
      ├─ libgcc 16.2.0 [required: >=14]
      │  └─ dependencies of libgcc displayed above
      └─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
         └─ dependencies of r-base displayed above
-r-rodbc==1.3_26.2
+r-rodbc==1.3_26.3
   ├─ __glibc [required: >=2.17,<3.0.a0]
   ├─ libgcc 16.2.0 [required: >=15]
   │  └─ dependencies of libgcc displayed above
@@ -5365,7 +4056,7 @@ r-rodbc==1.3_26.2
         └─ dependencies of libiconv displayed above
 r-rsqlite==3.53.3
   ├─ __glibc [required: >=2.17,<3.0.a0]
-  ├─ libcurl 8.21.0 [required: >=8.21.0,<9.0a0]
+  ├─ libcurl 8.22.0 [required: >=8.21.0,<9.0a0]
   │  └─ dependencies of libcurl displayed above
   ├─ libgcc 16.2.0 [required: >=14]
   │  └─ dependencies of libgcc displayed above
@@ -5373,7 +4064,7 @@ r-rsqlite==3.53.3
   │  └─ dependencies of libstdcxx displayed above
   ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  └─ dependencies of r-base displayed above
-  ├─ r-bit64 4.8.4 [required: any]
+  ├─ r-bit64 4.8.6 [required: any]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  └─ dependencies of libgcc displayed above
@@ -5532,7 +4223,7 @@ r-tidymodels==1.4.1
   │  │  └─ dependencies of r-rlang displayed above
   │  └─ r-tibble 3.3.1 [required: any]
   │     └─ dependencies of r-tibble displayed above
-  ├─ r-parsnip 1.6.0 [required: >=1.3.2]
+  ├─ r-parsnip 1.6.1 [required: >=1.3.2]
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
   │  ├─ r-cli 3.6.6 [required: any]
@@ -5585,7 +4276,7 @@ r-tidymodels==1.4.1
   │  │  │  └─ dependencies of r-base displayed above
   │  │  ├─ r-ellipsis 0.3.3 [required: any]
   │  │  │  └─ dependencies of r-ellipsis displayed above
-  │  │  ├─ r-future 1.75.0 [required: >=1.19.1]
+  │  │  ├─ r-future 1.76.0 [required: >=1.19.1]
   │  │  │  └─ dependencies of r-future displayed above
   │  │  ├─ r-globals 0.19.1 [required: >=0.13.1]
   │  │  │  └─ dependencies of r-globals displayed above
@@ -5713,9 +4404,9 @@ r-tidymodels==1.4.1
   │  │  │  └─ dependencies of r-r6 displayed above
   │  │  ├─ r-rcpp 1.1.2 [required: any]
   │  │  │  └─ dependencies of r-rcpp displayed above
-  │  │  ├─ r-rcpparmadillo 15.4.2_1 [required: any]
+  │  │  ├─ r-rcpparmadillo 15.6.0_1 [required: any]
   │  │  │  └─ dependencies of r-rcpparmadillo displayed above
-  │  │  ├─ r-rmarkdown 2.31 [required: any]
+  │  │  ├─ r-rmarkdown 2.32 [required: any]
   │  │  │  └─ dependencies of r-rmarkdown displayed above
   │  │  └─ r-tidyr 1.3.2 [required: any]
   │  │     └─ dependencies of r-tidyr displayed above
@@ -5729,7 +4420,7 @@ r-tidymodels==1.4.1
   │  │  └─ dependencies of r-hardhat displayed above
   │  ├─ r-lifecycle 1.0.5 [required: any]
   │  │  └─ dependencies of r-lifecycle displayed above
-  │  ├─ r-parsnip 1.6.0 [required: >=1.5.0]
+  │  ├─ r-parsnip 1.6.1 [required: >=1.5.0]
   │  │  └─ dependencies of r-parsnip displayed above
   │  ├─ r-purrr 1.2.2 [required: >=1.0.0]
   │  │  └─ dependencies of r-purrr displayed above
@@ -5775,7 +4466,7 @@ r-tidymodels==1.4.1
   │  │  │  │  └─ dependencies of r-tibble displayed above
   │  │  │  └─ r-vctrs 0.7.3 [required: any]
   │  │  │     └─ dependencies of r-vctrs displayed above
-  │  │  ├─ r-parsnip 1.6.0 [required: >=1.3.0]
+  │  │  ├─ r-parsnip 1.6.1 [required: >=1.3.0]
   │  │  │  └─ dependencies of r-parsnip displayed above
   │  │  ├─ r-recipes 1.4.0 [required: >=1.1.1]
   │  │  │  └─ dependencies of r-recipes displayed above
@@ -5834,7 +4525,7 @@ r-tidymodels==1.4.1
   │  │  └─ dependencies of r-hardhat displayed above
   │  ├─ r-lifecycle 1.0.5 [required: >=1.0.0]
   │  │  └─ dependencies of r-lifecycle displayed above
-  │  ├─ r-parsnip 1.6.0 [required: >=1.2.0]
+  │  ├─ r-parsnip 1.6.1 [required: >=1.2.0]
   │  │  └─ dependencies of r-parsnip displayed above
   │  ├─ r-pillar 1.11.1 [required: >=1.7.0]
   │  │  └─ dependencies of r-pillar displayed above
@@ -5911,7 +4602,7 @@ r-tidyverse==2.0.0
   │  │  └─ dependencies of r-base displayed above
   │  ├─ r-crayon 1.5.3 [required: any]
   │  │  └─ dependencies of r-crayon displayed above
-  │  ├─ r-data.table 1.18.4 [required: >=1.13.0]
+  │  ├─ r-data.table 1.18.6.1 [required: >=1.13.0]
   │  │  └─ dependencies of r-data.table displayed above
   │  ├─ r-dplyr 1.2.1 [required: >=1.0.3]
   │  │  └─ dependencies of r-dplyr displayed above
@@ -5964,7 +4655,7 @@ r-tidyverse==2.0.0
   │  │  │  └─ dependencies of r-fs displayed above
   │  │  ├─ r-glue 1.8.1 [required: >=1.3.0]
   │  │  │  └─ dependencies of r-glue displayed above
-  │  │  ├─ r-httr 1.4.8 [required: >=1.4.0]
+  │  │  ├─ r-httr 1.4.9 [required: >=1.4.0]
   │  │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  │  │  └─ dependencies of r-base displayed above
   │  │  │  ├─ r-curl 8.0.0 [required: >=0.9.1]
@@ -5993,7 +4684,7 @@ r-tidyverse==2.0.0
   │  │     └─ dependencies of r-withr displayed above
   │  ├─ r-glue 1.8.1 [required: >=1.4.2]
   │  │  └─ dependencies of r-glue displayed above
-  │  ├─ r-httr 1.4.8 [required: any]
+  │  ├─ r-httr 1.4.9 [required: any]
   │  │  └─ dependencies of r-httr displayed above
   │  ├─ r-jsonlite 2.0.0 [required: any]
   │  │  └─ dependencies of r-jsonlite displayed above
@@ -6036,7 +4727,7 @@ r-tidyverse==2.0.0
   │  │  └─ dependencies of r-glue displayed above
   │  ├─ r-googledrive 2.1.2 [required: >=2.0.0]
   │  │  └─ dependencies of r-googledrive displayed above
-  │  ├─ r-httr 1.4.8 [required: any]
+  │  ├─ r-httr 1.4.9 [required: any]
   │  │  └─ dependencies of r-httr displayed above
   │  ├─ r-ids 1.0.1 [required: any]
   │  │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
@@ -6113,7 +4804,7 @@ r-tidyverse==2.0.0
   │  │     │  └─ dependencies of libstdcxx displayed above
   │  │     ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │     │  └─ dependencies of r-base displayed above
-  │  │     ├─ r-bit64 4.8.4 [required: any]
+  │  │     ├─ r-bit64 4.8.6 [required: any]
   │  │     │  └─ dependencies of r-bit64 displayed above
   │  │     ├─ r-cli 3.6.6 [required: any]
   │  │     │  └─ dependencies of r-cli displayed above
@@ -6151,7 +4842,7 @@ r-tidyverse==2.0.0
   │     └─ dependencies of r-vctrs displayed above
   ├─ r-hms 1.1.4 [required: >=1.1.2]
   │  └─ dependencies of r-hms displayed above
-  ├─ r-httr 1.4.8 [required: >=1.4.4]
+  ├─ r-httr 1.4.9 [required: >=1.4.4]
   │  └─ dependencies of r-httr displayed above
   ├─ r-jsonlite 2.0.0 [required: >=1.8.4]
   │  └─ dependencies of r-jsonlite displayed above
@@ -6184,13 +4875,13 @@ r-tidyverse==2.0.0
   │  └─ dependencies of r-ragg displayed above
   ├─ r-readr 2.2.0 [required: >=2.1.4]
   │  └─ dependencies of r-readr displayed above
-  ├─ r-readxl 1.5.0 [required: >=1.4.2]
+  ├─ r-readxl 1.5.0.1 [required: >=1.4.2]
   │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  └─ dependencies of libgcc displayed above
   │  ├─ libiconv 1.18 [required: >=1.18,<2.0a0]
   │  │  └─ dependencies of libiconv displayed above
-  │  ├─ libstdcxx 16.2.0 [required: >=14]
+  │  ├─ libstdcxx 16.2.0 [required: >=15]
   │  │  └─ dependencies of libstdcxx displayed above
   │  ├─ r-base 4.5.3 [required: >=4.5,<4.6.0a0]
   │  │  └─ dependencies of r-base displayed above
@@ -6216,13 +4907,13 @@ r-tidyverse==2.0.0
   │  │  └─ dependencies of r-fs displayed above
   │  ├─ r-glue 1.8.1 [required: any]
   │  │  └─ dependencies of r-glue displayed above
-  │  ├─ r-knitr 1.51 [required: >=1.23]
+  │  ├─ r-knitr 1.52 [required: >=1.23]
   │  │  └─ dependencies of r-knitr displayed above
   │  ├─ r-lifecycle 1.0.5 [required: any]
   │  │  └─ dependencies of r-lifecycle displayed above
   │  ├─ r-rlang 1.3.0 [required: >=1.0.0]
   │  │  └─ dependencies of r-rlang displayed above
-  │  ├─ r-rmarkdown 2.31 [required: any]
+  │  ├─ r-rmarkdown 2.32 [required: any]
   │  │  └─ dependencies of r-rmarkdown displayed above
   │  ├─ r-rstudioapi 0.19.0 [required: any]
   │  │  └─ dependencies of r-rstudioapi displayed above
@@ -6239,7 +4930,7 @@ r-tidyverse==2.0.0
   │  │  └─ dependencies of r-cli displayed above
   │  ├─ r-glue 1.8.1 [required: any]
   │  │  └─ dependencies of r-glue displayed above
-  │  ├─ r-httr 1.4.8 [required: >=0.5]
+  │  ├─ r-httr 1.4.9 [required: >=0.5]
   │  │  └─ dependencies of r-httr displayed above
   │  ├─ r-lifecycle 1.0.5 [required: >=1.0.0]
   │  │  └─ dependencies of r-lifecycle displayed above
@@ -6263,30 +4954,91 @@ r-tidyverse==2.0.0
   │  └─ dependencies of r-tidyr displayed above
   └─ r-xml2 1.6.0 [required: >=1.3.3]
      └─ dependencies of r-xml2 displayed above
-jupyterhub-singleuser==5.5.1
+jupyterhub-singleuser==6.0.1
   ├─ __unix [required: any]
-  ├─ jupyterhub-base 5.5.1 [required: ==5.5.1, pyhc90fa1f_0]
+  ├─ jupyterhub-base 6.0.1 [required: ==6.0.1, pyh53cf698_0]
   │  ├─ __unix [required: any]
-  │  ├─ alembic 1.19.1 [required: >=1.4]
+  │  ├─ aiodns 4.0.4 [required: any]
   │  │  ├─ python 3.13.15 [required: any]
-  │  │  ├─ sqlalchemy 2.0.52 [required: >=1.4.23]
-  │  │  │  ├─ python 3.13.15 [required: any]
-  │  │  │  ├─ greenlet 3.5.5 [required: !=0.4.17]
-  │  │  │  │  ├─ python 3.13.15 [required: any]
+  │  │  └─ pycares 5.0.1 [required: >=5.0.0,<6]
+  │  │     ├─ python 3.13.15 [required: any]
+  │  │     ├─ cffi 2.1.1 [required: >=1.5.0]
+  │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     │  ├─ libffi 3.7.0 [required: >=3.7.0,<3.8.0a0]
+  │  │     │  │  └─ dependencies of libffi displayed above
+  │  │     │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  │  └─ dependencies of libgcc displayed above
+  │  │     │  ├─ pycparser 3.0 [required: any]
+  │  │     │  │  └─ python 3.13.15 [required: any]
+  │  │     │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
+  │  │     │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ libgcc 16.2.0 [required: >=15]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │     └─ c-ares 1.34.8 [required: >=1.34.8,<2.0a0]
+  │  │        └─ dependencies of c-ares displayed above
+  │  ├─ aiohttp 3.14.3 [required: any]
+  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  ├─ aiohappyeyeballs 2.7.1 [required: >=2.5.0]
+  │  │  │  └─ python 3.13.15 [required: >=3.10]
+  │  │  ├─ aiosignal 1.4.0 [required: >=1.4.0]
+  │  │  │  ├─ frozenlist 1.8.0 [required: >=1.1.0]
+  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
   │  │  │  │  │  └─ dependencies of libgcc displayed above
-  │  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  │  ├─ libstdcxx 16.2.0 [required: >=14]
   │  │  │  │  │  └─ dependencies of libstdcxx displayed above
+  │  │  │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
   │  │  │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  │  │  ├─ typing-extensions 4.16.0 [required: >=4.6.0]
-  │  │  │  │  └─ typing_extensions 4.16.0 [required: ==4.16.0, pyhcf101f3_0]
-  │  │  │  │     └─ python 3.13.15 [required: any]
+  │  │  │  ├─ python 3.13.15 [required: >=3.9]
+  │  │  │  └─ typing_extensions 4.16.0 [required: >=4.2]
+  │  │  │     └─ python 3.13.15 [required: any]
+  │  │  ├─ attrs 26.1.0 [required: >=17.3.0]
+  │  │  │  └─ python 3.13.15 [required: any]
+  │  │  ├─ frozenlist 1.8.0 [required: >=1.1.1]
+  │  │  │  └─ dependencies of frozenlist displayed above
+  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  ├─ multidict 6.7.1 [required: >=4.5,<7.0]
   │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │  │  ├─ libgcc 16.2.0 [required: >=14]
   │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
   │  │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  │  ├─ mako 1.4.1 [required: any]
+  │  │  ├─ propcache 0.5.2 [required: >=0.2.0]
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
+  │  │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
+  │  │  ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │  ├─ typing_extensions 4.16.0 [required: >=4.4]
+  │  │  │  └─ dependencies of typing_extensions displayed above
+  │  │  └─ yarl 1.24.5 [required: >=1.17.0,<2.0]
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │     ├─ idna 3.20 [required: >=2.0]
+  │  │     │  └─ python 3.13.15 [required: any]
+  │  │     ├─ libgcc 16.2.0 [required: >=14]
+  │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ multidict 6.7.1 [required: >=4.0]
+  │  │     │  └─ dependencies of multidict displayed above
+  │  │     ├─ propcache 0.5.2 [required: >=0.2.1]
+  │  │     │  └─ dependencies of propcache displayed above
+  │  │     ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
+  │  │     └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  ├─ alembic 1.20.0 [required: >=1.4]
+  │  │  ├─ python 3.13.15 [required: any]
+  │  │  ├─ sqlalchemy 2.1.1 [required: >=2.0]
+  │  │  │  ├─ python 3.13.15 [required: any]
+  │  │  │  ├─ typing_extensions 4.16.0 [required: >=4.6.0]
+  │  │  │  │  └─ dependencies of typing_extensions displayed above
+  │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  │  ├─ libgcc 16.2.0 [required: >=15]
+  │  │  │  │  └─ dependencies of libgcc displayed above
+  │  │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │  ├─ mako 1.4.3 [required: any]
   │  │  │  ├─ python 3.13.15 [required: any]
   │  │  │  ├─ importlib-metadata 9.0.1 [required: any]
   │  │  │  │  ├─ python 3.13.15 [required: any]
@@ -6298,41 +5050,40 @@ jupyterhub-singleuser==5.5.1
   │  │  │     │  └─ dependencies of libgcc displayed above
   │  │  │     ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
   │  │  │     └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  │  ├─ typing_extensions 4.16.0 [required: >=4.12]
-  │  │  │  └─ dependencies of typing_extensions displayed above
-  │  │  └─ tomli 2.4.1 [required: any]
-  │  │     └─ python 3.13.15 [required: any]
+  │  │  └─ typing_extensions 4.16.0 [required: >=4.12]
+  │  │     └─ dependencies of typing_extensions displayed above
   │  ├─ certipy 0.2.3 [required: >=0.1.2]
   │  │  ├─ python 3.13.15 [required: any]
-  │  │  └─ cryptography 50.0.0 [required: any]
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+  │  │  └─ cryptography 50.0.1 [required: any]
+  │  │     ├─ python 3.13.15 [required: any]
   │  │     ├─ cffi 2.1.1 [required: >=2.0]
-  │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     │  ├─ libffi 3.7.0 [required: >=3.7.0,<3.8.0a0]
-  │  │     │  │  └─ dependencies of libffi displayed above
-  │  │     │  ├─ libgcc 16.2.0 [required: >=15]
-  │  │     │  │  └─ dependencies of libgcc displayed above
-  │  │     │  ├─ pycparser 3.0 [required: any]
-  │  │     │  │  └─ python 3.13.15 [required: any]
-  │  │     │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
-  │  │     │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
+  │  │     │  └─ dependencies of cffi displayed above
   │  │     ├─ libgcc 16.2.0 [required: >=15]
   │  │     │  └─ dependencies of libgcc displayed above
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     ├─ openssl 3.6.4 [required: >=3.5.8,<4.0a0]
   │  │     │  └─ dependencies of openssl displayed above
-  │  │     ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
-  │  │     └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  ├─ idna 3.19 [required: any]
-  │  │  └─ python 3.13.15 [required: any]
+  │  │     ├─ _python_abi3_support 1.0 [required: 1.*]
+  │  │     │  ├─ cpython 3.13.15 [required: any]
+  │  │     │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
+  │  │     │  │  └─ python_abi 3.13 [required: *, *_cp313]
+  │  │     │  └─ python-gil 3.13.15 [required: any]
+  │  │     │     ├─ cpython 3.13.15 [required: 3.13.15.*]
+  │  │     │     │  └─ dependencies of cpython displayed above
+  │  │     │     └─ python_abi 3.13 [required: *, *_cp313]
+  │  │     └─ cpython 3.13.15 [required: >=3.11]
+  │  │        └─ dependencies of cpython displayed above
+  │  ├─ idna 3.20 [required: any]
+  │  │  └─ dependencies of idna displayed above
   │  ├─ jinja2 3.1.6 [required: >=2.11.0]
   │  │  ├─ markupsafe 3.0.3 [required: >=2.0]
   │  │  │  └─ dependencies of markupsafe displayed above
   │  │  └─ python 3.13.15 [required: any]
-  │  ├─ jupyter_events 0.12.1 [required: any]
+  │  ├─ jupyter_events 0.12.1 [required: >=0.11.0]
   │  │  ├─ jsonschema-with-format-nongpl 4.26.0 [required: >=4.18.0]
   │  │  │  ├─ jsonschema 4.26.0 [required: >=4.26.0,<4.26.1.0a0]
   │  │  │  │  ├─ attrs 26.1.0 [required: >=22.2.0]
-  │  │  │  │  │  └─ python 3.13.15 [required: any]
+  │  │  │  │  │  └─ dependencies of attrs displayed above
   │  │  │  │  ├─ jsonschema-specifications 2025.9.1 [required: >=2023.3.6]
   │  │  │  │  │  ├─ python 3.13.15 [required: any]
   │  │  │  │  │  └─ referencing 0.37.0 [required: >=0.31.0]
@@ -6357,7 +5108,7 @@ jupyterhub-singleuser==5.5.1
   │  │  │  │  │  └─ cached_property 2.0.1 [required: >=2.0.1,<2.0.2.0a0]
   │  │  │  │  │     └─ python 3.13.15 [required: any]
   │  │  │  │  └─ python 3.13.15 [required: >=3.9,<4]
-  │  │  │  ├─ idna 3.19 [required: any]
+  │  │  │  ├─ idna 3.20 [required: any]
   │  │  │  │  └─ dependencies of idna displayed above
   │  │  │  ├─ isoduration 20.11.0 [required: any]
   │  │  │  │  ├─ arrow 1.4.0 [required: >=0.15.0]
@@ -6366,8 +5117,8 @@ jupyterhub-singleuser==5.5.1
   │  │  │  │  │  │  ├─ python 3.13.15 [required: any]
   │  │  │  │  │  │  └─ six 1.17.0 [required: >=1.5]
   │  │  │  │  │  │     └─ python 3.13.15 [required: any]
-  │  │  │  │  │  └─ python-tzdata 2026.3 [required: any]
-  │  │  │  │  │     └─ python 3.13.15 [required: >=3.10]
+  │  │  │  │  │  └─ python-tzdata 2026.4 [required: any]
+  │  │  │  │  │     └─ python 3.13.15 [required: any]
   │  │  │  │  └─ python 3.13.15 [required: >=3.9]
   │  │  │  ├─ jsonpointer 3.1.1 [required: >1.13]
   │  │  │  │  └─ python 3.13.15 [required: any]
@@ -6410,16 +5161,14 @@ jupyterhub-singleuser==5.5.1
   │  │  │  └─ dependencies of rfc3986-validator displayed above
   │  │  └─ traitlets 5.16.1 [required: >=5.3]
   │  │     └─ python 3.13.15 [required: any]
-  │  ├─ oauthlib 3.3.1 [required: >=3.0]
-  │  │  ├─ blinker 1.9.0 [required: any]
-  │  │  │  └─ python 3.13.15 [required: >=3.9]
-  │  │  ├─ cryptography 50.0.0 [required: any]
+  │  ├─ oauthlib 4.0.0 [required: >=3.0]
+  │  │  ├─ python 3.13.15 [required: any]
+  │  │  ├─ cryptography 50.0.1 [required: any]
   │  │  │  └─ dependencies of cryptography displayed above
-  │  │  ├─ pyjwt 2.13.0 [required: >=1.0.0]
-  │  │  │  ├─ python 3.13.15 [required: any]
-  │  │  │  └─ typing_extensions 4.16.0 [required: >=4.0]
-  │  │  │     └─ dependencies of typing_extensions displayed above
-  │  │  └─ python 3.13.15 [required: >=3.9]
+  │  │  ├─ pyjwt 2.15.0 [required: >=1.0.0]
+  │  │  │  └─ python 3.13.15 [required: any]
+  │  │  └─ blinker 1.9.0 [required: any]
+  │  │     └─ python 3.13.15 [required: >=3.9]
   │  ├─ packaging 26.3 [required: any]
   │  │  └─ dependencies of packaging displayed above
   │  ├─ prometheus_client 0.26.0 [required: >=0.5.0]
@@ -6435,14 +5184,15 @@ jupyterhub-singleuser==5.5.1
   │  │  ├─ annotated-types 0.8.0 [required: >=0.6.0]
   │  │  │  ├─ python 3.13.15 [required: >=3.10]
   │  │  │  └─ typing-extensions 4.16.0 [required: >=4.0.0]
-  │  │  │     └─ dependencies of typing-extensions displayed above
+  │  │  │     └─ typing_extensions 4.16.0 [required: ==4.16.0, pyhcf101f3_0]
+  │  │  │        └─ dependencies of typing_extensions displayed above
   │  │  └─ pydantic-core 2.46.5 [required: 2.46.5]
   │  │     ├─ python 3.13.15 [required: any]
   │  │     ├─ typing-extensions 4.16.0 [required: >=4.6.0,!=4.7.0]
   │  │     │  └─ dependencies of typing-extensions displayed above
+  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     ├─ libgcc 16.2.0 [required: >=15]
   │  │     │  └─ dependencies of libgcc displayed above
-  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     └─ python_abi 3.13 [required: 3.13.*, *_cp313]
   │  ├─ python 3.13.15 [required: any]
   │  ├─ python-dateutil 2.9.0.post0 [required: any]
@@ -6453,17 +5203,17 @@ jupyterhub-singleuser==5.5.1
   │  │  │  └─ python 3.13.15 [required: >=3.10]
   │  │  ├─ charset-normalizer 3.5.1 [required: >=2,<4]
   │  │  │  └─ python 3.13.15 [required: >=3.10]
-  │  │  ├─ idna 3.19 [required: >=2.5,<4]
+  │  │  ├─ idna 3.20 [required: >=2.5,<4]
   │  │  │  └─ dependencies of idna displayed above
-  │  │  └─ urllib3 2.7.0 [required: >=1.26,<3]
+  │  │  └─ urllib3 2.8.0 [required: >=1.26,<3]
   │  │     ├─ backports.zstd 1.7.0 [required: >=1.0.0]
   │  │     │  ├─ python 3.13.15 [required: any]
+  │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     │  ├─ libgcc 16.2.0 [required: >=15]
   │  │     │  │  └─ dependencies of libgcc displayed above
-  │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │     │  ├─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  │     │  └─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
-  │  │     │     └─ dependencies of zstd displayed above
+  │  │     │  ├─ zstd 1.5.7 [required: >=1.5.7,<1.6.0a0]
+  │  │     │  │  └─ dependencies of zstd displayed above
+  │  │     │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
   │  │     ├─ brotli-python 1.2.0 [required: >=1.2.0]
   │  │     │  ├─ __glibc [required: >=2.17,<3.0.a0]
   │  │     │  ├─ libgcc 16.2.0 [required: >=15]
@@ -6481,34 +5231,30 @@ jupyterhub-singleuser==5.5.1
   │  │     ├─ pysocks 1.7.1 [required: >=1.5.6,<2.0,!=1.5.7]
   │  │     │  ├─ __unix [required: any]
   │  │     │  └─ python 3.13.15 [required: >=3.9]
-  │  │     └─ python 3.13.15 [required: >=3.10]
-  │  ├─ sqlalchemy 2.0.52 [required: >=1.4.1]
+  │  │     └─ python 3.13.15 [required: >=3.11]
+  │  ├─ sqlalchemy 2.1.1 [required: >=1.4.1]
   │  │  └─ dependencies of sqlalchemy displayed above
-  │  ├─ tornado 6.5.8 [required: >=5.1]
+  │  ├─ tornado 6.5.10 [required: >=6.5]
   │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-  │  │  ├─ libgcc 16.2.0 [required: >=14]
+  │  │  ├─ libgcc 16.2.0 [required: >=15]
   │  │  │  └─ dependencies of libgcc displayed above
   │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
   │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
-  │  ├─ traitlets 5.16.1 [required: >=4.3.2]
+  │  ├─ traitlets 5.16.1 [required: >=5.4]
   │  │  └─ dependencies of traitlets displayed above
   │  └─ pamela 1.2.0 [required: any]
   │     └─ python 3.13.15 [required: >=3.9]
-  └─ jupyterlab 4.6.3 [required: >=3.1]
+  └─ jupyterlab 4.6.4 [required: >=3.1]
      ├─ async-lru 2.3.0 [required: >=1.0.0]
      │  ├─ python 3.13.15 [required: any]
      │  └─ typing_extensions 4.16.0 [required: >=4.0.0]
      │     └─ dependencies of typing_extensions displayed above
      ├─ httpx 0.28.1 [required: >=0.25.0,<1]
-     │  ├─ anyio 4.14.2 [required: any]
-     │  │  ├─ exceptiongroup 1.3.1 [required: >=1.0.2]
-     │  │  │  ├─ python 3.13.15 [required: >=3.10]
-     │  │  │  └─ typing_extensions 4.16.0 [required: >=4.6.0]
-     │  │  │     └─ dependencies of typing_extensions displayed above
-     │  │  ├─ idna 3.19 [required: >=2.8]
+     │  ├─ anyio 4.15.1 [required: any]
+     │  │  ├─ idna 3.20 [required: >=2.8]
      │  │  │  └─ dependencies of idna displayed above
      │  │  ├─ python 3.13.15 [required: any]
-     │  │  └─ typing_extensions 4.16.0 [required: >=4.5]
+     │  │  └─ typing_extensions 4.16.0 [required: >=4.16.0]
      │  │     └─ dependencies of typing_extensions displayed above
      │  ├─ certifi 2026.7.22 [required: any]
      │  │  └─ dependencies of certifi displayed above
@@ -6522,24 +5268,24 @@ jupyterhub-singleuser==5.5.1
      │  │  │  └─ dependencies of h2 displayed above
      │  │  ├─ sniffio 1.3.1 [required: 1.*]
      │  │  │  └─ python 3.13.15 [required: >=3.10]
-     │  │  ├─ anyio 4.14.2 [required: >=4.0,<5.0]
+     │  │  ├─ anyio 4.15.1 [required: >=4.0,<5.0]
      │  │  │  └─ dependencies of anyio displayed above
      │  │  └─ certifi 2026.7.22 [required: any]
      │  │     └─ dependencies of certifi displayed above
-     │  ├─ idna 3.19 [required: any]
+     │  ├─ idna 3.20 [required: any]
      │  │  └─ dependencies of idna displayed above
      │  └─ python 3.13.15 [required: >=3.9]
      ├─ ipykernel 7.3.0 [required: >=6.5.0,!=6.30.0]
      │  ├─ __linux [required: any]
      │  ├─ comm 0.2.3 [required: >=0.1.1]
      │  │  └─ python 3.13.15 [required: any]
-     │  ├─ debugpy 1.8.21 [required: >=1.6.5]
+     │  ├─ debugpy 1.8.22 [required: >=1.6.5]
      │  │  ├─ python 3.13.15 [required: any]
      │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
-     │  │  ├─ libstdcxx 16.2.0 [required: >=14]
-     │  │  │  └─ dependencies of libstdcxx displayed above
-     │  │  ├─ libgcc 16.2.0 [required: >=14]
+     │  │  ├─ libgcc 16.2.0 [required: >=15]
      │  │  │  └─ dependencies of libgcc displayed above
+     │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+     │  │  │  └─ dependencies of libstdcxx displayed above
      │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
      │  ├─ ipython 9.17.1 [required: >=7.23.1]
      │  │  ├─ __unix [required: any]
@@ -6557,13 +5303,20 @@ jupyterhub-singleuser==5.5.1
      │  │  │     └─ dependencies of traitlets displayed above
      │  │  ├─ prompt-toolkit 3.0.53 [required: >=3.0.41,<3.1.0]
      │  │  │  ├─ python 3.13.15 [required: >=3.10]
-     │  │  │  └─ wcwidth 0.8.3 [required: any]
-     │  │  │     └─ python 3.13.15 [required: any]
+     │  │  │  └─ wcwidth 0.9.1 [required: any]
+     │  │  │     ├─ python 3.13.15 [required: any]
+     │  │  │     ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │     ├─ libgcc 16.2.0 [required: >=15]
+     │  │  │     │  └─ dependencies of libgcc displayed above
+     │  │  │     ├─ _python_abi3_support 1.0 [required: 1.*]
+     │  │  │     │  └─ dependencies of _python_abi3_support displayed above
+     │  │  │     └─ cpython 3.13.15 [required: >=3.11]
+     │  │  │        └─ dependencies of cpython displayed above
      │  │  ├─ psutil 7.2.2 [required: >=7]
      │  │  │  ├─ python 3.13.15 [required: any]
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
      │  │  │  ├─ libgcc 16.2.0 [required: >=15]
      │  │  │  │  └─ dependencies of libgcc displayed above
-     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
      │  │  │  └─ python_abi 3.13 [required: 3.13.*, *_cp313]
      │  │  ├─ pygments 2.21.0 [required: >=2.14.0]
      │  │  │  └─ dependencies of pygments displayed above
@@ -6573,8 +5326,8 @@ jupyterhub-singleuser==5.5.1
      │  │  │  │  └─ python 3.13.15 [required: >=3.10]
      │  │  │  ├─ executing 2.2.1 [required: any]
      │  │  │  │  └─ python 3.13.15 [required: >=3.10]
-     │  │  │  ├─ pure_eval 0.2.3 [required: any]
-     │  │  │  │  └─ python 3.13.15 [required: >=3.9]
+     │  │  │  ├─ pure_eval 0.2.4 [required: any]
+     │  │  │  │  └─ python 3.13.15 [required: >=3.11]
      │  │  │  └─ python 3.13.15 [required: >=3.9]
      │  │  ├─ traitlets 5.16.1 [required: >=5.13.0]
      │  │  │  └─ dependencies of traitlets displayed above
@@ -6588,7 +5341,7 @@ jupyterhub-singleuser==5.5.1
      │  │  ├─ jupyter_core 5.9.1 [required: >=5.1]
      │  │  │  ├─ __unix [required: any]
      │  │  │  ├─ python 3.13.15 [required: >=3.10]
-     │  │  │  ├─ platformdirs 4.11.6 [required: >=2.5]
+     │  │  │  ├─ platformdirs 4.12.0 [required: >=2.5]
      │  │  │  │  └─ python 3.13.15 [required: any]
      │  │  │  └─ traitlets 5.16.1 [required: >=5.3]
      │  │  │     └─ dependencies of traitlets displayed above
@@ -6597,24 +5350,18 @@ jupyterhub-singleuser==5.5.1
      │  │  │  └─ dependencies of python-dateutil displayed above
      │  │  ├─ pyzmq 27.2.0 [required: >=25.0]
      │  │  │  ├─ python 3.13.15 [required: any]
-     │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
-     │  │  │  │  └─ dependencies of libstdcxx displayed above
+     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
      │  │  │  ├─ libgcc 16.2.0 [required: >=15]
      │  │  │  │  └─ dependencies of libgcc displayed above
-     │  │  │  ├─ __glibc [required: >=2.17,<3.0.a0]
+     │  │  │  ├─ libstdcxx 16.2.0 [required: >=15]
+     │  │  │  │  └─ dependencies of libstdcxx displayed above
      │  │  │  ├─ zeromq 4.3.5 [required: >=4.3.5,<4.4.0a0]
      │  │  │  │  └─ dependencies of zeromq displayed above
      │  │  │  ├─ _python_abi3_support 1.0 [required: 1.*]
-     │  │  │  │  ├─ cpython 3.13.15 [required: any]
-     │  │  │  │  │  ├─ python 3.13.15 [required: >=3.13,<3.14.0a0]
-     │  │  │  │  │  └─ python_abi 3.13 [required: *, *_cp313]
-     │  │  │  │  └─ python-gil 3.13.15 [required: any]
-     │  │  │  │     ├─ cpython 3.13.15 [required: 3.13.15.*]
-     │  │  │  │     │  └─ dependencies of cpython displayed above
-     │  │  │  │     └─ python_abi 3.13 [required: *, *_cp313]
+     │  │  │  │  └─ dependencies of _python_abi3_support displayed above
      │  │  │  └─ cpython 3.13.15 [required: >=3.12]
      │  │  │     └─ dependencies of cpython displayed above
-     │  │  ├─ tornado 6.5.8 [required: >=6.4.1]
+     │  │  ├─ tornado 6.5.10 [required: >=6.4.1]
      │  │  │  └─ dependencies of tornado displayed above
      │  │  ├─ traitlets 5.16.1 [required: >=5.3]
      │  │  │  └─ dependencies of traitlets displayed above
@@ -6624,7 +5371,7 @@ jupyterhub-singleuser==5.5.1
      │  │  └─ dependencies of jupyter_core displayed above
      │  ├─ matplotlib-inline 0.2.2 [required: >=0.1]
      │  │  └─ dependencies of matplotlib-inline displayed above
-     │  ├─ nest-asyncio2 1.7.2 [required: >=1.7.0]
+     │  ├─ nest-asyncio2 1.7.3 [required: >=1.7.0]
      │  │  └─ python 3.13.15 [required: any]
      │  ├─ packaging 26.3 [required: >=22]
      │  │  └─ dependencies of packaging displayed above
@@ -6633,25 +5380,25 @@ jupyterhub-singleuser==5.5.1
      │  ├─ python 3.13.15 [required: any]
      │  ├─ pyzmq 27.2.0 [required: >=25]
      │  │  └─ dependencies of pyzmq displayed above
-     │  ├─ tornado 6.5.8 [required: >=6.4.1]
+     │  ├─ tornado 6.5.10 [required: >=6.4.1]
      │  │  └─ dependencies of tornado displayed above
      │  └─ traitlets 5.16.1 [required: >=5.4.0]
      │     └─ dependencies of traitlets displayed above
      ├─ jinja2 3.1.6 [required: >=3.0.3]
      │  └─ dependencies of jinja2 displayed above
-     ├─ jupyter-builder 1.2.2 [required: >=1.0.2]
+     ├─ jupyter-builder 1.2.3 [required: >=1.0.2]
      │  ├─ jupyter_core 5.9.1 [required: any]
      │  │  └─ dependencies of jupyter_core displayed above
      │  ├─ python 3.13.15 [required: any]
      │  ├─ tomli 2.4.1 [required: any]
-     │  │  └─ dependencies of tomli displayed above
+     │  │  └─ python 3.13.15 [required: any]
      │  └─ traitlets 5.16.1 [required: any]
      │     └─ dependencies of traitlets displayed above
      ├─ jupyter-lsp 2.3.1 [required: >=2.0.0]
      │  ├─ importlib-metadata 9.0.1 [required: >=4.8.3]
      │  │  └─ dependencies of importlib-metadata displayed above
-     │  ├─ jupyter_server 2.21.0 [required: >=1.1.2]
-     │  │  ├─ anyio 4.14.2 [required: >=3.1.0]
+     │  ├─ jupyter_server 2.21.1 [required: >=1.1.2]
+     │  │  ├─ anyio 4.15.1 [required: >=3.1.0]
      │  │  │  └─ dependencies of anyio displayed above
      │  │  ├─ argon2-cffi 25.1.0 [required: >=21.1]
      │  │  │  ├─ argon2-cffi-bindings 26.1.0 [required: any]
@@ -6680,13 +5427,13 @@ jupyterhub-singleuser==5.5.1
      │  │  │     ├─ ptyprocess 0.7.0 [required: any]
      │  │  │     │  └─ dependencies of ptyprocess displayed above
      │  │  │     ├─ python 3.13.15 [required: any]
-     │  │  │     └─ tornado 6.5.8 [required: >=6.1.0]
+     │  │  │     └─ tornado 6.5.10 [required: >=6.1.0]
      │  │  │        └─ dependencies of tornado displayed above
      │  │  ├─ nbconvert-core 7.17.1 [required: >=6.4.4]
      │  │  │  ├─ beautifulsoup4 4.15.0 [required: any]
      │  │  │  │  ├─ python 3.13.15 [required: >=3.10]
-     │  │  │  │  ├─ soupsieve 2.9.2 [required: >=1.2]
-     │  │  │  │  │  └─ python 3.13.15 [required: >=3.10]
+     │  │  │  │  ├─ soupsieve 2.10 [required: >=1.2]
+     │  │  │  │  │  └─ python 3.13.15 [required: >=3.11]
      │  │  │  │  └─ typing-extensions 4.16.0 [required: any]
      │  │  │  │     └─ dependencies of typing-extensions displayed above
      │  │  │  ├─ bleach-with-css 6.4.0 [required: !=5.0.0]
@@ -6763,27 +5510,27 @@ jupyterhub-singleuser==5.5.1
      │  │  │  └─ python 3.13.15 [required: any]
      │  │  ├─ terminado 0.18.1 [required: >=0.8.3]
      │  │  │  └─ dependencies of terminado displayed above
-     │  │  ├─ tornado 6.5.8 [required: >=6.2.0]
+     │  │  ├─ tornado 6.5.10 [required: >=6.2.0]
      │  │  │  └─ dependencies of tornado displayed above
      │  │  ├─ traitlets 5.16.1 [required: >=5.6.0]
      │  │  │  └─ dependencies of traitlets displayed above
      │  │  └─ websocket-client 1.9.2 [required: >=1.7]
-     │  │     └─ python 3.13.15 [required: >=3.10]
+     │  │     └─ python 3.13.15 [required: any]
      │  └─ python 3.13.15 [required: any]
      ├─ jupyter_core 5.9.1 [required: any]
      │  └─ dependencies of jupyter_core displayed above
-     ├─ jupyter_server 2.21.0 [required: >=2.19.0,<3]
+     ├─ jupyter_server 2.21.1 [required: >=2.19.0,<3]
      │  └─ dependencies of jupyter_server displayed above
-     ├─ jupyterlab_server 2.28.0 [required: >=2.28.0,<3]
+     ├─ jupyterlab_server 2.28.1 [required: >=2.28.0,<3]
      │  ├─ babel 2.18.0 [required: >=2.10]
      │  │  └─ python 3.13.15 [required: any]
      │  ├─ jinja2 3.1.6 [required: >=3.0.3]
      │  │  └─ dependencies of jinja2 displayed above
      │  ├─ json5 0.15.0 [required: >=0.9.0]
      │  │  └─ python 3.13.15 [required: >=3.10]
-     │  ├─ jsonschema 4.26.0 [required: >=4.18]
+     │  ├─ jsonschema 4.26.0 [required: >=4.18.0]
      │  │  └─ dependencies of jsonschema displayed above
-     │  ├─ jupyter_server 2.21.0 [required: >=1.21,<3]
+     │  ├─ jupyter_server 2.21.1 [required: >=1.21,<3]
      │  │  └─ dependencies of jupyter_server displayed above
      │  ├─ packaging 26.3 [required: >=21.3]
      │  │  └─ dependencies of packaging displayed above
@@ -6791,15 +5538,13 @@ jupyterhub-singleuser==5.5.1
      │  └─ requests 2.34.2 [required: >=2.31]
      │     └─ dependencies of requests displayed above
      ├─ notebook-shim 0.2.4 [required: >=0.2]
-     │  ├─ jupyter_server 2.21.0 [required: >=1.8,<3]
+     │  ├─ jupyter_server 2.21.1 [required: >=1.8,<3]
      │  │  └─ dependencies of jupyter_server displayed above
      │  └─ python 3.13.15 [required: >=3.9]
      ├─ packaging 26.3 [required: >=23.2]
      │  └─ dependencies of packaging displayed above
-     ├─ python 3.13.15 [required: >=3.10]
-     ├─ tomli 2.4.1 [required: >=1.2.2]
-     │  └─ dependencies of tomli displayed above
-     ├─ tornado 6.5.8 [required: >=6.2.0]
+     ├─ python 3.13.15 [required: >=3.11]
+     ├─ tornado 6.5.10 [required: >=6.2.0]
      │  └─ dependencies of tornado displayed above
      ├─ traitlets 5.16.1 [required: any]
      │  └─ dependencies of traitlets displayed above
@@ -6815,19 +5560,19 @@ nbclassic==1.3.3
   ├─ notebook-shim 0.2.4 [required: >=0.2.3]
   │  └─ dependencies of notebook-shim displayed above
   └─ python 3.13.15 [required: any]
-notebook==7.6.2
-  ├─ jupyter_server 2.21.0 [required: >=2.19.0,<3]
+notebook==7.6.3
+  ├─ jupyter_server 2.21.1 [required: >=2.19.0,<3]
   │  └─ dependencies of jupyter_server displayed above
-  ├─ jupyter-builder 1.2.2 [required: >=1.0.2,<2]
+  ├─ jupyter-builder 1.2.3 [required: >=1.0.2,<2]
   │  └─ dependencies of jupyter-builder displayed above
-  ├─ jupyterlab 4.6.3 [required: >=4.6.3,<4.7]
+  ├─ jupyterlab 4.6.4 [required: >=4.6.4,<4.7]
   │  └─ dependencies of jupyterlab displayed above
-  ├─ jupyterlab_server 2.28.0 [required: >=2.28.0,<3]
+  ├─ jupyterlab_server 2.28.1 [required: >=2.28.0,<3]
   │  └─ dependencies of jupyterlab_server displayed above
   ├─ notebook-shim 0.2.4 [required: >=0.2,<0.3]
   │  └─ dependencies of notebook-shim displayed above
   ├─ python 3.13.15 [required: any]
-  └─ tornado 6.5.8 [required: >=6.2.0]
+  └─ tornado 6.5.10 [required: >=6.2.0]
      └─ dependencies of tornado displayed above
 ```
 
@@ -6838,6 +5583,7 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |Package|Version|
 | ----------------------------- | ------------------- |
 |abind|1.4-8|
+|airports|0.1.0|
 |arkhe|1.11.0|
 |askpass|1.2.1|
 |assertthat|0.2.1|
@@ -6845,9 +5591,10 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |base|4.5.3|
 |base64enc|0.1-6|
 |beeswarm|0.4.0|
+|BiasedUrn|2.0.12|
 |bit|4.6.0|
-|bit64|4.8.4|
-|bitops|1.0-9|
+|bit64|4.8.6|
+|bitops|1.1-0|
 |blob|1.3.0|
 |boot|1.3-32|
 |brew|1.0-10|
@@ -6858,8 +5605,9 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |callr|3.7.6|
 |caret|7.0-1|
 |cellranger|1.1.0|
-|checkmate|2.3.3|
-|class|7.3-23|
+|checkmate|2.3.4|
+|cherryblossom|0.1.0|
+|class|7.3-24|
 |classInt|0.4-11|
 |cli|3.6.6|
 |cliapp|0.1.2|
@@ -6878,18 +5626,19 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |credentials|2.0.3|
 |crosstalk|1.2.2|
 |curl|8.0.0|
-|data.table|1.18.4|
+|data.table|1.18.6.1|
 |datasets|4.5.3|
 |DBI|1.3.0|
 |dbplyr|2.6.0|
 |deldir|2.0-4|
-|DEoptimR|1.2-1|
+|DEoptimR|1.2-2|
 |desc|1.4.3|
 |devtools|2.5.2|
+|DFBA|0.1.0|
 |diagram|1.6.5|
 |dials|1.4.4|
 |DiceDesign|1.10|
-|diffobj|0.3.8|
+|diffobj|0.3.9|
 |digest|0.6.39|
 |doSNOW|1.0.20|
 |downlit|0.4.5|
@@ -6898,6 +5647,7 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |dtplyr|1.3.3|
 |e1071|1.7-17|
 |ellipsis|0.3.3|
+|epiR|3.0.2|
 |ergm|4.12.0|
 |ergm.count|4.1.3|
 |ergm.multi|0.3.0|
@@ -6905,10 +5655,16 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |fansi|1.0.7|
 |farver|2.1.2|
 |fastmap|1.2.0|
+|fastR2|1.2.5|
 |filelock|1.0.3|
+|fivethirtyeight|0.6.2|
 |fivethirtyeightdata|0.1.0|
+|flextable|0.10.5|
 |FNN|1.1.4.1|
 |fontawesome|0.5.3|
+|fontBitstreamVera|0.1.1|
+|fontLiberation|0.1.0|
+|fontquiver|0.2.1|
 |forcats|1.0.1|
 |foreach|1.5.2|
 |forecast|9.0.2|
@@ -6916,14 +5672,17 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |fracdiff|1.5-4|
 |fs|2.1.0|
 |furrr|0.4.0|
-|future|1.75.0|
+|future|1.76.0|
 |future.apply|1.20.2|
 |gapminder|1.0.1|
 |gargle|1.6.1|
 |GauPro|0.2.17|
+|gdtools|0.6.0|
 |generics|0.1.4|
 |gert|2.4.1|
 |ggbeeswarm|0.7.3|
+|ggformula|2.0.0|
+|ggiraph|0.9.9|
 |ggplot2|4.0.3|
 |ggrepel|0.9.8|
 |ggridges|0.5.7|
@@ -6953,27 +5712,29 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |htmltools|0.5.9|
 |htmlwidgets|1.6.4|
 |httpuv|1.6.17|
-|httr|1.4.8|
+|httr|1.4.9|
 |httr2|1.3.0|
 |ids|1.0.1|
-|igraph|2.3.3|
+|igraph|2.3.4|
 |infer|1.1.0|
 |ini|0.3.1|
-|insight|1.5.4|
+|insight|1.8.0|
 |intervals|0.15.5|
 |ipred|0.9-15|
 |IRdisplay|1.1|
 |IRkernel|1.3.2|
 |isoband|0.3.0|
 |iterators|1.0.14|
-|jpeg|0.1-11|
+|janitor|2.2.1|
+|jpeg|0.1-12|
 |jquerylib|0.1.4|
 |jsonlite|2.0.0|
 |keras|2.16.1|
-|KernSmooth|2.23-26|
+|KernSmooth|2.23-27|
 |khroma|1.17.0|
-|knitr|1.51|
+|knitr|1.52|
 |labeling|0.4.3|
+|labelled|2.16.1|
 |later|1.4.8|
 |lattice|0.23-1|
 |lava|1.9.3|
@@ -6983,26 +5744,31 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |learnr|0.11.6.9000|
 |lifecycle|1.0.5|
 |listenv|1.0.0|
-|litedown|0.11|
+|litedown|1.0|
 |lmtest|0.9-40|
 |lpSolve|5.6.23|
 |lpSolveAPI|5.5.2.0-17.15|
 |lubridate|1.9.5|
 |magrittr|2.0.5|
 |marginaleffects|1.0.0|
-|markdown|2.0|
+|markdown|2.1|
 |MASS|7.3-66|
 |Matrix|1.7-6|
+|maxLik|1.6-10|
 |memoise|2.0.1|
 |methods|4.5.3|
-|mgcv|1.9-4|
+|mgcv|1.9-5|
 |mime|0.13|
 |miniUI|0.1.2|
+|miscTools|0.6-30|
 |mixopt|0.1.3|
 |modeldata|1.6.0|
 |modelenv|0.2.0|
 |ModelMetrics|1.2.2.2|
 |modelr|0.1.11|
+|mosaic|1.10.2|
+|mosaicCore|0.9.5|
+|mosaicData|0.20.4|
 |multcomp|1.4-32|
 |munsell|0.5.1|
 |mvtnorm|1.4-2|
@@ -7014,12 +5780,15 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |nnet|7.3-21|
 |numDeriv|2016.8-1.1|
 |nycflights13|1.0.2|
+|officer|0.7.9|
+|openintro|2.5.1|
 |openssl|2.4.2|
 |otel|0.2.0|
 |pak|0.11.1|
+|pander|0.6.6|
 |parallel|4.5.3|
 |parallelly|1.48.0|
-|parsnip|1.6.0|
+|parsnip|1.6.1|
 |patchwork|1.3.2|
 |pbdZMQ|0.3-14|
 |pillar|1.11.1|
@@ -7057,27 +5826,27 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |rcmdcheck|1.4.0|
 |RColorBrewer|1.1-3|
 |Rcpp|1.1.2|
-|RcppArmadillo|15.4.2-1|
-|RcppEigen|0.3.4.0.2|
+|RcppArmadillo|15.6.0-1|
+|RcppEigen|0.5.0.1-1|
 |RcppTOML|0.2.3|
 |RCurl|1.98-1.19|
 |Rdpack|2.6.6|
 |rdtools|0.1.0|
 |readr|2.2.0|
-|readxl|1.5.0|
+|readxl|1.5.0.1|
 |recipes|1.4.0|
 |rematch|2.0.0|
 |rematch2|2.1.2|
-|renv|1.2.4|
+|renv|1.3.1|
 |repr|1.1.7|
 |reprex|2.1.1|
 |reshape2|1.4.5|
 |reticulate|1.47.0|
 |rlang|1.3.0|
 |rle|0.10.0|
-|rmarkdown|2.31|
+|rmarkdown|2.32|
 |robustbase|0.99-7|
-|RODBC|1.3-26.2|
+|RODBC|1.3-26.3|
 |roxygen2|8.1.0|
 |rpart|4.1.27|
 |rprojroot|2.1.1|
@@ -7093,43 +5862,45 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |scales|1.4.0|
 |selectr|0.6-0|
 |sessioninfo|1.2.4|
-|sf|1.1-2|
+|sf|1.1-3|
 |sfd|0.1.0|
 |sftime|0.3.2|
 |shape|1.4.6.1|
 |shiny|1.14.0|
+|skimr|2.2.2|
 |slider|0.3.3|
 |sna|2.8|
+|snakecase|0.11.1|
 |snow|0.4-4|
 |sourcetools|0.1.7-2|
 |sp|2.2-3|
 |spacetime|1.3-3|
 |sparsevctrs|0.3.6|
-|spatial|7.3-18|
+|spatial|7.3-19|
 |spatialreg|1.4-3|
-|spatstat|3.6-2|
+|spatstat|3.6-4|
 |spatstat.data|3.1-9|
-|spatstat.explore|3.8-2|
-|spatstat.geom|3.8-2|
-|spatstat.linnet|3.5-3|
-|spatstat.model|3.7-2|
-|spatstat.random|3.5-1|
+|spatstat.explore|3.8-5|
+|spatstat.geom|3.8-4|
+|spatstat.linnet|3.5-4|
+|spatstat.model|3.7-3|
+|spatstat.random|3.5-2|
 |spatstat.sparse|3.2-0|
-|spatstat.univar|3.2-0|
-|spatstat.utils|3.2-4|
+|spatstat.univar|3.2-1|
+|spatstat.utils|3.2-6|
 |spData|2.3.5|
 |spdep|1.4-2|
 |splines|4.5.3|
 |splitfngr|0.1.2|
 |SQUAREM|2026.1|
-|stars|0.7-3|
+|stars|0.7-4|
 |statnet|2019.6|
 |statnet.common|4.13.0|
 |stats|4.5.3|
 |stats4|4.5.3|
 |stringi|1.8.9|
 |stringr|1.6.0|
-|survival|3.8-9|
+|survival|3.8-12|
 |sys|3.4.3|
 |systemfonts|1.3.2|
 |tabula|3.3.2|
@@ -7138,7 +5909,7 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |tensor|1.5.1|
 |tensorflow|2.20.0|
 |tergm|4.2.2|
-|terra|1.9-34|
+|terra|1.9-50|
 |testthat|3.3.2|
 |textshaping|1.0.5|
 |tfautograph|0.3.2|
@@ -7162,6 +5933,7 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |units|1.0-1|
 |urca|1.3-4|
 |urlchecker|2.0.0|
+|usdata|0.3.1|
 |usethis|3.2.1|
 |utf8|1.2.6|
 |utils|4.5.3|
@@ -7170,7 +5942,7 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |vipor|0.4.7|
 |viridis|0.6.5|
 |viridisLite|0.4.3|
-|visdat|0.6.0|
+|visdat|0.6.1|
 |vroom|1.7.1|
 |waldo|0.6.2|
 |warp|0.2.3|
@@ -7180,14 +5952,13 @@ Via `R -e 'as.data.frame(installed.packages())[,c("Package", "Version")]'`
 |wk|0.9.5|
 |workflows|1.3.0|
 |workflowsets|1.1.1|
-|xfun|0.60|
+|xfun|0.64|
 |xml2|1.6.0|
 |xopen|1.0.1|
 |xtable|1.8-8|
-|xts|0.14.2|
+|xts|0.14.3|
 |yaml|2.3.12|
 |yardstick|1.4.0|
 |zeallot|0.2.0|
 |zip|3.0.2|
-|zoo|1.8-15|
-
+|zoo|1.9-0|

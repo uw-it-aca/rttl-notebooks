@@ -6,6 +6,7 @@ Docker image for UWIT JupyterHub for Teaching SciPy Notebook server.
 - Installed packages and versions can be viewed in this image's [Dockerfile](Dockerfile) using `pip list` or `conda list`. Dependency trees for both Pip and Conda packages shown below.
 - All packages are installed into the default Conda environment, which is active on startup.
 - The JupyterLab (v4.6.4) interface is installed and is set as default
+- Jupyter Notebook version 7.6.3 installed (accessible at the `/tree` endpoint of the server)
 
 ## Running notebook locally
 - `docker run -p 8888:8888 us-west1-docker.pkg.dev/uwit-mci-axdd/rttl-images/jupyter-scipy-notebook:2.10`

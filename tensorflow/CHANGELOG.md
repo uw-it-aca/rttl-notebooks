@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Conda installs consolidated into a single layer (separate solves retained).
   - Moved flake8, fuzzywuzzy, joblib, tqdm and unidecode from pip to conda.
 
+### Fixed
+- pip dependency conflict between `tensorflow-cpu` and `h5py` (conda solves restored h5py 3.16; tensorflow-cpu requires `<3.15`). h5py is now re-pinned with pip after the conda installs.
+
 ### Removed
 - Node.js and the `jupyter lab build` step (JupyterLab 4 extensions are prebuilt).
 
