@@ -4,6 +4,15 @@ All notable changes to the RStudio Jupyter Notebook image will be documented her
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] - 2026-12-16
+
+### Changed
+- Updated base image to use tag `ac62373f9f60` to use the latest Ubuntu 24.04 LTS & Python 3.13 build.
+
+
+### Removed
+
+
 ## [2.9.1] - 2026-09-10
 
 ### Changed

@@ -1,10 +1,10 @@
-ARG BASE_CONTAINER=quay.io/jupyter/r-notebook:hub-5.5.1
+ARG BASE_CONTAINER=quay.io/jupyter/r-notebook:ac62373f9f60
 # Based on docker-stacks images at https://github.com/jupyter/docker-stacks/blob/main/images/r-notebook/Dockerfile
 # Ubuntu 24.04 LTS (noble)
 
 FROM $BASE_CONTAINER
 
-LABEL maintainer="UWIT Teaching & Learning Systems <aca-it@uw.edu>"
+LABEL maintainer="UWIT Student & Educational Technology Services <aca-it@uw.edu>"
 
 USER root
 
@@ -15,8 +15,8 @@ COPY --chown=$NB_UID:$NB_GID apt.txt /home/jovyan/
 RUN apt-get update --fix-missing > /dev/null && apt-get remove --yes ffmpeg && \
     apt-get upgrade --yes && \
     xargs -a apt.txt apt-get install --yes && \    
-    curl --silent -L --fail https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2026.08.2-200-amd64.deb > /tmp/rstudio.deb && \
-    echo '4e7cfe766ff220946ad1dda268b1779268f5d69bce750b170e9d699bdf240aec  /tmp/rstudio.deb' | shasum -a 256 -c - && \
+    curl --silent -L --fail https://download2.rstudio.org/server/jammy/amd64/rstudio-server-2026.12.0-298-amd64.deb > /tmp/rstudio.deb && \
+    echo 'b472d8edb2ae04f33cb2292e3201523cc5297f9db8f1e33667c8fb51061423cd  /tmp/rstudio.deb' | shasum -a 256 -c - && \
     gdebi -n /tmp/rstudio.deb && \
     rm /tmp/rstudio.deb && \
     apt-get clean > /dev/null && \
